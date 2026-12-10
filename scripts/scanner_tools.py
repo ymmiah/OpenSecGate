@@ -6,7 +6,6 @@ Only synthetic inputs are scanned. No OpenSecGate adapter or policy is invoked.
 import argparse
 import hashlib
 import json
-import os
 import platform
 import re
 import shutil
@@ -220,7 +219,7 @@ def smoke():
         workflow.write_text(
             "name: Synthetic scanner input\non: [push]\npermissions: write-all\n"
             "jobs:\n  test:\n    runs-on: ubuntu-24.04\n"
-            "    steps:\n      - run: echo smoke\n"
+            "    steps:\n      - uses: actions/checkout@v4\n      - run: echo smoke\n"
         )
         scan = run([
             executable("zizmor"), "--offline", "--no-exit-codes", "--format=json-v1",
