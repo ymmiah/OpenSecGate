@@ -135,6 +135,22 @@ Next, define the common finding schema and write tests for its required and opti
 
 ---
 
+## 10 December 2026 — Dependency review and Python compatibility
+
+**Stage:** 1 — Setup and common format
+
+The development tools and planned scanner versions were checked against their official release sources. Python 3.11 remains the research baseline, but the CI workflow now also tests Python 3.15.3. The direct development dependencies, build backend and pip bootstrap version were pinned. The GitHub Actions dependencies remain pinned to full commit hashes. The versions are recorded in [DEPENDENCIES.md](DEPENDENCIES.md).
+
+The updated workflow completed successfully on both Python 3.11.18 and Python 3.15.3. Each job passed both smoke tests, Ruff and the dependency consistency check, and uploaded separate evidence artefacts.
+
+Evidence: [commit 36520d68](https://github.com/ymmiah/OpenSecGate/commit/36520d6857b3f6a4a44cac41edcfb5e92ad12376) and [CI run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340).
+
+A follow-up change proposes grouped weekly Dependabot version-update pull requests for Python packages and GitHub Actions. This is intended to make dependency review easier without automatically changing the research environment. The configuration is pending review and merge; its scheduled operation has not yet been verified.
+
+The four scanner integrations and Jenkins are still planned. The successful CI result does not demonstrate vulnerability detection or risk evaluation. The next implementation task remains the common finding schema and its tests.
+
+---
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Where a task continues over several days, record the progress without describing it as finished.

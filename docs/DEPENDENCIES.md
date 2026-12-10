@@ -40,3 +40,7 @@ Jenkins is a later extension. The weekly Jenkins release is 2.594; the LTS line 
 ## Update approach
 
 Review upstream releases regularly. Test updates against the research baseline and current Python release before adopting them. Preserve the exact versions, fixtures and policy used for the formal evaluation. Changes after the code freeze must not silently alter benchmark results.
+
+## Dependency update pull requests
+
+Dependabot is configured in `.github/dependabot.yml` to check Python package manifests and GitHub Actions every Monday at 09:00 UK time and group available version updates across both ecosystems into one pull request. Changes remain subject to CI and review. Security updates may follow separate GitHub processes. Python interpreter releases, the pip bootstrap pin in the workflow, and external scanner binaries still require explicit version review until their own supported manifests or update mechanisms are introduced. Do not automatically change the research baseline or the frozen evaluation environment.

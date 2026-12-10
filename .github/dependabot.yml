@@ -1,0 +1,20 @@
+version: 2
+
+multi-ecosystem-groups:
+  development-tools:
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Europe/London
+
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: development-tools
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: development-tools
