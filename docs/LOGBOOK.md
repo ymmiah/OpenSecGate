@@ -252,6 +252,18 @@ The initial failure identified an import that should use collections.abc.Mapping
 
 ---
 
+## 10 December 2026 — Stage 2.1 scanner readiness (draft PR #3)
+
+PR #2 was merged and [post-merge CI #17](https://github.com/ymmiah/OpenSecGate/actions/runs/48535735578) passed. PR #3 adds isolated installation and version checks for Semgrep 1.189.0, OSV-Scanner 2.7.1, Gitleaks 8.30.1 and zizmor 1.33.1. Native assets are pinned by SHA-256; the Semgrep wheel is checked against PyPI version metadata. Full transitive dependency locking and independent provenance attestation are not established.
+
+The initial scanner run failed because the zizmor fixture did not return a finding. A revised temporary workflow containing an unpinned action produced the expected finding. Later runs exposed different scanner CLI error codes (OSV 127 and Gitleaks 126). The negative test was revised to require a nonzero exit and a CLI usage diagnostic rather than assuming a common code. [Scanner run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48537036119) verified installation, versions and all four positive smoke checks before failing the negative check. [Development CI #20](https://github.com/ymmiah/OpenSecGate/actions/runs/48537036300) passed 73 tests per Python version. [Scanner run #4](https://github.com/ymmiah/OpenSecGate/actions/runs/48537228373) subsequently passed all four positive and negative smoke checks but failed at the unauthenticated release API rate limit. The synthetic dependency is not installed or executed and the temporary workflow is never run.
+
+**Final verification:** [Scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829) passed installation, four version checks, four positive and four negative smoke checks, upstream release comparison and artefact upload. [Development CI #23](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570767) passed 73 tests on both Python 3.11.18 and 3.15.3 (0.07 seconds each). The read-only GitHub token is scoped to the release-check step, not scanner execution. The scheduled Monday release check remains unverified. The scanner infrastructure is AI-assisted and should be reviewed by the author before merging.
+
+The [scanner documentation](SCANNERS.md), FigJam diagram, README and checklist now reflect this work. Scanner adapters, normalisation of actual reports and context/policy evaluation remain outstanding. No final merge is claimed.
+
+---
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.

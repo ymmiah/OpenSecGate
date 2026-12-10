@@ -34,7 +34,7 @@ The initial activation logs confirm that the Python package and GitHub Actions v
 
 [Edit diagram in FigJam](https://www.figma.com/board/cJywXBnZ9DgaljKaTJTHI3)
 
-The project uses existing scanners rather than developing new detection methods. Findings will be normalised, enriched with direct/transitive dependency status, production/development scope, import existence, known exploitation, secret location and workflow privilege, and evaluated against the configured policy. A KEV-listed vulnerability or live secret must BLOCK regardless of the weighted score. A scanner failure must not result in a clean PASS. Planned outputs include written reasons, a pull-request summary, an HTML report and SARIF findings for GitHub's Security tab. The common model has since been implemented and tested in draft PR #2 (Figure 8); the scanner adapters, context enrichment and policy engine remain planned.
+The project uses existing scanners rather than developing new detection methods. Findings will be normalised, enriched with direct/transitive dependency status, production/development scope, import existence, known exploitation, secret location and workflow privilege, and evaluated against the configured policy. A KEV-listed vulnerability or live secret must BLOCK regardless of the weighted score. A scanner failure must not result in a clean PASS. Planned outputs include written reasons, a pull-request summary, an HTML report and SARIF findings for GitHub's Security tab. The common model has since been implemented and tested in merged PR #2 (Figure 8); the scanner adapters, context enrichment and policy engine remain planned.
 
 ## Figure 5. Six-stage development roadmap
 
@@ -42,7 +42,7 @@ The project uses existing scanners rather than developing new detection methods.
 
 [Edit diagram in FigJam](https://www.figma.com/board/GaNnnvwGbETc2FIVtMnW35)
 
-The six-stage roadmap has not changed. Development CI was introduced early to help test the work as it progresses. The v1 finding model and its tests now pass CI in PR #2; review and merge remain pending. The halfway milestone is a proposed development checkpoint, not a claim of 50% academic completion. Evaluation will compare the context-aware gate with a severity-only gate after the code freeze.
+The six-stage roadmap has not changed. Development CI was introduced early to help test the work as it progresses. The v1 finding model and its tests now pass CI in PR #2; PR #2 has since been merged. The halfway milestone is a proposed development checkpoint, not a claim of 50% academic completion. Evaluation will compare the context-aware gate with a severity-only gate after the code freeze.
 
 ## Figure 6. Future GitHub Actions and Jenkins compatibility
 
@@ -62,13 +62,21 @@ Source: the interim report, Sections 2.0 and Appendix A. The four databases are 
 
 This outline follows the identification, screening and inclusion structure of PRISMA 2020, but is **not a complete PRISMA 2020 flow diagram**. The counts of identified records, duplicates, excluded records, reports sought and not retrieved, and reasons for full-text exclusion must be taken from the original search records before a complete diagram can be reported. No missing count has been estimated.
 
-## Figure 8. Common finding schema — v1 implemented in draft PR #2
+## Figure 8. Common finding schema — v1 merged in PR #2
 
 ![Finding schema v1: field validation, canonical SHA-256 identity, explicit scan outcomes and future adapter integration](diagrams/08-finding-schema.png)
 
 [Edit diagram in FigJam](https://www.figma.com/board/uncsyabNnkDYKy5TcTi247) · [Exact schema contract](FINDING_SCHEMA.md)
 
-The model validates evidence fields, derives a versioned SHA-256 identifier and distinguishes scan success, failure and partial outcomes. [CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) passed 73 tests on each Python version. The figure distinguishes implemented validation from the planned scanner adapters, context enrichment and policy decisions. Author review and merge remain pending.
+The model validates evidence fields, derives a versioned SHA-256 identifier and distinguishes scan success, failure and partial outcomes. [CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) passed 73 tests on each Python version. The figure distinguishes implemented validation from the planned scanner adapters, context enrichment and policy decisions. PR #2 has since been merged.
+
+## Figure 9. Scanner readiness and release integrity
+
+![Scanner readiness workflow: release pins, integrity checks, synthetic smoke tests and release review](diagrams/09-scanner-readiness.png)
+
+[Edit diagram in FigJam](https://www.figma.com/board/gpo6Ebm11HVe90kd3UsLsP) · [Scanner documentation](SCANNERS.md)
+
+All four tools installed and passed positive and negative synthetic checks and upstream release comparison in [scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829). The first scheduled execution and PR review/merge remain pending.
 
 ## References
 

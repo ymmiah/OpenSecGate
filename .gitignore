@@ -33,3 +33,6 @@ Thumbs.db
 
 # Local CI evidence
 reports/
+
+# Isolated downloaded scanner tools
+.scanner-tools/
