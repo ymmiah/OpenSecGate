@@ -4,6 +4,9 @@ multi-ecosystem-groups:
   development-tools:
     schedule:
       interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Europe/London
 
 updates:
   - package-ecosystem: pip
