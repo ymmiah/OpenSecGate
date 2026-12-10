@@ -1,6 +1,6 @@
 # Scanner installation and readiness
 
-**Stage 2.1 — PR #3 (initial implementation; verification pending).**
+**Stage 2.1 — PR #3 (installation and positive smoke checks verified; full workflow review pending).**
 
 The supported scanner host is Ubuntu 24.04 / Linux x86-64 with Python 3.11.18. The application CI still tests Python 3.11.18 and 3.15.3 independently. Semgrep runs in its own virtual environment to avoid changing the application dependencies.
 
@@ -12,6 +12,14 @@ The supported scanner host is Ubuntu 24.04 / Linux x86-64 with Python 3.11.18. T
 | zizmor | 1.33.1 | [Release](https://github.com/zizmorcore/zizmor/releases/tag/v1.33.1) |
 
 The latest GitHub release tags were checked on 10 December 2026. The JSON manifest in `config/scanner-versions.json` contains the native release asset names and SHA-256 digests returned by the official GitHub release API. Native downloads must match the pinned digests before executable files are copied out of archives. The Semgrep wheel is checked against the version-specific official PyPI metadata before installation; this is not independent signature/attestation verification or a complete transitive hash lock. Its dependency environment is recorded for each run.
+
+![Scanner readiness workflow: release pins, integrity checks, synthetic smoke tests and release review](diagrams/09-scanner-readiness.png)
+
+[Edit diagram in FigJam](https://www.figma.com/board/gpo6Ebm11HVe90kd3UsLsP)
+
+## Verified results
+
+[Scanner run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48537036119) installed all four pinned releases and verified their versions. The four positive synthetic checks completed before the invalid-option check failed on Gitleaks' tool-specific error code. Earlier runs exposed a zizmor fixture mismatch and OSV's documented exit code 127. The negative test now requires a nonzero exit plus an explicit CLI usage diagnostic. The [updated workflow run #4](https://github.com/ymmiah/OpenSecGate/actions/runs/48537228373) is awaiting full verification. [Development CI #20](https://github.com/ymmiah/OpenSecGate/actions/runs/48537036300) passed Ruff and 73 tests on each Python version. The scheduled release check is not yet verified.
 
 ## Run locally on a supported Linux host
 

@@ -22,7 +22,7 @@ GitHub Actions are pinned by full commit SHA. The direct Python development depe
 
 ## Planned integrations
 
-These are the latest releases identified at the time of review, not installed or tested scanner integrations. Recheck official sources and platform compatibility when each integration begins.
+The four scanner versions were rechecked and installed in the PR #3 readiness workflow. Positive synthetic tests passed; full readiness verification remains pending. The remaining candidate dependencies are not installed. See [SCANNERS.md](SCANNERS.md) for installation details.
 
 | Tool | Version | Source |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Review upstream releases regularly. Test updates against the research baseline a
 
 ## Dependency update pull requests
 
-Dependabot is configured in `.github/dependabot.yml` to check Python package manifests and GitHub Actions every Monday at 09:00 UK time and group available version updates across both ecosystems into one pull request. Changes remain subject to CI and review. Security updates may follow separate GitHub processes. Python interpreter releases, the pip bootstrap pin in the workflow, and external scanner binaries still require explicit version review until their own supported manifests or update mechanisms are introduced. Do not automatically change the research baseline or the frozen evaluation environment.
+Dependabot is configured in `.github/dependabot.yml` to check Python package manifests and GitHub Actions every Monday at 09:00 UK time and group available version updates across both ecosystems into one pull request. Changes remain subject to CI and review. Security updates may follow separate GitHub processes. Python interpreter releases, the pip bootstrap pin in the workflow, and external scanner binaries require explicit version review. PR #3 adds a pinned manifest and weekly release check without automatic upgrades. Do not automatically change the research baseline or the frozen evaluation environment.
 
 ## Verified activation — 10 December 2026
 

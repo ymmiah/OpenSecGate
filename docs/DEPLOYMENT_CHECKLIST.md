@@ -4,8 +4,8 @@
 
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
-> **Current stage:** Stage 1 — Setup and common finding format (in progress).  
-> **Next task:** Stage 1.2 — author review of the implemented v1 contract and final PR #2 checks before merge.  
+> **Current stage:** Stage 2 — Scanner readiness (in progress); common finding schema merged.  
+> **Next task:** Stage 2.1 — complete scanner readiness workflow verification and review PR #3.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -15,7 +15,7 @@ This checklist is the quick reference for the current development sequence. The 
 
 | Stage | Work | Status |
 | --- | --- | --- |
-| 1 | Setup and common finding format | In progress — v1 model implemented and tested in PR #2; review/merge pending |
+| 1 | Setup and common finding format | Schema merged; scheduled Dependabot and required merge checks outstanding |
 | 2 | Scanner installation and integration | Not started |
 | 3 | Context enrichment | Not started |
 | 4 | Decision engine | Not started |
@@ -42,11 +42,11 @@ This checklist is the quick reference for the current development sequence. The 
 - [ ] 1.1.11 — Verify the first weekly Dependabot execution on or after 14 December 2026.
 - [ ] 1.1.12 — Configure and verify required CI merge checks, including a controlled negative test.
 
-**Stage 1.2 — Common finding schema and validation (IN PROGRESS)**
+**Stage 1.2 — Common finding schema and validation (MERGED)**
 
-Implemented v1 contract and verified tests: [FINDING_SCHEMA.md](FINDING_SCHEMA.md) and [CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829). Author agreement and merge remain outstanding.
+Implemented v1 contract and verified tests: [FINDING_SCHEMA.md](FINDING_SCHEMA.md) and [CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829). PR #2 was merged; the recorded author approval and final checks are in the PR.
 
-- [ ] 1.2.01 — Review and agree the common finding fields, types and categories (v1 contract defined; author approval pending).
+- [x] 1.2.01 — Review and agree the common finding fields, types and categories (v1 contract defined; approval recorded in PR #2).
 - [x] 1.2.02 — Define required and optional fields, severity and unknown values.
 - [x] 1.2.03 — Implement the common finding model and validation errors.
 - [x] 1.2.04 — Define stable identifiers and test repeatability.
@@ -54,15 +54,17 @@ Implemented v1 contract and verified tests: [FINDING_SCHEMA.md](FINDING_SCHEMA.m
 - [x] 1.2.06 — Test serialisation, safe metadata and sensitive-data handling.
 - [x] 1.2.07 — Define how failed scans differ from successful scans with zero findings.
 - [x] 1.2.08 — Verify the model and validation tests on both CI Python versions.
-- [ ] 1.2.09 — Review and merge the schema PR; update documentation, diagrams and logbook (documentation updated; review/merge pending).
+- [x] 1.2.09 — Review and merge the schema PR; update documentation, diagrams and logbook (PR #2 merged; documentation updated).
 
 ### Stage 2 — Scanner integration
 
-**Stage 2.1 — Scanner readiness**
+**Stage 2.1 — Scanner readiness (IN PROGRESS)**
 
-- [ ] 2.1.01 — Recheck official releases and compatibility; pin selected scanner versions.
-- [ ] 2.1.02 — Implement shared, verified scanner installation and version-check commands.
-- [ ] 2.1.03 — Verify installation and execution of Semgrep, OSV-Scanner, Gitleaks and zizmor.
+All four tools installed and executed against positive synthetic inputs; complete negative checks and release monitoring remain to be verified. See [SCANNERS.md](SCANNERS.md) and [PR #3](https://github.com/ymmiah/OpenSecGate/pull/3).
+
+- [x] 2.1.01 — Recheck official releases and compatibility; pin selected scanner versions.
+- [x] 2.1.02 — Implement shared, verified scanner installation and version-check commands.
+- [x] 2.1.03 — Verify installation and execution of Semgrep, OSV-Scanner, Gitleaks and zizmor.
 - [ ] 2.1.04 — Establish external scanner update monitoring beyond existing Dependabot coverage.
 
 **Stages 2.2–2.5 — Individual adapters**
@@ -151,7 +153,8 @@ This is not a prerequisite for the assessed GitHub Actions evaluation.
 | Initial Dependabot checks | [Python packages](https://github.com/ymmiah/OpenSecGate/actions/runs/48517488990), [GitHub Actions](https://github.com/ymmiah/OpenSecGate/actions/runs/48517489365) |
 | Figma diagrams on GitHub | [Diagram documentation](DIAGRAMS.md), [commit](https://github.com/ymmiah/OpenSecGate/commit/5e8e2a76d24760ccead7927d024ae0705ee25321) |
 | Common finding schema v1 | [PR #2 CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) — 73 tests passed on each Python version |
-| Latest reviewed main-branch development CI | [Run #10](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) — success |
+| Latest reviewed main-branch development CI | [Run #17](https://github.com/ymmiah/OpenSecGate/actions/runs/48535735578) — success |
+| Scanner readiness | [Scanner run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48537036119) — installation/version/positive checks verified; negative check failed |
 
 ## 4. How to keep this checklist current
 

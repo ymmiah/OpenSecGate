@@ -1,7 +1,7 @@
 # Common finding schema — version 1
 
 **Stage:** 1.2 — Common finding schema and validation  
-**Status:** AI-assisted v1 implementation in draft PR #2, 10 December 2026. Both CI Python environments passed; author review and merge remain pending. Scanner adapters are not included.
+**Status:** AI-assisted v1 implementation merged in PR #2 on 10 December 2026. Both CI Python environments passed; the PR records author approval and merge. Scanner adapters are not included.
 
 ![Finding schema v1: field validation, canonical SHA-256 identity, explicit scan outcomes and future adapter integration](diagrams/08-finding-schema.png)
 
@@ -111,10 +111,10 @@ Actual scanner reports, scanner-specific severity mapping, adapter sanitisation 
 ## Implementation sequence
 
 1. Review this proposed contract against the requirements and available scanner formats — design review recorded.
-2. Define the field types, defaults, validation behaviour and identity rule — implemented; author approval remains pending.
-3. Implement the model using Python's standard library — completed in draft PR #2.
+2. Define the field types, defaults, validation behaviour and identity rule — implemented; approval recorded in PR #2.
+3. Implement the model using Python's standard library — completed in merged PR #2.
 4. Write and run validation tests on Python 3.11.18 and 3.15.3 — passed in run #15.
-5. Review the implementation and evidence before merging — pending author review and final PR checks.
+5. Review the implementation and evidence before merging — completed in PR #2; post-merge CI #17 passed.
 
 ## Implementation review gates
 
