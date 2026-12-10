@@ -2,7 +2,7 @@
 
 Checked against official project release pages on 10 December 2026.
 
-Python 3.11 remains the research baseline specified in the interim report. The development workflow also checks the current stable Python 3.15 release. Code will remain compatible with Python 3.11. Compatibility is assessed through the CI results, not inferred solely from the package version.
+Python 3.11 remains the research baseline specified in the interim report. The development workflow also checks the current stable Python 3.15 release. Code will remain compatible with Python 3.11. Compatibility is assessed through the CI results, not inferred solely from the package version. Both Python 3.11.18 and 3.15.3 passed installation, dependency consistency, Ruff and the same two smoke tests in [CI run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340).
 
 ## Development environment
 
@@ -44,3 +44,7 @@ Review upstream releases regularly. Test updates against the research baseline a
 ## Dependency update pull requests
 
 Dependabot is configured in `.github/dependabot.yml` to check Python package manifests and GitHub Actions every Monday at 09:00 UK time and group available version updates across both ecosystems into one pull request. Changes remain subject to CI and review. Security updates may follow separate GitHub processes. Python interpreter releases, the pip bootstrap pin in the workflow, and external scanner binaries still require explicit version review until their own supported manifests or update mechanisms are introduced. Do not automatically change the research baseline or the frozen evaluation environment.
+
+## Verified activation — 10 December 2026
+
+[PR #1](https://github.com/ymmiah/OpenSecGate/pull/1) is merged. Four initial Dependabot jobs completed successfully. The grouped [Python package](https://github.com/ymmiah/OpenSecGate/actions/runs/48517488990) and [GitHub Actions](https://github.com/ymmiah/OpenSecGate/actions/runs/48517489365) logs reported no eligible updates for the monitored dependencies. No new dependency PR was needed. The weekly schedule is active in the default-branch configuration, but the first scheduled Monday execution is still to be verified on or after 14 December 2026. This does not imply that planned external scanners have been installed or tested.

@@ -129,7 +129,7 @@ Relevant commits:
 
 ### Limitations and next work
 
-The successful workflow verifies installation and the two smoke tests only. The finding schema, scanner adapters, context signals and risk engine are not implemented or tested. The development dependencies are currently version ranges; a reproducible pinned environment will be established for later integration and evaluation. Jenkins and required merge checks have not yet been configured.
+The successful workflow verifies installation and the two smoke tests only. The finding schema, scanner adapters, context signals and risk engine are not implemented or tested. At the time of the first CI run, the development dependencies used version ranges. The later dependency review below records the subsequent pinning of direct dependencies; transitive dependencies are not yet fully locked. Jenkins and required merge checks have not yet been configured.
 
 Next, define the common finding schema and write tests for its required and optional fields. The Semgrep SARIF adapter will follow after these checks pass.
 
@@ -147,7 +147,7 @@ The updated workflow completed successfully on both Python 3.11.18 and Python 3.
 
 Evidence: [commit 36520d68](https://github.com/ymmiah/OpenSecGate/commit/36520d6857b3f6a4a44cac41edcfb5e92ad12376) and [CI run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340).
 
-A follow-up change proposes grouped weekly Dependabot version-update pull requests for Python packages and GitHub Actions. This is intended to make dependency review easier without automatically changing the research environment. The configuration is pending review and merge; its scheduled operation has not yet been verified.
+A follow-up change proposes grouped weekly Dependabot version-update pull requests for Python packages and GitHub Actions. This is intended to make dependency review easier without automatically changing the research environment. At this point in the session, the configuration was pending review and merge. The following entry records the subsequent merge and initial activation; weekly scheduled operation remains to be verified.
 
 The four scanner integrations and Jenkins are still planned. The successful CI result does not demonstrate vulnerability detection or risk evaluation. The next implementation task remains the common finding schema and its tests.
 
@@ -211,6 +211,16 @@ Having the CI checks in place before developing the adapters means problems can 
 Stage 1 remains in progress. The common finding model and its tests are still missing. The six context signals, scanners and risk engine have not been implemented. The first weekly Dependabot execution is not yet verified, and Jenkins and required merge checks are not configured.
 
 The next step is to define the common finding format and test its required and optional fields. Once that is in place, the Semgrep SARIF adapter can be developed.
+
+---
+
+## 10 December 2026 — Documentation consistency review
+
+The front README was checked against the actual package configuration, CI workflow, Dependabot configuration and recorded test results. The current Python versions, pinned development tools, installation commands, development roadmap and evidence links were updated. The README now distinguishes existing files from the proposed application structure and links directly to the project diagrams.
+
+The documentation commit preceding this review also passed [CI run #7](https://github.com/ymmiah/OpenSecGate/actions/runs/48519180674). The dependency register records the confirmed initial Dependabot results. Historical entries remain in the logbook, with clarification where an earlier status changed later in the session.
+
+No application implementation or test logic was changed in this documentation review. Stage 1 remains in progress; the common finding schema is still the next implementation task.
 
 ---
 
