@@ -7,10 +7,10 @@ This module is not a scanner, secret detector or policy engine.
 import hashlib
 import json
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import StrEnum
 from types import MappingProxyType
-from typing import Mapping
 
 from .exceptions import FindingValidationError
 
