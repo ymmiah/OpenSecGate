@@ -221,6 +221,16 @@ A version-controlled [development and deployment checklist](DEPLOYMENT_CHECKLIST
 
 ---
 
+## 10 December 2026 — Stage 1.2 schema design review (draft PR #2)
+
+The proposed finding contract was reviewed against the upstream Semgrep CE, OSV-Scanner, Gitleaks and zizmor documentation. The design now describes required and optional fields, unknown severity, repository-relative locations, safe metadata, a proposed versioned identity rule and explicit scan success/failure/partial outcomes. This is a design review only; the exact identity encoding and actual scanner-output fixtures still need implementation-stage validation.
+
+The draft branch checklist records the two completed design-definition tasks (1.2.02 and 1.2.07). The model, adapter code, validation tests and their CI verification are still outstanding. The draft PR is not ready to merge.
+
+Evidence: [draft PR #2](https://github.com/ymmiah/OpenSecGate/pull/2) and [finding schema design](FINDING_SCHEMA.md).
+
+---
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.

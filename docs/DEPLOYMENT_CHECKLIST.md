@@ -5,7 +5,7 @@
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
 > **Current stage:** Stage 1 — Setup and common finding format (in progress).  
-> **Next task:** Stage 1.2 — Common finding schema and validation.  
+> **Next task:** Stage 1.2 — review the schema contract and implement the model in draft PR #2.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -42,15 +42,17 @@ This checklist is the quick reference for the current development sequence. The 
 - [ ] 1.1.11 — Verify the first weekly Dependabot execution on or after 14 December 2026.
 - [ ] 1.1.12 — Configure and verify required CI merge checks, including a controlled negative test.
 
-**Stage 1.2 — Common finding schema and validation (NEXT)**
+**Stage 1.2 — Common finding schema and validation (IN PROGRESS)**
+
+Design review and proposed validation contract: [FINDING_SCHEMA.md](FINDING_SCHEMA.md). The implementation and tests remain outstanding.
 
 - [ ] 1.2.01 — Review and agree the common finding fields, types and categories.
-- [ ] 1.2.02 — Define required and optional fields, severity and unknown values.
+- [x] 1.2.02 — Define required and optional fields, severity and unknown values.
 - [ ] 1.2.03 — Implement the common finding model and validation errors.
 - [ ] 1.2.04 — Define stable identifiers and test repeatability.
 - [ ] 1.2.05 — Test valid findings, missing fields, invalid types and location handling.
 - [ ] 1.2.06 — Test serialisation, safe metadata and sensitive-data handling.
-- [ ] 1.2.07 — Define how failed scans differ from successful scans with zero findings.
+- [x] 1.2.07 — Define how failed scans differ from successful scans with zero findings.
 - [ ] 1.2.08 — Verify the model and validation tests on both CI Python versions.
 - [ ] 1.2.09 — Review and merge the schema PR; update documentation, diagrams and logbook.
 
