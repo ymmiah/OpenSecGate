@@ -12,6 +12,28 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 > **Project status — 10 December 2026:** Stage 1 is in progress. The Python package setup, development CI and initial Dependabot checks are working. The next task is the common finding schema and its validation tests.
 
+## Development progress at a glance
+
+```mermaid
+flowchart TD
+    A["Project setup: Python 3.11 package"] --> B["Two package smoke tests and shared CI script"]
+    B --> C["First CI run: success"]
+    C --> D["Pin development dependencies and add Python 3.15.3"]
+    D --> E["Dual-version CI: both environments passed"]
+    E --> F["PR #1: grouped Dependabot configuration"]
+    F --> G["Merged to main; post-merge CI passed"]
+    G --> H["Four initial Dependabot jobs: success"]
+    H --> I["No eligible updates found in grouped version checks"]
+    I --> J["First weekly run: 14 December, 09:00 UK time"]
+    I --> K["Next development task: common finding schema and tests"]
+    classDef done fill:#e8f5e9,stroke:#287447,color:#163b26;
+    classDef pending fill:#fff3cd,stroke:#a16b00,color:#593900;
+    class A,B,C,D,E,F,G,H,I done;
+    class J,K pending;
+```
+
+Green indicates verified work; amber indicates outstanding work; grey-blue indicates the proposed design. The development environment is operational, but the security-gate implementation is still planned.
+
 ## Current development results
 
 | Check | Verified result |
@@ -20,12 +42,12 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
 | Unit tests | Two package smoke tests passed on each Python version |
-| Development CI | Seven successful runs as at the 10 December review |
+| Development CI | Eight successful runs as at the 10 December review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |
 | PR #1 | Merged; post-merge CI passed |
 
-The [dual-version CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340), [latest reviewed development CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48519180674) and [merged dependency configuration PR](https://github.com/ymmiah/OpenSecGate/pull/1) provide the supporting evidence. The two tests establish that the Python package and test environment work. The finding model, scanner adapters, context signals, decision engine and final OpenSecGate GitHub Action are not yet implemented.
+The [dual-version CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340), [latest reviewed development CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48519888874) and [merged dependency configuration PR](https://github.com/ymmiah/OpenSecGate/pull/1) provide the supporting evidence. The two tests establish that the Python package and test environment work. The finding model, scanner adapters, context signals, decision engine and final OpenSecGate GitHub Action are not yet implemented.
 
 ## Development logbook
 
@@ -40,32 +62,41 @@ The design has two main layers:
 1. **Evidence layer.** Existing scanners check source code, dependencies, exposed secrets and GitHub Actions workflows.
 2. **Decision layer.** OpenSecGate converts their output into one finding format, adds six context signals and uses the weights and thresholds in `policy.yml` to decide what should happen to the build.
 
-```text
-Push or pull request
-        |
-        v
-GitHub Actions workflow
-        |
-        +---- Semgrep --------- Insecure code patterns
-        +---- OSV-Scanner ----- Vulnerable dependencies
-        +---- Gitleaks -------- Exposed secrets
-        +---- zizmor ---------- Workflow misconfigurations
-        |
-        v
-Normalise findings into one schema
-        |
-        v
-Add six context signals
-        |
-        v
-Evaluate using policy.yml
-        |
-        +---- PASS  -> Continue
-        +---- WARN  -> Continue with a warning
-        +---- BLOCK -> Stop the pipeline
-        |
-        v
-Written reasons and reports
+```mermaid
+flowchart TD
+    A["GitHub Actions: push or pull request"]
+    subgraph E["Evidence layer — planned"]
+        direction LR
+        S["Semgrep: source code"]
+        O["OSV-Scanner: dependencies"]
+        G["Gitleaks: secrets"]
+        Z["zizmor: workflows"]
+    end
+    A --> S
+    A --> O
+    A --> G
+    A --> Z
+    subgraph D["Decision layer — planned"]
+        N["Normalised finding schema"]
+        C["Six context signals"]
+        P["policy.yml: weights and thresholds"]
+        R{"Fixed safety rule or weighted decision"}
+        N --> C --> P --> R
+    end
+    S --> N
+    O --> N
+    G --> N
+    Z --> N
+    R --> PA["PASS"]
+    R --> WA["WARN"]
+    R --> BL["BLOCK"]
+    PA --> T["Written reasons and reporting"]
+    WA --> T
+    BL --> T
+    classDef planned fill:#e8eef5,stroke:#60758c,color:#253b50;
+    classDef safety fill:#fce8e6,stroke:#b23b33,color:#6e251f;
+    class A,S,O,G,Z,N,C,P,R,PA,WA,T planned;
+    class BL safety;
 ```
 
 The planned outputs are a written reason for each decision, a pull-request summary, an HTML report and SARIF findings for GitHub's Security tab. These are development targets, not features available in the current repository.
@@ -157,6 +188,31 @@ For the original research environment, replace `python3.15` with `python3.11` on
 
 The [dependency version register](docs/DEPENDENCIES.md) records the current release sources and planned scanner versions. Direct development dependencies and the build backend are pinned; CI records the resolved environment for each Python version.
 
+## Development CI workflow
+
+```mermaid
+flowchart TD
+    A["Push to main / pull request / manual run"] --> B["Checkout exact commit"]
+    B --> C["Python 3.11.18: research baseline"]
+    B --> D["Python 3.15.3: compatibility check"]
+    C --> E["Install pinned pip and package dependencies; pip check"]
+    D --> F["Install pinned pip and package dependencies; pip check"]
+    E --> G["Shared scripts/ci.sh: Ruff and pytest"]
+    F --> H["Shared scripts/ci.sh: Ruff and pytest"]
+    G --> I{"All required commands successful?"}
+    H --> I
+    I -->|Yes| J["Workflow succeeds"]
+    I -->|No| K["Workflow fails"]
+    J --> L["Upload available JUnit and environment evidence"]
+    K --> L
+    classDef current fill:#e8f5e9,stroke:#287447,color:#163b26;
+    classDef failure fill:#fce8e6,stroke:#b23b33,color:#6e251f;
+    class A,B,C,D,E,F,G,H,J,L current;
+    class K failure;
+```
+
+Both Python environments run the same installation, linting and smoke-test checks. Evidence is uploaded when available, including on a failed job. This is the working development pipeline, not the final security-gate GitHub Action.
+
 ## Run the development checks
 
 After activating the virtual environment and installing the development dependencies:
@@ -186,7 +242,47 @@ The CI workflow runs on pushes to `main`, pull requests targeting `main` and man
 
 ### Dependency maintenance
 
+```mermaid
+flowchart TD
+    A["Merged PR #1: dependabot.yml on main"] --> B["Initial activation: 10 December, 4 jobs passed"]
+    A --> C["Weekly schedule: Monday 09:00 Europe/London"]
+    B --> D["Check pip and GitHub Actions ecosystems"]
+    C --> D
+    D --> E{"Eligible version updates available?"}
+    E -->|No| F["No update PR needed"]
+    E -->|Yes| G["Grouped version-update pull request"]
+    G --> H["Dual-version CI and review"]
+    H --> I{"Checks and review successful?"}
+    I -->|Yes| J["Authorised merge"]
+    I -->|No| K["Investigate; do not merge"]
+    classDef verified fill:#e8f5e9,stroke:#287447,color:#163b26;
+    classDef pending fill:#fff3cd,stroke:#a16b00,color:#593900;
+    classDef planned fill:#e8eef5,stroke:#60758c,color:#253b50;
+    class A,B,F verified;
+    class C pending;
+    class G,H,I,J,K planned;
+```
+
 Dependabot is configured in `.github/dependabot.yml` and groups eligible Python package and GitHub Actions version updates into a weekly pull request. The initial jobs completed successfully after PR #1 was merged. The first scheduled weekly execution is not yet verified. Updates must be reviewed and tested before merging; automatic merging is not configured. Python interpreter versions and external scanner binaries require separate review.
+
+### Future Jenkins compatibility
+
+```mermaid
+flowchart TD
+    A["Same Git commit and pinned test environment"] --> B["GitHub Actions: current primary CI"]
+    A -.-> C["Jenkins: future Linux agent"]
+    B --> D["Shared scripts/ci.sh"]
+    C -.-> D
+    D --> E["Ruff, pytest and available test evidence"]
+    E --> F{"Same commit tested successfully on both?"}
+    F -->|No| G["Keep current provider active; investigate"]
+    F -->|Yes| H["Verify trusted required checks and failure blocking"]
+    H --> I["Authorised provider handover; record results"]
+    classDef verified fill:#e8f5e9,stroke:#287447,color:#163b26;
+    classDef planned fill:#e8eef5,stroke:#60758c,color:#253b50;
+    class B,D verified;
+    class A,C,E,F,G,H,I planned;
+```
 
 Jenkins is a future compatibility extension. The current shared CI script can be reused on a suitable Jenkins agent, but the Jenkins pipeline, switching procedure and required merge checks have not yet been implemented.
 
@@ -269,9 +365,27 @@ The proposed layout above includes future application files. The current reposit
 
 ## Development roadmap
 
+```mermaid
+flowchart TD
+    A["Stage 1: setup and common format — in progress"]
+    A --> B["Stage 2: four scanner adapters"]
+    B --> C["Stage 3: six context signals"]
+    C --> M["Proposed halfway milestone"]
+    M --> D["Stage 4: policy-driven decision engine"]
+    D --> E["Stage 5: CLI and GitHub Action"]
+    E --> F["Code freeze: 12 February 2027"]
+    F --> G["Stage 6: evaluation"]
+    G --> H["60 labelled cases including 10 context traps"]
+    H --> I["Accuracy, sensitivity and pipeline overhead"]
+    classDef current fill:#fff3cd,stroke:#a16b00,color:#593900;
+    classDef planned fill:#e8eef5,stroke:#60758c,color:#253b50;
+    class A current;
+    class B,C,M,D,E,F,G,H,I planned;
+```
+
 | Stage | Work | Expected result | Status |
 | --- | --- | --- | --- |
-| 1. Setup and common format | Configure Python 3.11, project packaging and tests; define the normalised finding schema | A consistent basis for the four adapters | In progress — setup and CI verified |
+| 1. Setup and common format | Configure Python 3.11 and 3.15 CI, project packaging and tests; define the normalised finding schema | A consistent basis for the four adapters | In progress — setup and CI verified |
 | 2. Scanner integration | Start with Semgrep SARIF, then add OSV-Scanner, Gitleaks and zizmor | One list of findings from all four scanners | Not started |
 | 3. Context enrichment | Add the six context signals | Findings contain relevant project context | Not started |
 | 4. Decision engine | Read `policy.yml`, apply weights, thresholds and the fixed safety rule | Explainable PASS, WARN or BLOCK decisions | Not started |
@@ -279,6 +393,31 @@ The proposed layout above includes future application files. The current reposit
 | 6. Evaluation | Compare decisions with a severity-only gate | Evidence of strengths, limitations and pipeline overhead | Not started |
 
 The interim project schedule sets **12 February 2027** as the planned code-freeze date, with evaluation to follow. The timetable may be revised if development or testing shows that a task needs more work.
+
+## Literature review — PRISMA 2020-inspired outline
+
+```mermaid
+flowchart TD
+    A["Identification: four academic databases"]
+    B["Citation searching in ResearchRabbit"]
+    A --> C["Remove duplicates and apply inclusion / exclusion criteria"]
+    B --> C
+    C --> D["Title and abstract screening"]
+    D --> E["Full-text assessment"]
+    E --> F["Retained literature set: 21 sources"]
+    F --> G["14 peer-reviewed studies"]
+    F --> H["2 preprints"]
+    F --> I["5 standards / official sources"]
+    C -.-> U["Identification, duplicate and exclusion totals not supplied"]
+    D -.-> V["Screening counts not supplied"]
+    E -.-> W["Full-text exclusion counts and reasons not supplied"]
+    classDef reported fill:#e8f5e9,stroke:#287447,color:#163b26;
+    classDef missing fill:#fff3cd,stroke:#a16b00,color:#593900;
+    class F,G,H,I reported;
+    class U,V,W missing;
+```
+
+The interim report records 21 retained sources: 14 peer-reviewed studies, two preprints and five standards or official sources. The original identification, duplicate-removal and screening totals are not supplied, so this is a PRISMA-inspired outline, not a complete PRISMA 2020 flow diagram. See the [research-method explanation and references](docs/DIAGRAMS.md#figure-7-literature-selection-process--prisma-2020-inspired-outline).
 
 ## Evaluation plan
 
