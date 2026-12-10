@@ -10,7 +10,7 @@ See the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) for the 
 
 | Stage | Description | Status |
 | --- | --- | --- |
-| 1 | Setup and common finding format | **In progress** — project structure, development CI and initial Dependabot checks verified; finding schema and its tests outstanding |
+| 1 | Setup and common finding format | **In progress** — v1 finding model and tests verified in draft PR #2; author review and merge outstanding |
 | 2 | Scanner integration | Not started |
 | 3 | Context enrichment | Not started |
 | 4 | Decision engine | Not started |
@@ -228,6 +228,27 @@ The proposed finding contract was reviewed against the upstream Semgrep CE, OSV-
 The draft branch checklist records the two completed design-definition tasks (1.2.02 and 1.2.07). The model, adapter code, validation tests and their CI verification are still outstanding. The draft PR is not ready to merge.
 
 Evidence: [draft PR #2](https://github.com/ymmiah/OpenSecGate/pull/2) and [finding schema design](FINDING_SCHEMA.md).
+
+---
+
+## 10 December 2026 — Stage 1.2 v1 implementation and verification (draft PR #2)
+
+**Work completed:** An AI-assisted implementation of the common finding model, validation exception and synthetic tests was committed in PR #2. The v1 contract now has 15 wire fields, immutable normalised evidence, strict scanner/category and severity rules, explicit optional locations and dependency identities, numeric allowlisted metadata, deterministic SHA-256 finding identifiers, and separate SUCCESS/FAILED/PARTIAL scan outcomes.
+
+**Decisions:** The fixed-order JSON identity encoding excludes severity, message, metadata and timestamps, and uses a source column or optional deterministic occurrence index to distinguish findings. Python's standard library is used, so no new runtime dependency is required. Gitleaks accepts a generic message and does not retain raw secret or match metadata. The adapters still need to sanitise all scanner-supplied evidence; the model alone does not guarantee secret-free reports.
+
+**Test evidence:**
+
+| CI run | Python 3.11.18 | Python 3.15.3 |
+| --- | --- | --- |
+| [#14](https://github.com/ymmiah/OpenSecGate/actions/runs/48534353577) | Ruff UP035 failure; pytest not executed | Ruff UP035 failure; pytest not executed |
+| [#15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) | Ruff and dependency check passed; 73 tests in 0.15s | Ruff and dependency check passed; 73 tests in 0.07s |
+
+The initial failure identified an import that should use collections.abc.Mapping. This was corrected in [ef1fabe](https://github.com/ymmiah/OpenSecGate/commit/ef1fabe4dfbe9d94daf8d0293fbbd64ef93099b4) without changing the quality checks. Both successful jobs uploaded test evidence. Each ran the same 71 model/validation cases plus the two original smoke tests.
+
+**Documentation:** The Figma schema diagram is stored in the repository, with an editable source link in [FINDING_SCHEMA.md](FINDING_SCHEMA.md). The README, diagram collection and checklist have been aligned with the verified results.
+
+**Limitations and next work:** The project author must review and understand the AI-assisted contribution before merge and follow the applicable academic AI-use requirements. Real scanner integration, adapter sanitisation, context enrichment and risk decisions remain outstanding. The first scheduled Dependabot execution and required merge-check verification are still pending. PR #2 stays open for review; no claim is made that it has been merged.
 
 ---
 

@@ -5,7 +5,7 @@
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
 > **Current stage:** Stage 1 — Setup and common finding format (in progress).  
-> **Next task:** Stage 1.2 — review the schema contract and implement the model in draft PR #2.  
+> **Next task:** Stage 1.2 — author review of the implemented v1 contract and final PR #2 checks before merge.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -15,7 +15,7 @@ This checklist is the quick reference for the current development sequence. The 
 
 | Stage | Work | Status |
 | --- | --- | --- |
-| 1 | Setup and common finding format | In progress — development CI verified; schema next |
+| 1 | Setup and common finding format | In progress — v1 model implemented and tested in PR #2; review/merge pending |
 | 2 | Scanner installation and integration | Not started |
 | 3 | Context enrichment | Not started |
 | 4 | Decision engine | Not started |
@@ -44,17 +44,17 @@ This checklist is the quick reference for the current development sequence. The 
 
 **Stage 1.2 — Common finding schema and validation (IN PROGRESS)**
 
-Design review and proposed validation contract: [FINDING_SCHEMA.md](FINDING_SCHEMA.md). The implementation and tests remain outstanding.
+Implemented v1 contract and verified tests: [FINDING_SCHEMA.md](FINDING_SCHEMA.md) and [CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829). Author agreement and merge remain outstanding.
 
-- [ ] 1.2.01 — Review and agree the common finding fields, types and categories.
+- [ ] 1.2.01 — Review and agree the common finding fields, types and categories (v1 contract defined; author approval pending).
 - [x] 1.2.02 — Define required and optional fields, severity and unknown values.
-- [ ] 1.2.03 — Implement the common finding model and validation errors.
-- [ ] 1.2.04 — Define stable identifiers and test repeatability.
-- [ ] 1.2.05 — Test valid findings, missing fields, invalid types and location handling.
-- [ ] 1.2.06 — Test serialisation, safe metadata and sensitive-data handling.
+- [x] 1.2.03 — Implement the common finding model and validation errors.
+- [x] 1.2.04 — Define stable identifiers and test repeatability.
+- [x] 1.2.05 — Test valid findings, missing fields, invalid types and location handling.
+- [x] 1.2.06 — Test serialisation, safe metadata and sensitive-data handling.
 - [x] 1.2.07 — Define how failed scans differ from successful scans with zero findings.
-- [ ] 1.2.08 — Verify the model and validation tests on both CI Python versions.
-- [ ] 1.2.09 — Review and merge the schema PR; update documentation, diagrams and logbook.
+- [x] 1.2.08 — Verify the model and validation tests on both CI Python versions.
+- [ ] 1.2.09 — Review and merge the schema PR; update documentation, diagrams and logbook (documentation updated; review/merge pending).
 
 ### Stage 2 — Scanner integration
 
@@ -150,7 +150,8 @@ This is not a prerequisite for the assessed GitHub Actions evaluation.
 | Dependabot configuration | [Merged PR #1](https://github.com/ymmiah/OpenSecGate/pull/1) |
 | Initial Dependabot checks | [Python packages](https://github.com/ymmiah/OpenSecGate/actions/runs/48517488990), [GitHub Actions](https://github.com/ymmiah/OpenSecGate/actions/runs/48517489365) |
 | Figma diagrams on GitHub | [Diagram documentation](DIAGRAMS.md), [commit](https://github.com/ymmiah/OpenSecGate/commit/5e8e2a76d24760ccead7927d024ae0705ee25321) |
-| Latest reviewed development CI | [Run #10](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) — success |
+| Common finding schema v1 | [PR #2 CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) — 73 tests passed on each Python version |
+| Latest reviewed main-branch development CI | [Run #10](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) — success |
 
 ## 4. How to keep this checklist current
 

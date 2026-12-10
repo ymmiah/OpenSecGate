@@ -1,7 +1,11 @@
 # Common finding schema — version 1
 
 **Stage:** 1.2 — Common finding schema and validation  
-**Status:** AI-assisted v1 implementation in draft PR #2, 10 December 2026. Awaiting CI verification and author review. Scanner adapters are not included.
+**Status:** AI-assisted v1 implementation in draft PR #2, 10 December 2026. Both CI Python environments passed; author review and merge remain pending. Scanner adapters are not included.
+
+![Finding schema v1: field validation, canonical SHA-256 identity, explicit scan outcomes and future adapter integration](diagrams/08-finding-schema.png)
+
+[Edit schema diagram in FigJam](https://www.figma.com/board/uncsyabNnkDYKy5TcTi247)
 
 ## Purpose
 
@@ -93,13 +97,24 @@ The fixed safety rule for a KEV-listed vulnerability or a live secret remains a 
 
 Use synthetic, non-live examples for tests. The scanner-specific severity mappings and fixtures will be defined in Stage 2.
 
+## Verified CI evidence
+
+| Environment | Ruff and dependency check | pytest | Evidence upload |
+| --- | --- | --- | --- |
+| Python 3.11.18 | Passed | 73 passed in 0.15s | Successful |
+| Python 3.15.3 | Passed | 73 passed in 0.07s | Successful |
+
+[Run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) verified implementation commit [ef1fabe](https://github.com/ymmiah/OpenSecGate/commit/ef1fabe4dfbe9d94daf8d0293fbbd64ef93099b4). The same 73 test cases ran on each Python version: 71 model/validation cases and two existing smoke tests. These are not 146 distinct cases. [Run #14](https://github.com/ymmiah/OpenSecGate/actions/runs/48534353577) failed at Ruff (UP035) before pytest ran; the import was corrected to collections.abc.Mapping without bypassing any checks. The later run passed both jobs and uploaded the available JUnit and environment evidence.
+
+Actual scanner reports, scanner-specific severity mapping, adapter sanitisation and risk decisions have not been validated. The synthetic tests establish the common model contract, not end-to-end security-gate effectiveness.
+
 ## Implementation sequence
 
-1. Review this proposed contract against the requirements and available scanner formats.
-2. Agree the field types, defaults, validation behaviour and identity rule.
-3. Implement the model using Python's standard library where practical.
-4. Write and run validation tests on Python 3.11.18 and 3.15.3.
-5. Review the implementation, record CI evidence, and update the checklist and logbook before merging.
+1. Review this proposed contract against the requirements and available scanner formats — design review recorded.
+2. Define the field types, defaults, validation behaviour and identity rule — implemented; author approval remains pending.
+3. Implement the model using Python's standard library — completed in draft PR #2.
+4. Write and run validation tests on Python 3.11.18 and 3.15.3 — passed in run #15.
+5. Review the implementation and evidence before merging — pending author review and final PR checks.
 
 ## Implementation review gates
 

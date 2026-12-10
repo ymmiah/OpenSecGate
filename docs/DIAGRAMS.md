@@ -4,7 +4,7 @@
 
 **Diagram key:** green = verified; amber = outstanding or in progress; grey-blue = proposed design. A passed development check is not evidence that the security gate can detect or prioritise vulnerabilities.
 
-## Figure 1. Development progress and evidence — 10 December 2026
+## Figure 1. Development progress and evidence — initial CI foundation, 10 December 2026
 
 ![Development progress: successful CI and Dependabot activation, with weekly verification and finding schema pending](diagrams/01-development-progress.png)
 
@@ -34,7 +34,7 @@ The initial activation logs confirm that the Python package and GitHub Actions v
 
 [Edit diagram in FigJam](https://www.figma.com/board/cJywXBnZ9DgaljKaTJTHI3)
 
-The project uses existing scanners rather than developing new detection methods. Findings will be normalised, enriched with direct/transitive dependency status, production/development scope, import existence, known exploitation, secret location and workflow privilege, and evaluated against the configured policy. A KEV-listed vulnerability or live secret must BLOCK regardless of the weighted score. A scanner failure must not result in a clean PASS. Planned outputs include written reasons, a pull-request summary, an HTML report and SARIF findings for GitHub's Security tab. None of the scanner or decision-layer modules has been implemented yet.
+The project uses existing scanners rather than developing new detection methods. Findings will be normalised, enriched with direct/transitive dependency status, production/development scope, import existence, known exploitation, secret location and workflow privilege, and evaluated against the configured policy. A KEV-listed vulnerability or live secret must BLOCK regardless of the weighted score. A scanner failure must not result in a clean PASS. Planned outputs include written reasons, a pull-request summary, an HTML report and SARIF findings for GitHub's Security tab. The common model has since been implemented and tested in draft PR #2 (Figure 8); the scanner adapters, context enrichment and policy engine remain planned.
 
 ## Figure 5. Six-stage development roadmap
 
@@ -42,7 +42,7 @@ The project uses existing scanners rather than developing new detection methods.
 
 [Edit diagram in FigJam](https://www.figma.com/board/GaNnnvwGbETc2FIVtMnW35)
 
-The six-stage roadmap has not changed. Development CI was introduced early to help test the work as it progresses. The next task is the common finding schema and its validation tests. The halfway milestone is a proposed development checkpoint, not a claim of 50% academic completion. Evaluation will compare the context-aware gate with a severity-only gate after the code freeze.
+The six-stage roadmap has not changed. Development CI was introduced early to help test the work as it progresses. The v1 finding model and its tests now pass CI in PR #2; review and merge remain pending. The halfway milestone is a proposed development checkpoint, not a claim of 50% academic completion. Evaluation will compare the context-aware gate with a severity-only gate after the code freeze.
 
 ## Figure 6. Future GitHub Actions and Jenkins compatibility
 
@@ -61,6 +61,14 @@ The shared test commands are already in place. Jenkins is a future extension out
 Source: the interim report, Sections 2.0 and Appendix A. The four databases are IEEE Xplore, ACM Digital Library, ScienceDirect and SpringerLink; Google Scholar was used for discovery. The search covered English-language sources published between 2021 and 2026. The report describes a critical review with elements of systematic search. It states that 21 sources were retained, including 14 peer-reviewed studies, two preprints and five standards or official sources. The methodology reference and illustrative incident are additional citations.
 
 This outline follows the identification, screening and inclusion structure of PRISMA 2020, but is **not a complete PRISMA 2020 flow diagram**. The counts of identified records, duplicates, excluded records, reports sought and not retrieved, and reasons for full-text exclusion must be taken from the original search records before a complete diagram can be reported. No missing count has been estimated.
+
+## Figure 8. Common finding schema — v1 implemented in draft PR #2
+
+![Finding schema v1: field validation, canonical SHA-256 identity, explicit scan outcomes and future adapter integration](diagrams/08-finding-schema.png)
+
+[Edit diagram in FigJam](https://www.figma.com/board/uncsyabNnkDYKy5TcTi247) · [Exact schema contract](FINDING_SCHEMA.md)
+
+The model validates evidence fields, derives a versioned SHA-256 identifier and distinguishes scan success, failure and partial outcomes. [CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) passed 73 tests on each Python version. The figure distinguishes implemented validation from the planned scanner adapters, context enrichment and policy decisions. Author review and merge remain pending.
 
 ## References
 

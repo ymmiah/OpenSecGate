@@ -10,11 +10,13 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 10 December 2026:** Stage 1 is in progress. The Python package setup, development CI and initial Dependabot checks are working. The next task is the common finding schema and its validation tests.
+> **Project status — 10 December 2026:** Stage 1 is in progress. The Python package setup, development CI and initial Dependabot checks are working. The v1 common finding model and validation tests are implemented and verified in [PR #2](https://github.com/ymmiah/OpenSecGate/pull/2); author review and merge are pending.
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
 ## Development progress at a glance
+
+*The following figure records the earlier CI foundation milestone; the latest schema results are shown below.*
 
 ![Development progress: successful CI and Dependabot activation, with weekly verification and finding schema pending](docs/diagrams/01-development-progress.png)
 
@@ -29,13 +31,13 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Unit tests | Two package smoke tests passed on each Python version |
+| Unit tests | 73 passed per Python version in PR #2 (71 model/validation cases and two smoke tests) |
 | Development CI | Ten successful runs as at the 10 December checklist review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |
 | PR #1 | Merged; post-merge CI passed |
 
-The [dual-version CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340), [latest reviewed development CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) and [merged dependency configuration PR](https://github.com/ymmiah/OpenSecGate/pull/1) provide the supporting evidence. The two tests establish that the Python package and test environment work. The finding model, scanner adapters, context signals, decision engine and final OpenSecGate GitHub Action are not yet implemented.
+The [dual-version CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340), [latest reviewed development CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) and [merged dependency configuration PR](https://github.com/ymmiah/OpenSecGate/pull/1) provide the supporting evidence. The [schema CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) verifies the v1 model on both Python versions. The scanner adapters, context signals, decision engine and final OpenSecGate GitHub Action remain unimplemented. The AI-assisted model is in PR #2 awaiting author review and merge.
 
 ## Development logbook
 
@@ -194,13 +196,21 @@ Dependabot is configured in `.github/dependabot.yml` and groups eligible Python 
 
 Jenkins is a future compatibility extension. The current shared CI script can be reused on a suitable Jenkins agent, but the Jenkins pipeline, switching procedure and required merge checks have not yet been implemented.
 
-## Next development tasks: common format and Semgrep SARIF adapter
+## Common finding schema v1
 
-The remaining Stage 1 task is to define the common finding schema and test its required and optional fields. Stage 2 will then start by reading a saved **Semgrep SARIF 2.1.0** report and converting its results into that format. Starting with stored scanner output will make it possible to test the adapter without running a new scan for every test.
+![Finding schema v1: field validation, canonical SHA-256 identity, explicit scan outcomes and future adapter integration](docs/diagrams/08-finding-schema.png)
+
+[Edit schema diagram in FigJam](https://www.figma.com/board/uncsyabNnkDYKy5TcTi247) · [Exact field and identity contract](docs/FINDING_SCHEMA.md)
+
+The v1 implementation uses a fixed-order canonical JSON array and SHA-256 to derive identifiers. Validated evidence and explicit scan outcomes are separate from future policy decisions. The model uses no additional runtime dependency. Both Python CI jobs passed 73 tests.
+
+## Next development tasks: schema review and Semgrep SARIF adapter
+
+The remaining Stage 1 schema task is author review and merge of the verified v1 implementation. Stage 2 will then start by reading a saved **Semgrep SARIF 2.1.0** report and converting its results into that format. Starting with stored scanner output will make it possible to test the adapter without running a new scan for every test.
 
 SARIF is a JSON-based format. The fields needed at this stage include `version`, `runs`, `results`, `ruleId`, `message`, `level` and any available file locations or rule metadata. Some details are optional, so missing locations and other optional fields must be handled without inventing information.
 
-The common finding format is planned to include the scanner name, rule identifier, message, severity, file path, line number, stable identifier and relevant scanner metadata. Its final field types will be defined alongside the first tests.
+The [v1 finding contract](docs/FINDING_SCHEMA.md) defines 15 wire fields, strict validation, a versioned identifier and separate scan outcomes.
 
 ### Initial test cases
 
@@ -222,7 +232,7 @@ python -m pytest -q
 python -m ruff check .
 ```
 
-The package smoke tests passed in the [dual-version CI run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340). No scanner or security decision tests have been completed yet.
+The model and package tests passed in [CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829). No scanner integration or security decision tests have been completed yet.
 
 ### Current repository layout
 
@@ -232,6 +242,7 @@ OpenSecGate/
 │   ├── dependabot.yml
 │   └── workflows/ci.yml
 ├── docs/
+│   ├── FINDING_SCHEMA.md
 │   ├── DEPLOYMENT_CHECKLIST.md
 │   ├── DEPENDENCIES.md
 │   ├── DIAGRAMS.md
@@ -239,8 +250,12 @@ OpenSecGate/
 ├── scripts/ci.sh
 ├── src/opensecgate/
 │   ├── __init__.py
+│   ├── models.py
+│   ├── exceptions.py
 │   └── adapters/__init__.py
-├── tests/test_setup.py
+├── tests/
+│   ├── test_setup.py
+│   └── test_models.py
 ├── .gitignore
 ├── pyproject.toml
 └── README.md
@@ -280,7 +295,7 @@ The proposed layout above includes future application files. The current reposit
 
 | Stage | Work | Expected result | Status |
 | --- | --- | --- | --- |
-| 1. Setup and common format | Configure Python 3.11 and 3.15 CI, project packaging and tests; define the normalised finding schema | A consistent basis for the four adapters | In progress — setup and CI verified |
+| 1. Setup and common format | Configure Python 3.11 and 3.15 CI, project packaging and tests; define the normalised finding schema | A consistent basis for the four adapters | In progress — v1 schema CI verified, review/merge pending |
 | 2. Scanner integration | Start with Semgrep SARIF, then add OSV-Scanner, Gitleaks and zizmor | One list of findings from all four scanners | Not started |
 | 3. Context enrichment | Add the six context signals | Findings contain relevant project context | Not started |
 | 4. Decision engine | Read `policy.yml`, apply weights, thresholds and the fixed safety rule | Explainable PASS, WARN or BLOCK decisions | Not started |
@@ -331,4 +346,4 @@ Scanner tools and their output formats may change. Their versions and test repor
 
 ---
 
-**Current status:** Stage 1 — Python 3.11.18 and 3.15.3 development CI and initial Dependabot checks verified. The common finding schema and its tests are next, followed by the Semgrep SARIF adapter in Stage 2.
+**Current status:** Stage 1 — Python 3.11.18 and 3.15.3 development CI and initial Dependabot checks verified. The v1 finding schema and tests passed CI in PR #2; author review and merge are next, followed by scanner readiness and Semgrep in Stage 2.
