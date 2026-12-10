@@ -22,7 +22,7 @@ GitHub Actions are pinned by full commit SHA. The direct Python development depe
 
 ## Planned integrations
 
-The four scanner versions were rechecked and installed in the PR #3 readiness workflow. Positive synthetic tests passed; full readiness verification remains pending. The remaining candidate dependencies are not installed. See [SCANNERS.md](SCANNERS.md) for installation details.
+The four scanner versions were rechecked and installed in the PR #3 readiness workflow. Positive and negative synthetic tests and upstream release comparison passed in [scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829). The first actual scheduled execution and PR merge remain pending. The remaining candidate dependencies are not installed. See [SCANNERS.md](SCANNERS.md) for installation details.
 
 | Tool | Version | Source |
 | --- | --- | --- |

@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 10 December 2026:** Stage 2.1 scanner readiness is in progress. The v1 common finding model is merged in PR #2. PR #3 verifies installation and positive synthetic tests for all four scanners; final negative checks and release review are pending.
+> **Project status — 10 December 2026:** Stage 2.1 scanner readiness is in progress. The v1 common finding model is merged in PR #2. PR #3 has passed installation, positive and negative synthetic tests and upstream release comparison for all four scanners; review and merge remain pending.
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -210,7 +210,7 @@ The v1 implementation uses a fixed-order canonical JSON array and SHA-256 to der
 
 [Edit diagram in FigJam](https://www.figma.com/board/gpo6Ebm11HVe90kd3UsLsP) · [Scanner setup and verification](docs/SCANNERS.md)
 
-The pinned scanner versions are 1.189.0 (Semgrep), 2.7.1 (OSV-Scanner), 8.30.1 (Gitleaks) and 1.33.1 (zizmor). All four tools installed and produced expected positive synthetic findings in CI; full workflow verification is pending. The scanner host is Linux x86-64 with Python 3.11.18; application tests still cover both Python versions.
+The pinned scanner versions are 1.189.0 (Semgrep), 2.7.1 (OSV-Scanner), 8.30.1 (Gitleaks) and 1.33.1 (zizmor). All four tools installed and passed positive and negative synthetic checks, version checks and upstream release comparison in [scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829). The first weekly scheduled execution and PR merge are pending. The scanner host is Linux x86-64 with Python 3.11.18; application tests still cover both Python versions.
 
 ## Next development tasks: scanner readiness review and Semgrep SARIF adapter
 
@@ -355,4 +355,4 @@ Scanner tools and their output formats may change. Their versions and test repor
 
 ---
 
-**Current status:** Stage 2.1 — four scanner installations and positive smoke checks verified in PR #3; full readiness workflow review pending. The Semgrep SARIF adapter follows.
+**Current status:** Stage 2.1 — four scanner installations, positive/negative smoke checks and release comparison verified in PR #3; review and merge pending. The Semgrep SARIF adapter follows.

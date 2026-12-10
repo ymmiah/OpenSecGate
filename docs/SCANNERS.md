@@ -1,6 +1,6 @@
 # Scanner installation and readiness
 
-**Stage 2.1 — PR #3 (installation and positive smoke checks verified; full workflow review pending).**
+**Stage 2.1 — PR #3 (installation, positive/negative smoke checks and upstream release comparison verified; review/merge pending).**
 
 The supported scanner host is Ubuntu 24.04 / Linux x86-64 with Python 3.11.18. The application CI still tests Python 3.11.18 and 3.15.3 independently. Semgrep runs in its own virtual environment to avoid changing the application dependencies.
 
@@ -19,7 +19,7 @@ The latest GitHub release tags were checked on 10 December 2026. The JSON manife
 
 ## Verified results
 
-[Scanner run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48537036119) installed all four pinned releases and verified their versions. The four positive synthetic checks completed before the invalid-option check failed on Gitleaks' tool-specific error code. Earlier runs exposed a zizmor fixture mismatch and OSV's documented exit code 127. The negative test now requires a nonzero exit plus an explicit CLI usage diagnostic. The [updated workflow run #4](https://github.com/ymmiah/OpenSecGate/actions/runs/48537228373) is awaiting full verification. [Development CI #20](https://github.com/ymmiah/OpenSecGate/actions/runs/48537036300) passed Ruff and 73 tests on each Python version. The scheduled release check is not yet verified.
+[Scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829) passed on commit [5e09334](https://github.com/ymmiah/OpenSecGate/commit/5e093347f036d9965f48bc47e749fb92458ba12a). All four pinned releases installed and their executable versions matched. Semgrep detected the synthetic rule, OSV returned public advisory evidence, Gitleaks detected the synthetic marker and zizmor returned an offline audit finding. All four invalid-option tests produced nonzero exits with CLI usage diagnostics (2, 127, 126 and 2 respectively). The upstream release comparison confirmed all four pins were current, and the scanner-readiness artefact uploaded successfully. [Development CI #23](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570767) passed Ruff and 73 tests on each Python version. [Run #4](https://github.com/ymmiah/OpenSecGate/actions/runs/48537228373) had passed smoke checks but encountered an unauthenticated GitHub API rate limit; a step-scoped read-only token was introduced for release comparisons only. No scanner process receives this token from that step. The first actual scheduled execution remains unverified; PR #3 is awaiting review and merge.
 
 ## Run locally on a supported Linux host
 

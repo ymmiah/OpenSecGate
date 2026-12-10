@@ -5,7 +5,7 @@
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
 > **Current stage:** Stage 2 — Scanner readiness (in progress); common finding schema merged.  
-> **Next task:** Stage 2.1 — complete scanner readiness workflow verification and review PR #3.  
+> **Next task:** Stage 2.1 — review PR #3 and confirm final checks before merge; Semgrep adapter follows.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -60,12 +60,12 @@ Implemented v1 contract and verified tests: [FINDING_SCHEMA.md](FINDING_SCHEMA.m
 
 **Stage 2.1 — Scanner readiness (IN PROGRESS)**
 
-All four tools installed and executed against positive synthetic inputs; complete negative checks and release monitoring remain to be verified. See [SCANNERS.md](SCANNERS.md) and [PR #3](https://github.com/ymmiah/OpenSecGate/pull/3).
+All four tools passed installation, version checks and positive/negative synthetic tests. The upstream release comparison passed; the weekly scheduled execution remains unverified. Review and merge of PR #3 are pending. See [SCANNERS.md](SCANNERS.md) and [PR #3](https://github.com/ymmiah/OpenSecGate/pull/3).
 
 - [x] 2.1.01 — Recheck official releases and compatibility; pin selected scanner versions.
 - [x] 2.1.02 — Implement shared, verified scanner installation and version-check commands.
 - [x] 2.1.03 — Verify installation and execution of Semgrep, OSV-Scanner, Gitleaks and zizmor.
-- [ ] 2.1.04 — Establish external scanner update monitoring beyond existing Dependabot coverage.
+- [x] 2.1.04 — Establish external scanner update monitoring beyond existing Dependabot coverage.
 
 **Stages 2.2–2.5 — Individual adapters**
 
@@ -154,7 +154,7 @@ This is not a prerequisite for the assessed GitHub Actions evaluation.
 | Figma diagrams on GitHub | [Diagram documentation](DIAGRAMS.md), [commit](https://github.com/ymmiah/OpenSecGate/commit/5e8e2a76d24760ccead7927d024ae0705ee25321) |
 | Common finding schema v1 | [PR #2 CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) — 73 tests passed on each Python version |
 | Latest reviewed main-branch development CI | [Run #17](https://github.com/ymmiah/OpenSecGate/actions/runs/48535735578) — success |
-| Scanner readiness | [Scanner run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48537036119) — installation/version/positive checks verified; negative check failed |
+| Scanner readiness | [Scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829) — all four installations, versions, positive/negative checks and release review passed; schedule pending |
 
 ## 4. How to keep this checklist current
 

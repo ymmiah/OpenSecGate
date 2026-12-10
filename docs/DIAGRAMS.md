@@ -76,7 +76,7 @@ The model validates evidence fields, derives a versioned SHA-256 identifier and 
 
 [Edit diagram in FigJam](https://www.figma.com/board/gpo6Ebm11HVe90kd3UsLsP) · [Scanner documentation](SCANNERS.md)
 
-All four tools installed and produced positive synthetic findings in PR #3. Full negative-command verification and release monitoring are still pending. The diagram shows the workflow design rather than a claim of a fully passing run.
+All four tools installed and passed positive and negative synthetic checks and upstream release comparison in [scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829). The first scheduled execution and PR review/merge remain pending.
 
 ## References
 
