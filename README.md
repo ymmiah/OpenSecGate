@@ -8,7 +8,7 @@ Most CI/CD security checks depend heavily on the severity reported by a scanner.
 
 The aim is **not to create another vulnerability scanner**. OpenSecGate will use four open-source tools, normalise their findings and apply a policy that considers both severity and the context in which the problem was found.
 
-> **Project status:** The Python project structure and development-tool configuration are in place. The common finding schema, scanner adapters, decision engine, command-line interface and GitHub Action are not yet implemented.
+> **Project status:** The Python project structure and development CI are in place. The first CI run passed two package smoke tests. The common finding schema, scanner adapters, decision engine, command-line interface and GitHub Action are not yet implemented.
 
 ## Development logbook
 
@@ -89,7 +89,7 @@ The project will not develop new vulnerability detection methods, provide a web 
 
 | Tool | Purpose |
 | --- | --- |
-| Python 3.11 | Main programming language and runtime |
+| Python 3.11 | Research baseline; Python 3.15 is also included in compatibility checks |
 | Git | Version control |
 | `venv` and `pip` | Python environment and package management |
 | `pytest` | Tests for adapters, validation and decision logic |
@@ -110,7 +110,7 @@ git clone https://github.com/ymmiah/OpenSecGate.git
 cd OpenSecGate
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
+python -m pip install pip==26.3.1
 python -m pip install -e ".[dev]"
 python --version
 ```
@@ -122,12 +122,14 @@ git clone https://github.com/ymmiah/OpenSecGate.git
 cd OpenSecGate
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+python -m pip install pip==26.3.1
 python -m pip install -e ".[dev]"
 python --version
 ```
 
-The Python version should be **3.11.x**. The virtual environment (`.venv/`) is excluded from version control by `.gitignore`.
+The research baseline remains Python 3.11.18. The development CI also checks Python 3.15.3, the latest stable release on 10 December 2026. The package retains Python 3.11-compatible syntax; intermediate versions are not currently covered by the CI matrix. The virtual environment (`.venv/`) is excluded from version control by `.gitignore`.
+
+The [dependency version register](docs/DEPENDENCIES.md) records the current release sources and planned scanner versions. Direct development dependencies and the build backend are pinned; CI records the resolved environment for each Python version.
 
 ## First development stage: Semgrep SARIF adapter
 
@@ -157,7 +159,7 @@ python -m pytest -q
 python -m ruff check .
 ```
 
-No test results are claimed at this stage, as the implementation and test suite are still to be written.
+The initial package smoke tests passed in [CI run #1](https://github.com/ymmiah/OpenSecGate/actions/runs/48515327817). No scanner or security decision tests have been completed yet.
 
 ### Planned project layout
 
@@ -232,4 +234,4 @@ Scanner tools and their output formats may change. Their versions and test repor
 
 ---
 
-**Current status:** Stage 1 — Python project structure prepared. The common finding schema and its tests are next, followed by the Semgrep SARIF adapter in Stage 2.
+**Current status:** Stage 1 — Python project structure and initial development CI prepared. The common finding schema and its tests are next, followed by the Semgrep SARIF adapter in Stage 2.

@@ -1,0 +1,42 @@
+# Dependency versions
+
+Checked against official project release pages on 10 December 2026.
+
+Python 3.11 remains the research baseline specified in the interim report. The development workflow also checks the current stable Python 3.15 release. Code will remain compatible with Python 3.11. Compatibility is assessed through the CI results, not inferred solely from the package version.
+
+## Development environment
+
+| Tool | Version | Source |
+| --- | --- | --- |
+| Python (baseline) | 3.11.18 | [Python.org](https://www.python.org/downloads/release/python-31118/) |
+| Python (latest stable) | 3.15.3 | [Python.org](https://www.python.org/downloads/release/python-3153/) |
+| pip | 26.3.1 | [PyPI](https://pypi.org/project/pip/26.3.1/) |
+| setuptools | 84.2.1 | [PyPI](https://pypi.org/project/setuptools/84.2.1/) |
+| pytest | 9.2.0 | [PyPI](https://pypi.org/project/pytest/9.2.0/) |
+| Ruff | 0.17.6 | [PyPI](https://pypi.org/project/ruff/0.17.6/) |
+| actions/checkout | v7.0.1 | [GitHub](https://github.com/actions/checkout/releases/tag/v7.0.1) |
+| actions/setup-python | v7.1.0 | [GitHub](https://github.com/actions/setup-python/releases/tag/v7.1.0) |
+| actions/upload-artifact | v7.0.2 | [GitHub](https://github.com/actions/upload-artifact/releases/tag/v7.0.2) |
+
+GitHub Actions are pinned by full commit SHA. The direct Python development dependencies and build backend are pinned; transitive dependencies are recorded at each CI run but are not yet fully locked. Ubuntu 24.04 is the selected runner image, rather than a floating ubuntu-latest label.
+
+## Planned integrations
+
+These are the latest releases identified at the time of review, not installed or tested scanner integrations. Recheck official sources and platform compatibility when each integration begins.
+
+| Tool | Version | Source |
+| --- | --- | --- |
+| Semgrep | v1.189.0 | [GitHub](https://github.com/semgrep/semgrep/releases/tag/v1.189.0) |
+| OSV-Scanner | v2.7.1 | [GitHub](https://github.com/google/osv-scanner/releases/tag/v2.7.1) |
+| Gitleaks | v8.30.1 | [GitHub](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) |
+| zizmor | v1.33.1 | [GitHub](https://github.com/zizmorcore/zizmor/releases/tag/v1.33.1) |
+| PyYAML | 6.0.4 | [PyPI](https://pypi.org/project/PyYAML/6.0.4/) |
+| pytest-cov | 7.1.0 | [PyPI](https://pypi.org/project/pytest-cov/7.1.0/) |
+| build | 1.6.1 | [PyPI](https://pypi.org/project/build/1.6.1/) |
+| Jenkins | 2.580.3 LTS | [Jenkins](https://www.jenkins.io/download/) |
+
+Jenkins is a later extension. The weekly Jenkins release is 2.594; the LTS line is preferred for this project's testing infrastructure.
+
+## Update approach
+
+Review upstream releases regularly. Test updates against the research baseline and current Python release before adopting them. Preserve the exact versions, fixtures and policy used for the formal evaluation. Changes after the code freeze must not silently alter benchmark results.

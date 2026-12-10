@@ -6,7 +6,7 @@ from importlib.metadata import version
 
 
 def test_python_version():
-    assert sys.version_info[:2] == (3, 11)
+    assert (3, 11) <= sys.version_info[:2] < (3, 16)
 
 
 def test_package_import():
