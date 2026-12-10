@@ -1,17 +1,17 @@
-# Common finding schema — proposed design
+# Common finding schema — version 1
 
 **Stage:** 1.2 — Common finding schema and validation  
-**Status:** Proposed contract reviewed against upstream documentation on 10 December 2026; awaiting implementation and validation. No model or adapter implementation is included.
+**Status:** AI-assisted v1 implementation in draft PR #2, 10 December 2026. Awaiting CI verification and author review. Scanner adapters are not included.
 
 ## Purpose
 
 Semgrep, OSV-Scanner, Gitleaks and zizmor produce different outputs. OpenSecGate needs one consistent format before context enrichment and policy evaluation can be developed. The format must retain the evidence required by the later decision layer without assuming that all scanners supply the same information.
 
-## Proposed finding contract
+## Finding contract — v1
 
 | Field | Type | Required | Validation and meaning |
 | --- | --- | --- | --- |
-| finding_id | string | Yes | Non-empty stable identifier; generated from agreed non-sensitive identity fields. |
+| finding_id | string | Generated / required on wire | Derived as v1: followed by 64 lower-case SHA-256 hexadecimal characters. Not accepted as constructor input. |
 | scanner | enum | Yes | semgrep, osv-scanner, gitleaks or zizmor. |
 | rule_id | string | Yes | Original rule or advisory identifier; a scanner-specific mapping must be documented. |
 | category | enum | Yes | code, dependency, secret or workflow; consistent with the scanner mapping. |
@@ -19,12 +19,15 @@ Semgrep, OSV-Scanner, Gitleaks and zizmor produce different outputs. OpenSecGate
 | message | string | Yes | Non-empty, sanitised description; never contain a detected secret. |
 | file_path | string or null | No | Repository-relative path where available; do not invent locations. |
 | line_number | positive integer or null | No | One-based location; reject booleans, zero and negative values. |
+| column_number | positive integer or null | No | One-based source column; requires line_number. |
+| package_ecosystem | string or null | No | Dependency ecosystem, e.g. PyPI or npm; requires package_name. |
 | package_name | string or null | No | Package identity where the scanner supplies it. |
 | package_version | string or null | No | Affected installed or resolved version where available. |
+| occurrence_index | positive integer or null | No | Optional deterministic occurrence discriminator; assigned by an adapter only where justified. |
 | vulnerability_ids | list of strings | No | Original advisory identifiers such as CVE or GHSA; empty list if none supplied. |
-| metadata | object | No | Allowlisted, JSON-compatible, non-sensitive evidence; default empty object. |
+| metadata | object | No | Scanner-specific numeric location fields only; default empty object. |
 
-The model should support JSON serialisation. Missing optional scalar values remain null; empty collections are distinct from missing required fields. Unknown severity must remain explicit. The adapter must not invent a value to make a malformed result pass validation.
+The model exports a JSON-compatible dictionary with every field. The wire reader requires the five non-derived required fields and the supplied finding_id, recomputes the identifier, and rejects unknown fields. Missing optional fields use their documented defaults. The model uses frozen dataclasses with copied immutable collection contents. Missing optional scalar values remain null; empty collections are distinct from missing required fields. Unknown severity must remain explicit. The adapter must not invent a value to make a malformed result pass validation.
 
 The model does not calculate risk or include a PASS/WARN/BLOCK outcome. Those are later stages.
 
@@ -53,15 +56,22 @@ Source references, checked 10 December 2026:
 
 Required strings must be non-empty after checking whitespace; do not silently coerce numbers, booleans or other types into text. Missing optional scalar fields are null, while collection defaults are independent for each finding. A location without a line number is valid; a line number without a file path is invalid. Repository-relative paths must not traverse outside the repository. Preserve case rather than assuming paths are case-insensitive.
 
-Only explicitly supported, scanner-specific metadata may be retained. Do not treat arbitrary JSON-compatible content as automatically safe. Adapters must redact or discard sensitive upstream data before constructing a normalised finding, and errors should identify invalid fields rather than echo untrusted values. Synthetic secret fixtures must be used for negative tests.
+Only explicitly supported, scanner-specific metadata may be retained. For Semgrep, Gitleaks and zizmor, end_line and end_column are the only allowed keys, with positive integer values and consistent location ranges. OSV metadata is empty in v1; package identity is stored in first-class fields. Gitleaks message must be exactly 'Potential secret detected.' The model rejects control characters and lone Unicode surrogates in strings. Paths must be canonical repository-relative POSIX paths; absolute paths, colons, backslashes, empty segments, '.' and '..' are rejected. Dependency package details require a package name and are valid only for dependency findings. This is structural validation, not universal secret detection: arbitrary scanner text or path names cannot be proven secret-free by the model alone. Do not treat arbitrary JSON-compatible content as automatically safe. Adapters must redact or discard sensitive upstream data before constructing a normalised finding, and errors should identify invalid fields rather than echo untrusted values. Synthetic secret fixtures must be used for negative tests.
 
 ## Stable identity
 
-A proposed v1 identity design uses a deterministic SHA-256 digest of a canonical, versioned representation of non-sensitive identifying fields. Candidates are scanner, rule identifier, repository-relative path, line number, package ecosystem, name and version. Explicit nulls must be distinguished from empty text. A safe occurrence discriminator (for example, a source column when available) may be necessary when several distinct findings share a line. Confirm the exact field list and canonical encoding during implementation; do not use Python's process-dependent built-in hash or hash raw secret values. The identifier is scoped to a repository/scan context and is not a guarantee of cross-repository uniqueness, persistence across code movements or cross-scanner deduplication. Test repeatability and the known collision-prone cases before claiming this requirement is satisfied.
+Version 1 uses a fixed-order JSON array:
+
+```text
+["opensecgate:finding:v1", scanner, rule_id, file_path, line_number,
+ column_number, package_ecosystem, package_name, package_version, occurrence_index]
+```
+
+Encode with Python json.dumps using ensure_ascii=True and separators=(",", ":"), no whitespace or Unicode normalisation, followed by UTF-8 encoding. Nulls are JSON null. SHA-256 of these bytes is encoded as lowercase hexadecimal with prefix v1:. Severity, message, metadata, advisory aliases and timestamps are not identity inputs. Case and exact spelling are retained. The adapter must use stable safe occurrence indices only when justified and must not derive any field from a raw secret. The identifier is repository-context scoped and does not guarantee persistence after source movement, cross-scanner or cross-repository deduplication. Distinct findings that share every identity input share an identifier; adapters must handle ambiguous occurrences rather than silently deduplicating them. Reference-vector and distinct-location tests establish the encoding; actual upstream occurrence mapping is a Stage 2 requirement.
 
 ## Scan outcome is separate from finding severity
 
-A separate proposed scan outcome records the scanner, status (SUCCESS, FAILED or PARTIAL), findings and a sanitised diagnostic when applicable. SUCCESS means the report was valid and the scanner-specific execution outcome was accepted; a non-zero exit code alone is not sufficient to determine failure, because scanners may use it to report findings. FAILED and PARTIAL remain explicit even if some findings are present. A missing scanner result must not be interpreted as an empty successful scan. A successful scan with an empty finding list is not the same as a failed, malformed or unreadable report. The later decision layer must not interpret a failure as a clean PASS.
+A separate scan outcome records the scanner, status (SUCCESS, FAILED or PARTIAL), findings and a fixed diagnostic code when applicable. SUCCESS requires no diagnostic; FAILED and PARTIAL require one of REPORT_UNREADABLE, REPORT_INVALID, EXECUTION_FAILED, INCOMPLETE_REPORT, UNSUPPORTED_FORMAT or SCANNER_UNAVAILABLE. Every finding must belong to the same scanner. SUCCESS means the report was valid and the scanner-specific execution outcome was accepted; a non-zero exit code alone is not sufficient to determine failure, because scanners may use it to report findings. FAILED and PARTIAL remain explicit even if some findings are present. A missing scanner result must not be interpreted as an empty successful scan. A successful scan with an empty finding list is not the same as a failed, malformed or unreadable report. The later decision layer must not interpret a failure as a clean PASS.
 
 The fixed safety rule for a KEV-listed vulnerability or a live secret remains a Stage 4 requirement.
 
@@ -78,7 +88,7 @@ The fixed safety rule for a KEV-listed vulnerability or a live secret remains a 
 | Repeatable identity | Same agreed identity inputs yield the same identifier. |
 | Distinct identities | Different findings are not accidentally collapsed in tested cases. |
 | JSON round trip | Agreed field values and types are preserved. |
-| Sensitive metadata and messages | Raw credentials and secret snippets cannot enter normalised reports. |
+| Sensitive metadata and messages | Reject arbitrary metadata and non-generic Gitleaks messages; adapters must still sanitise all upstream text. |
 | Scan error versus empty scan | Represented as distinct outcomes. |
 
 Use synthetic, non-live examples for tests. The scanner-specific severity mappings and fixtures will be defined in Stage 2.
@@ -101,6 +111,6 @@ Use synthetic, non-live examples for tests. The scanner-specific severity mappin
 
 ## Acceptance criteria
 
-Stage 1.2 is not complete until the model and validation tests exist, both Python CI jobs pass, and the results are reviewed and documented. This draft is a design proposal rather than evidence that those tasks have passed.
+Stage 1.2 is not complete until the model and validation tests exist, both Python CI jobs pass, and the results are reviewed and documented. The implementation is AI-assisted and must be reviewed and understood by the project author before merge. This document alone is not evidence of successful tests.
 
 References: [deployment checklist](DEPLOYMENT_CHECKLIST.md), [development logbook](LOGBOOK.md), [dependency register](DEPENDENCIES.md).
