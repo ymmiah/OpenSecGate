@@ -4,7 +4,7 @@ This logbook records the work completed on OpenSecGate, the decisions made durin
 
 The project follows the six-stage development roadmap in the [README](../README.md). The planned code-freeze date is **12 February 2027**; evaluation follows the code freeze.
 
-See [Project diagrams](DIAGRAMS.md) for the visual development and research-method overview.
+See the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) for the current task, completed checks and remaining sequence. See [Project diagrams](DIAGRAMS.md) for the visual development and research-method overview.
 
 ## Development progress
 
@@ -215,6 +215,12 @@ No application implementation or test logic was changed in this documentation re
 
 ---
 
+## 10 December 2026 — Development and deployment checklist
+
+A version-controlled [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) was added to make the current task and remaining sequence easy to review. The checklist preserves the six-stage roadmap, records only verified completed tasks and separates the planned Jenkins extension from the assessed GitHub Actions work. Development CI run #10 completed successfully following the diagram update. No application implementation was added in this documentation task.
+
+---
+
 ## Logbook update format
 
-New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Where a task continues over several days, record the progress without describing it as finished.
+New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.

@@ -12,6 +12,8 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 > **Project status — 10 December 2026:** Stage 1 is in progress. The Python package setup, development CI and initial Dependabot checks are working. The next task is the common finding schema and its validation tests.
 
+**[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
+
 ## Development progress at a glance
 
 ![Development progress: successful CI and Dependabot activation, with weekly verification and finding schema pending](docs/diagrams/01-development-progress.png)
@@ -28,12 +30,12 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
 | Unit tests | Two package smoke tests passed on each Python version |
-| Development CI | Eight successful runs as at the 10 December review |
+| Development CI | Ten successful runs as at the 10 December checklist review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |
 | PR #1 | Merged; post-merge CI passed |
 
-The [dual-version CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340), [latest reviewed development CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48519888874) and [merged dependency configuration PR](https://github.com/ymmiah/OpenSecGate/pull/1) provide the supporting evidence. The two tests establish that the Python package and test environment work. The finding model, scanner adapters, context signals, decision engine and final OpenSecGate GitHub Action are not yet implemented.
+The [dual-version CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340), [latest reviewed development CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) and [merged dependency configuration PR](https://github.com/ymmiah/OpenSecGate/pull/1) provide the supporting evidence. The two tests establish that the Python package and test environment work. The finding model, scanner adapters, context signals, decision engine and final OpenSecGate GitHub Action are not yet implemented.
 
 ## Development logbook
 
@@ -230,6 +232,7 @@ OpenSecGate/
 │   ├── dependabot.yml
 │   └── workflows/ci.yml
 ├── docs/
+│   ├── DEPLOYMENT_CHECKLIST.md
 │   ├── DEPENDENCIES.md
 │   ├── DIAGRAMS.md
 │   └── LOGBOOK.md

@@ -1,0 +1,160 @@
+# OpenSecGate — Development and Deployment Checklist
+
+**Last verified: 10 December 2026**
+
+This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
+
+> **Current stage:** Stage 1 — Setup and common finding format (in progress).  
+> **Next task:** Stage 1.2 — Common finding schema and validation.  
+> **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
+> **Planned code freeze:** 12 February 2027.
+
+[Development logbook](LOGBOOK.md) · [Project diagrams](DIAGRAMS.md) · [Dependency versions](DEPENDENCIES.md) · [GitHub Actions](https://github.com/ymmiah/OpenSecGate/actions)
+
+## 1. Progress at a glance
+
+| Stage | Work | Status |
+| --- | --- | --- |
+| 1 | Setup and common finding format | In progress — development CI verified; schema next |
+| 2 | Scanner installation and integration | Not started |
+| 3 | Context enrichment | Not started |
+| 4 | Decision engine | Not started |
+| 5 | CLI, GitHub Action and deployment | Not started |
+| 6 | Research evaluation | Not started |
+| Extension | Jenkins compatibility | Planned outside the original assessed platform scope |
+
+## 2. Development sequence
+
+### Stage 1 — Setup and common finding format
+
+**Stage 1.1 — Development environment and CI**
+
+- [x] 1.1.01 — Prepare GitHub repository and Python package structure.
+- [x] 1.1.02 — Configure and pin direct development dependencies and build backend.
+- [x] 1.1.03 — Add shared CI test script.
+- [x] 1.1.04 — Configure GitHub Actions for pushes, pull requests and manual runs.
+- [x] 1.1.05 — Verify package installation and two smoke tests on Python 3.11.18 and 3.15.3.
+- [x] 1.1.06 — Verify Ruff and dependency consistency checks on both Python versions.
+- [x] 1.1.07 — Upload JUnit, commit and dependency environment evidence.
+- [x] 1.1.08 — Configure grouped Dependabot updates every Monday at 09:00 UK time.
+- [x] 1.1.09 — Merge dependency configuration PR and verify all four initial Dependabot jobs.
+- [x] 1.1.10 — Update README, development logbook and seven Figma diagrams.
+- [ ] 1.1.11 — Verify the first weekly Dependabot execution on or after 14 December 2026.
+- [ ] 1.1.12 — Configure and verify required CI merge checks, including a controlled negative test.
+
+**Stage 1.2 — Common finding schema and validation (NEXT)**
+
+- [ ] 1.2.01 — Review and agree the common finding fields, types and categories.
+- [ ] 1.2.02 — Define required and optional fields, severity and unknown values.
+- [ ] 1.2.03 — Implement the common finding model and validation errors.
+- [ ] 1.2.04 — Define stable identifiers and test repeatability.
+- [ ] 1.2.05 — Test valid findings, missing fields, invalid types and location handling.
+- [ ] 1.2.06 — Test serialisation, safe metadata and sensitive-data handling.
+- [ ] 1.2.07 — Define how failed scans differ from successful scans with zero findings.
+- [ ] 1.2.08 — Verify the model and validation tests on both CI Python versions.
+- [ ] 1.2.09 — Review and merge the schema PR; update documentation, diagrams and logbook.
+
+### Stage 2 — Scanner integration
+
+**Stage 2.1 — Scanner readiness**
+
+- [ ] 2.1.01 — Recheck official releases and compatibility; pin selected scanner versions.
+- [ ] 2.1.02 — Implement shared, verified scanner installation and version-check commands.
+- [ ] 2.1.03 — Verify installation and execution of Semgrep, OSV-Scanner, Gitleaks and zizmor.
+- [ ] 2.1.04 — Establish external scanner update monitoring beyond existing Dependabot coverage.
+
+**Stages 2.2–2.5 — Individual adapters**
+
+- [ ] 2.2.01 — Prepare sanitised Semgrep SARIF fixtures; implement and test the Semgrep adapter.
+- [ ] 2.3.01 — Prepare sanitised OSV-Scanner fixtures; implement and test the OSV adapter.
+- [ ] 2.4.01 — Prepare synthetic, non-live secret fixtures; implement and test the Gitleaks adapter.
+- [ ] 2.5.01 — Prepare zizmor fixtures; implement and test the workflow adapter.
+
+**Stage 2.6 — Combined integration**
+
+- [ ] 2.6.01 — Convert all four scanner outputs to the common format.
+- [ ] 2.6.02 — Test empty, malformed, unsupported and failed scanner reports.
+- [ ] 2.6.03 — Verify combined results, record scanner versions and preserve evidence.
+- [ ] 2.6.04 — Review and merge integration changes with passing CI; update documentation.
+
+### Stage 3 — Context enrichment
+
+- [ ] 3.01 — Direct or transitive dependency.
+- [ ] 3.02 — Production or development dependency.
+- [ ] 3.03 — Imported in source code.
+- [ ] 3.04 — Known exploitation: CISA KEV and EPSS.
+- [ ] 3.05 — Secret location: live code or fixture.
+- [ ] 3.06 — Workflow privilege: write permissions, risky triggers and unpinned actions.
+- [ ] 3.07 — Handle unknown and inapplicable context safely.
+- [ ] 3.08 — Test all six signals, combined enrichment and error handling.
+- [ ] 3.09 — Review and merge the context changes; update evidence and documentation.
+
+### Halfway development milestone
+
+- [ ] H.01 — Complete the first three development stages.
+- [ ] H.02 — Demonstrate four scanner outputs, common findings and six context signals.
+- [ ] H.03 — Verify automated integration tests and save the demonstration evidence.
+
+This is a proposed development checkpoint, not a percentage of an academic mark.
+
+### Stage 4 — Decision engine
+
+- [ ] 4.01 — Define and validate the weights and thresholds in policy.yml.
+- [ ] 4.02 — Implement context-aware PASS, WARN and BLOCK decisions with written reasons.
+- [ ] 4.03 — Enforce the fixed safety rule: KEV-listed vulnerabilities and live secrets must BLOCK.
+- [ ] 4.04 — Ensure a scanner, input or policy failure cannot produce a clean PASS.
+- [ ] 4.05 — Test decision boundaries, safety overrides and invalid policy.
+- [ ] 4.06 — Review and merge verified decision-engine changes; update documentation.
+
+### Stage 5 — CLI, GitHub Action and deployment
+
+- [ ] 5.01 — Implement and test the CLI and documented exit-code behaviour.
+- [ ] 5.02 — Package the OpenSecGate GitHub Action and define inputs and outputs.
+- [ ] 5.03 — Generate written reasons, PR summary, HTML report and SARIF output.
+- [ ] 5.04 — Verify minimum permissions and authorised report upload.
+- [ ] 5.05 — Demonstrate an end-to-end successful pipeline and a blocked unsafe pipeline.
+- [ ] 5.06 — Verify installation in a separate test repository; record release and commit traceability.
+- [ ] 5.07 — Complete regression tests and release documentation.
+- [ ] 5.08 — Freeze and tag the evaluated version by the planned 12 February 2027 date.
+
+### Stage 6 — Research evaluation
+
+- [ ] 6.01 — Prepare 60 labelled benchmark cases, including 10 context traps.
+- [ ] 6.02 — Implement the severity-only comparison and use identical stored scanner evidence.
+- [ ] 6.03 — Independently label a sample and measure agreement using Cohen's kappa.
+- [ ] 6.04 — Measure precision, recall, F1-score and high-risk miss rate.
+- [ ] 6.05 — Conduct ±50% weight sensitivity and context-signal ablation tests.
+- [ ] 6.06 — Measure pipeline overhead across 5–10 public repositories.
+- [ ] 6.07 — Preserve results, versions, fixtures and evaluation limitations.
+- [ ] 6.08 — Complete evaluation documentation and final demonstration.
+
+### Future extension — Jenkins
+
+This is not a prerequisite for the assessed GitHub Actions evaluation.
+
+- [ ] J.01 — Configure a compatible Jenkins agent and shared test environment.
+- [ ] J.02 — Add a Jenkinsfile that reuses shared CI commands.
+- [ ] J.03 — Compare both providers against the same commit and test inputs.
+- [ ] J.04 — Verify trusted GitHub status reporting, failure blocking and controlled provider handover.
+- [ ] J.05 — Document switching, rollback and evidence; keep the research baseline unchanged.
+
+## 3. Verification evidence
+
+| Completed work | Evidence |
+| --- | --- |
+| Package setup | [Initial setup](https://github.com/ymmiah/OpenSecGate/commit/4c2763c07b0b2f92ff145204e7b832bbe6d0fcd4) |
+| First development CI | [Run #1](https://github.com/ymmiah/OpenSecGate/actions/runs/48515327817) |
+| Dual Python compatibility | [Run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340) |
+| Dependabot configuration | [Merged PR #1](https://github.com/ymmiah/OpenSecGate/pull/1) |
+| Initial Dependabot checks | [Python packages](https://github.com/ymmiah/OpenSecGate/actions/runs/48517488990), [GitHub Actions](https://github.com/ymmiah/OpenSecGate/actions/runs/48517489365) |
+| Figma diagrams on GitHub | [Diagram documentation](DIAGRAMS.md), [commit](https://github.com/ymmiah/OpenSecGate/commit/5e8e2a76d24760ccead7927d024ae0705ee25321) |
+| Latest reviewed development CI | [Run #10](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) — success |
+
+## 4. How to keep this checklist current
+
+For every development task, review the plan first, implement the agreed changes on a branch, test locally where possible, open a pull request, verify CI, review the results and merge only when appropriate.
+
+Update this checklist and the logbook after each meaningful verified change. Keep task IDs stable, preserve completed work, move the **Next task** label to the next outstanding implementation item and add links to the relevant commits, pull requests or workflow runs. Tick a box only when all parts of that task have been evidenced. Leave partially completed tasks unchecked and describe their status in the logbook. If a regression invalidates a completed check, reopen it and record why.
+
+Planned work, successful package smoke tests and actual security-gate functionality must remain distinct. Do not tick an installation, deployment, scheduled run or evaluation task just because its configuration exists. GitHub Markdown checkboxes are a version-controlled status record, not an automatic test result.
+
