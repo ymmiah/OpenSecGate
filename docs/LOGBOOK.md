@@ -4,11 +4,13 @@ This logbook records the work completed on OpenSecGate, the decisions made durin
 
 The project follows the six-stage development roadmap in the [README](../README.md). The planned code-freeze date is **12 February 2027**; evaluation follows the code freeze.
 
+See [Project diagrams](DIAGRAMS.md) for the visual development and research-method overview.
+
 ## Development progress
 
 | Stage | Description | Status |
 | --- | --- | --- |
-| 1 | Setup and common finding format | **In progress** — project structure and development CI verified; finding schema and its tests outstanding |
+| 1 | Setup and common finding format | **In progress** — project structure, development CI and initial Dependabot checks verified; finding schema and its tests outstanding |
 | 2 | Scanner integration | Not started |
 | 3 | Context enrichment | Not started |
 | 4 | Decision engine | Not started |
@@ -148,6 +150,67 @@ Evidence: [commit 36520d68](https://github.com/ymmiah/OpenSecGate/commit/36520d6
 A follow-up change proposes grouped weekly Dependabot version-update pull requests for Python packages and GitHub Actions. This is intended to make dependency review easier without automatically changing the research environment. The configuration is pending review and merge; its scheduled operation has not yet been verified.
 
 The four scanner integrations and Jenkins are still planned. The successful CI result does not demonstrate vulnerability detection or risk evaluation. The next implementation task remains the common finding schema and its tests.
+
+---
+
+## 10 December 2026 — Dependabot activation and end-of-day review
+
+**Stage:** 1 — Setup and common format  
+**Focus:** Verify the development infrastructure and document what has actually been completed.
+
+### Work carried out
+
+The dependency update configuration was prepared in PR #1, with Python packages and GitHub Actions grouped into one weekly version-update process. The schedule was set for Monday at 09:00 UK time. After the pull-request checks passed, the PR was merged into `main`. The post-merge development workflow also passed.
+
+Four initial Dependabot jobs then ran on the default branch, two for the Python package ecosystem and two for GitHub Actions. All four completed successfully. The grouped version-check logs reported that no updates were needed for pytest 9.2.0, Ruff 0.17.6, setuptools 84.2.1, checkout 7.0.1, setup-python 7.1.0 and upload-artifact 7.0.2. No dependency update pull request was needed.
+
+### Today's verified results
+
+| Check | Observed result |
+| --- | --- |
+| Development CI runs as at this review | 6 successful; no failed runs in the retrieved history |
+| Python 3.11.18 smoke tests | 2 passed in 0.01 seconds in run #3 |
+| Python 3.15.3 smoke tests | 2 passed in 0.03 seconds in run #3 |
+| Ruff and dependency consistency | Passed on both Python versions |
+| Initial Dependabot jobs | 4 of 4 successful |
+| PR #1 | Merged; post-merge CI successful |
+| First Monday scheduled update | Not yet due — 14 December 2026, 09:00 UK time |
+
+The two Python jobs ran the same two smoke tests; they are not four distinct test cases. These results confirm that the development environment and dependency checks work. They do not show that OpenSecGate can identify or prioritise vulnerabilities.
+
+### Evidence
+
+- [First CI run](https://github.com/ymmiah/OpenSecGate/actions/runs/48515327817)
+- [Dual Python compatibility run](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340)
+- [PR #1 and post-merge verification checklist](https://github.com/ymmiah/OpenSecGate/pull/1)
+- [Merge commit 1d5e519d](https://github.com/ymmiah/OpenSecGate/commit/1d5e519d77ce83f1b941b5c144654a5dad0b8bb0)
+- [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/48517474188)
+- Initial Dependabot runs: [pip 1](https://github.com/ymmiah/OpenSecGate/actions/runs/48517482894), [pip 2](https://github.com/ymmiah/OpenSecGate/actions/runs/48517488990), [GitHub Actions 1](https://github.com/ymmiah/OpenSecGate/actions/runs/48517485391), [GitHub Actions 2](https://github.com/ymmiah/OpenSecGate/actions/runs/48517489365).
+
+### Visual summary
+
+```mermaid
+flowchart TD
+    A["Development CI established"] --> B["Python 3.11.18 and 3.15.3: both passed"]
+    B --> C["PR #1 merged and post-merge CI passed"]
+    C --> D["Dependabot: all 4 initial jobs passed"]
+    D --> E["Weekly schedule configured; first run pending"]
+    D --> F["Next: common finding schema and validation tests"]
+    classDef verified fill:#e8f5e9,stroke:#287447,color:#163b26;
+    classDef pending fill:#fff3cd,stroke:#a16b00,color:#593900;
+    class A,B,C,D verified;
+    class E,F pending;
+```
+
+A full set of seven explained diagrams is available in [Project diagrams](DIAGRAMS.md), covering today's progress, the CI workflow, dependency updates, proposed architecture, development roadmap, future Jenkins integration and the literature-selection outline.
+
+### Reflection and next work
+
+Having the CI checks in place before developing the adapters means problems can be identified when a change is made, rather than after all the features are built. Keeping the testing commands separate from the CI provider will also make future Jenkins testing easier.
+
+Stage 1 remains in progress. The common finding model and its tests are still missing. The six context signals, scanners and risk engine have not been implemented. The first weekly Dependabot execution is not yet verified, and Jenkins and required merge checks are not configured.
+
+The next step is to define the common finding format and test its required and optional fields. Once that is in place, the Semgrep SARIF adapter can be developed.
 
 ---
 
