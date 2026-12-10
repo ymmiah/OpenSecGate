@@ -32,6 +32,8 @@ jobs:
       - name: Verify versions and synthetic inputs
         run: bash scripts/check-scanners.sh
       - name: Check upstream releases
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python scripts/scanner_tools.py monitor
       - name: Upload scanner readiness evidence
         if: always()

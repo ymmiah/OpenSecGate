@@ -6,6 +6,7 @@ Only synthetic inputs are scanned. No OpenSecGate adapter or policy is invoked.
 import argparse
 import hashlib
 import json
+import os
 import platform
 import re
 import shutil
@@ -29,7 +30,13 @@ def config():
 
 
 def fetch_json(url):
-    request = Request(url, headers={"User-Agent": "OpenSecGate-readiness"})
+    headers = {"User-Agent": "OpenSecGate-readiness"}
+    if url.startswith("https://api.github.com/repos/"):
+        token = os.environ.get("GH_TOKEN")
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        headers["Accept"] = "application/vnd.github+json"
+    request = Request(url, headers=headers)
     with urlopen(request, timeout=45) as response:
         return json.load(response)
 
