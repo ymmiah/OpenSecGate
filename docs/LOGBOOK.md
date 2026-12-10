@@ -8,7 +8,7 @@ The project follows the six-stage development roadmap in the [README](../README.
 
 | Stage | Description | Status |
 | --- | --- | --- |
-| 1 | Setup and common finding format | **In progress** — project structure prepared; finding schema and tests outstanding |
+| 1 | Setup and common finding format | **In progress** — project structure and development CI verified; finding schema and its tests outstanding |
 | 2 | Scanner integration | Not started |
 | 3 | Context enrichment | Not started |
 | 4 | Decision engine | Not started |
@@ -80,6 +80,58 @@ The following Git commits record the documentation and setup changes made today:
 - [`ae0ac767`](https://github.com/ymmiah/OpenSecGate/commit/ae0ac767cf1ed17831668d35adc66049639cc187) — README updated to reflect the repository setup.
 
 **End-of-day position:** Stage 1 has started. The repository now has its basic Python structure and documentation. The normalised finding schema and its tests are the next items to complete.
+
+---
+
+## 10 December 2026 — Initial GitHub Actions testing pipeline
+
+**Stage:** 1 — Setup and common format  
+**Focus:** Establish automated checks before developing the finding schema and scanner adapters.
+
+### Work carried out
+
+The development repository now has a GitHub Actions workflow which checks the Python 3.11 environment, installs the package and development dependencies, runs Ruff and pytest, and uploads test evidence. It is triggered by pushes to `main`, pull requests targeting `main` and manual runs.
+
+| File | Change |
+| --- | --- |
+| `tests/test_setup.py` | Added two smoke tests for the Python version and package imports/installation. |
+| `scripts/ci.sh` | Added shared commands for linting, testing and recording the commit and installed dependencies. |
+| `.github/workflows/ci.yml` | Added the development CI workflow, using read-only repository permissions and pinned action commit hashes. |
+
+### Decisions and reasons
+
+The test commands are kept in a separate shell script so that a future Jenkins pipeline can call the same commands on a compatible Linux agent. GitHub Actions remains the primary platform in the project scope. Jenkins compatibility and switching will be tested later as an extension.
+
+The initial tests are deliberately small. Their purpose is to establish that the project installs and that the testing environment works before testing the security logic itself.
+
+### Verified test results
+
+| Check | Result |
+| --- | --- |
+| GitHub Actions run | Success — run #1 |
+| Python | 3.11.18 |
+| Package installation | Successful |
+| Ruff (0.17.6) | All checks passed |
+| pytest (9.2.0) | 2 passed in 0.01 seconds |
+| Evidence upload | Successful — `ci-evidence` |
+
+The uploaded evidence includes the JUnit test report, commit SHA and installed dependency list. The initial artefact is retained for 14 days. The workflow ran against commit `a7e4d908f2c1cabfc9196dfffafb1a82ede2d1eb`.
+
+Evidence: [GitHub Actions run #1](https://github.com/ymmiah/OpenSecGate/actions/runs/48515327817).
+
+Relevant commits:
+
+- [`60ccf702`](https://github.com/ymmiah/OpenSecGate/commit/60ccf7023cdc2c3fd70f8edcf3ad0f3eb5cd7837) — Initial package smoke tests.
+- [`f8bfe9ec`](https://github.com/ymmiah/OpenSecGate/commit/f8bfe9ec35fbbce81c9dc9a0d2e5648c724867f7) — Shared CI commands.
+- [`a7e4d908`](https://github.com/ymmiah/OpenSecGate/commit/a7e4d908f2c1cabfc9196dfffafb1a82ede2d1eb) — GitHub Actions workflow.
+
+### Limitations and next work
+
+The successful workflow verifies installation and the two smoke tests only. The finding schema, scanner adapters, context signals and risk engine are not implemented or tested. The development dependencies are currently version ranges; a reproducible pinned environment will be established for later integration and evaluation. Jenkins and required merge checks have not yet been configured.
+
+Next, define the common finding schema and write tests for its required and optional fields. The Semgrep SARIF adapter will follow after these checks pass.
+
+**End-of-session position:** Stage 1 remains in progress. The automated testing foundation is working; the common finding schema and its validation tests are still outstanding.
 
 ---
 
