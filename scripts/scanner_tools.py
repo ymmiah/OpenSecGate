@@ -233,9 +233,19 @@ def smoke():
         # All executables must reject an invalid CLI option. This tests command
         # failure propagation, not the future adapters' report-error semantics.
         for name in NAMES:
-            # OSV documents 127 as a general tool error, not a finding.
-            expected = (127,) if name == "osv-scanner" else (1, 2, 64)
-            run([executable(name), "--opensecgate-invalid-option"], expected=expected)
+            # CLI usage errors are tool-specific. Require a nonzero exit and
+            # an explicit usage diagnostic; do not accept a signal or crash.
+            result = run(
+                [executable(name), "--opensecgate-invalid-option"],
+                expected=range(1, 256),
+            )
+            diagnostic = result.stdout + result.stderr
+            if not re.search(
+                r"unknown|unexpected|unrecognized|invalid|flag|argument|usage",
+                diagnostic, re.IGNORECASE,
+            ):
+                raise RuntimeError(f"{name}: missing invalid-option diagnostic")
+            results[f"{name}_negative"] = f"Invalid option rejected (exit {result.returncode})"
         results["negative_check"] = "All four rejected an invalid CLI option"
     (REPORTS / "smoke.json").write_text(json.dumps(results, indent=2) + "\n")
     for name, result in results.items():
