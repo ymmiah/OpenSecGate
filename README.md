@@ -14,23 +14,9 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 ## Development progress at a glance
 
-```mermaid
-flowchart TD
-    A["Project setup: Python 3.11 package"] --> B["Two package smoke tests and shared CI script"]
-    B --> C["First CI run: success"]
-    C --> D["Pin development dependencies and add Python 3.15.3"]
-    D --> E["Dual-version CI: both environments passed"]
-    E --> F["PR #1: grouped Dependabot configuration"]
-    F --> G["Merged to main; post-merge CI passed"]
-    G --> H["Four initial Dependabot jobs: success"]
-    H --> I["No eligible updates found in grouped version checks"]
-    I --> J["First weekly run: 14 December, 09:00 UK time"]
-    I --> K["Next development task: common finding schema and tests"]
-    classDef done fill:#e8f5e9,stroke:#287447,color:#163b26;
-    classDef pending fill:#fff3cd,stroke:#a16b00,color:#593900;
-    class A,B,C,D,E,F,G,H,I done;
-    class J,K pending;
-```
+![Development progress: successful CI and Dependabot activation, with weekly verification and finding schema pending](docs/diagrams/01-development-progress.png)
+
+[Edit diagram in FigJam](https://www.figma.com/board/0sfbtAJ0MBCXz1sHG8OWRh)
 
 Green indicates verified work; amber indicates outstanding work; grey-blue indicates the proposed design. The development environment is operational, but the security-gate implementation is still planned.
 
@@ -62,42 +48,9 @@ The design has two main layers:
 1. **Evidence layer.** Existing scanners check source code, dependencies, exposed secrets and GitHub Actions workflows.
 2. **Decision layer.** OpenSecGate converts their output into one finding format, adds six context signals and uses the weights and thresholds in `policy.yml` to decide what should happen to the build.
 
-```mermaid
-flowchart TD
-    A["GitHub Actions: push or pull request"]
-    subgraph E["Evidence layer — planned"]
-        direction LR
-        S["Semgrep: source code"]
-        O["OSV-Scanner: dependencies"]
-        G["Gitleaks: secrets"]
-        Z["zizmor: workflows"]
-    end
-    A --> S
-    A --> O
-    A --> G
-    A --> Z
-    subgraph D["Decision layer — planned"]
-        N["Normalised finding schema"]
-        C["Six context signals"]
-        P["policy.yml: weights and thresholds"]
-        R{"Fixed safety rule or weighted decision"}
-        N --> C --> P --> R
-    end
-    S --> N
-    O --> N
-    G --> N
-    Z --> N
-    R --> PA["PASS"]
-    R --> WA["WARN"]
-    R --> BL["BLOCK"]
-    PA --> T["Written reasons and reporting"]
-    WA --> T
-    BL --> T
-    classDef planned fill:#e8eef5,stroke:#60758c,color:#253b50;
-    classDef safety fill:#fce8e6,stroke:#b23b33,color:#6e251f;
-    class A,S,O,G,Z,N,C,P,R,PA,WA,T planned;
-    class BL safety;
-```
+![Planned OpenSecGate architecture: four scanners, normalised findings, context, policy and PASS WARN BLOCK decisions](docs/diagrams/02-system-architecture.png)
+
+[Edit diagram in FigJam](https://www.figma.com/board/cJywXBnZ9DgaljKaTJTHI3)
 
 The planned outputs are a written reason for each decision, a pull-request summary, an HTML report and SARIF findings for GitHub's Security tab. These are development targets, not features available in the current repository.
 
@@ -190,26 +143,9 @@ The [dependency version register](docs/DEPENDENCIES.md) records the current rele
 
 ## Development CI workflow
 
-```mermaid
-flowchart TD
-    A["Push to main / pull request / manual run"] --> B["Checkout exact commit"]
-    B --> C["Python 3.11.18: research baseline"]
-    B --> D["Python 3.15.3: compatibility check"]
-    C --> E["Install pinned pip and package dependencies; pip check"]
-    D --> F["Install pinned pip and package dependencies; pip check"]
-    E --> G["Shared scripts/ci.sh: Ruff and pytest"]
-    F --> H["Shared scripts/ci.sh: Ruff and pytest"]
-    G --> I{"All required commands successful?"}
-    H --> I
-    I -->|Yes| J["Workflow succeeds"]
-    I -->|No| K["Workflow fails"]
-    J --> L["Upload available JUnit and environment evidence"]
-    K --> L
-    classDef current fill:#e8f5e9,stroke:#287447,color:#163b26;
-    classDef failure fill:#fce8e6,stroke:#b23b33,color:#6e251f;
-    class A,B,C,D,E,F,G,H,J,L current;
-    class K failure;
-```
+![Implemented development CI: Python 3.15.3 and 3.11.18, dependency checks, Ruff, pytest and evidence](docs/diagrams/03-development-ci.png)
+
+[Edit diagram in FigJam](https://www.figma.com/board/7wQXM5dohn2pDKLPmJS0hn)
 
 Both Python environments run the same installation, linting and smoke-test checks. Evidence is uploaded when available, including on a failed job. This is the working development pipeline, not the final security-gate GitHub Action.
 
@@ -242,47 +178,17 @@ The CI workflow runs on pushes to `main`, pull requests targeting `main` and man
 
 ### Dependency maintenance
 
-```mermaid
-flowchart TD
-    A["Merged PR #1: dependabot.yml on main"] --> B["Initial activation: 10 December, 4 jobs passed"]
-    A --> C["Weekly schedule: Monday 09:00 Europe/London"]
-    B --> D["Check pip and GitHub Actions ecosystems"]
-    C --> D
-    D --> E{"Eligible version updates available?"}
-    E -->|No| F["No update PR needed"]
-    E -->|Yes| G["Grouped version-update pull request"]
-    G --> H["Dual-version CI and review"]
-    H --> I{"Checks and review successful?"}
-    I -->|Yes| J["Authorised merge"]
-    I -->|No| K["Investigate; do not merge"]
-    classDef verified fill:#e8f5e9,stroke:#287447,color:#163b26;
-    classDef pending fill:#fff3cd,stroke:#a16b00,color:#593900;
-    classDef planned fill:#e8eef5,stroke:#60758c,color:#253b50;
-    class A,B,F verified;
-    class C pending;
-    class G,H,I,J,K planned;
-```
+![Dependabot lifecycle: scheduled checks, grouped update pull requests and authorised review](docs/diagrams/04-dependabot-lifecycle.png)
+
+[Edit diagram in FigJam](https://www.figma.com/board/KRf2rBX2mlVgddmC9Iq7LP)
 
 Dependabot is configured in `.github/dependabot.yml` and groups eligible Python package and GitHub Actions version updates into a weekly pull request. The initial jobs completed successfully after PR #1 was merged. The first scheduled weekly execution is not yet verified. Updates must be reviewed and tested before merging; automatic merging is not configured. Python interpreter versions and external scanner binaries require separate review.
 
 ### Future Jenkins compatibility
 
-```mermaid
-flowchart TD
-    A["Same Git commit and pinned test environment"] --> B["GitHub Actions: current primary CI"]
-    A -.-> C["Jenkins: future Linux agent"]
-    B --> D["Shared scripts/ci.sh"]
-    C -.-> D
-    D --> E["Ruff, pytest and available test evidence"]
-    E --> F{"Same commit tested successfully on both?"}
-    F -->|No| G["Keep current provider active; investigate"]
-    F -->|Yes| H["Verify trusted required checks and failure blocking"]
-    H --> I["Authorised provider handover; record results"]
-    classDef verified fill:#e8f5e9,stroke:#287447,color:#163b26;
-    classDef planned fill:#e8eef5,stroke:#60758c,color:#253b50;
-    class B,D verified;
-    class A,C,E,F,G,H,I planned;
-```
+![Future Jenkins handover using the same commit and shared testing script](docs/diagrams/05-jenkins-handover.png)
+
+[Edit diagram in FigJam](https://www.figma.com/board/Y81Zs08XMbOVNYKtuwxnQ4)
 
 Jenkins is a future compatibility extension. The current shared CI script can be reused on a suitable Jenkins agent, but the Jenkins pipeline, switching procedure and required merge checks have not yet been implemented.
 
@@ -365,23 +271,9 @@ The proposed layout above includes future application files. The current reposit
 
 ## Development roadmap
 
-```mermaid
-flowchart TD
-    A["Stage 1: setup and common format — in progress"]
-    A --> B["Stage 2: four scanner adapters"]
-    B --> C["Stage 3: six context signals"]
-    C --> M["Proposed halfway milestone"]
-    M --> D["Stage 4: policy-driven decision engine"]
-    D --> E["Stage 5: CLI and GitHub Action"]
-    E --> F["Code freeze: 12 February 2027"]
-    F --> G["Stage 6: evaluation"]
-    G --> H["60 labelled cases including 10 context traps"]
-    H --> I["Accuracy, sensitivity and pipeline overhead"]
-    classDef current fill:#fff3cd,stroke:#a16b00,color:#593900;
-    classDef planned fill:#e8eef5,stroke:#60758c,color:#253b50;
-    class A current;
-    class B,C,M,D,E,F,G,H,I planned;
-```
+![Six-stage development roadmap, current Stage 1, code freeze and evaluation](docs/diagrams/06-development-roadmap.png)
+
+[Edit diagram in FigJam](https://www.figma.com/board/GaNnnvwGbETc2FIVtMnW35)
 
 | Stage | Work | Expected result | Status |
 | --- | --- | --- | --- |
@@ -396,26 +288,9 @@ The interim project schedule sets **12 February 2027** as the planned code-freez
 
 ## Literature review — PRISMA 2020-inspired outline
 
-```mermaid
-flowchart TD
-    A["Identification: four academic databases"]
-    B["Citation searching in ResearchRabbit"]
-    A --> C["Remove duplicates and apply inclusion / exclusion criteria"]
-    B --> C
-    C --> D["Title and abstract screening"]
-    D --> E["Full-text assessment"]
-    E --> F["Retained literature set: 21 sources"]
-    F --> G["14 peer-reviewed studies"]
-    F --> H["2 preprints"]
-    F --> I["5 standards / official sources"]
-    C -.-> U["Identification, duplicate and exclusion totals not supplied"]
-    D -.-> V["Screening counts not supplied"]
-    E -.-> W["Full-text exclusion counts and reasons not supplied"]
-    classDef reported fill:#e8f5e9,stroke:#287447,color:#163b26;
-    classDef missing fill:#fff3cd,stroke:#a16b00,color:#593900;
-    class F,G,H,I reported;
-    class U,V,W missing;
-```
+![PRISMA-inspired literature selection: 21 retained sources and unrecorded screening totals](docs/diagrams/07-prisma-literature.png)
+
+[Edit diagram in FigJam](https://www.figma.com/board/fhBy1AUBFg6IK5YV4UMLw8)
 
 The interim report records 21 retained sources: 14 peer-reviewed studies, two preprints and five standards or official sources. The original identification, duplicate-removal and screening totals are not supplied, so this is a PRISMA-inspired outline, not a complete PRISMA 2020 flow diagram. See the [research-method explanation and references](docs/DIAGRAMS.md#figure-7-literature-selection-process--prisma-2020-inspired-outline).
 

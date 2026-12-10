@@ -189,18 +189,9 @@ The two Python jobs ran the same two smoke tests; they are not four distinct tes
 
 ### Visual summary
 
-```mermaid
-flowchart TD
-    A["Development CI established"] --> B["Python 3.11.18 and 3.15.3: both passed"]
-    B --> C["PR #1 merged and post-merge CI passed"]
-    C --> D["Dependabot: all 4 initial jobs passed"]
-    D --> E["Weekly schedule configured; first run pending"]
-    D --> F["Next: common finding schema and validation tests"]
-    classDef verified fill:#e8f5e9,stroke:#287447,color:#163b26;
-    classDef pending fill:#fff3cd,stroke:#a16b00,color:#593900;
-    class A,B,C,D verified;
-    class E,F pending;
-```
+![Development progress: successful CI and Dependabot activation, with weekly verification and finding schema pending](diagrams/01-development-progress.png)
+
+[Edit diagram in FigJam](https://www.figma.com/board/0sfbtAJ0MBCXz1sHG8OWRh)
 
 A full set of seven explained diagrams is available in [Project diagrams](DIAGRAMS.md), covering today's progress, the CI workflow, dependency updates, proposed architecture, development roadmap, future Jenkins integration and the literature-selection outline.
 
