@@ -284,6 +284,16 @@ Fresh strict Semgrep 1.190.0 smoke tests produced identical normalised outcomes 
 
 [Scanner update review](SCANNERS.md#scanner-update-review--23-december-2026).
 
+## 23 December 2026 — Stage 2.3 OSV-Scanner adapter
+
+[PR #5](https://github.com/ymmiah/OpenSecGate/pull/5) merged after [CI #28](https://github.com/ymmiah/OpenSecGate/actions/runs/51230915426) and [scanner readiness #12](https://github.com/ymmiah/OpenSecGate/actions/runs/51230915534) passed, closing Stage 2.2.
+
+The pinned OSV-Scanner 2.8.1 generated actual source scan JSON for synthetic requests and lodash lockfiles. The report contained 14 advisory records in nine equivalent vulnerability groups. A separate clean report was captured from a synthetic idna requirements file. No vulnerable package was installed or run. The adapter preserves advisory aliases, package identity and safe source locations, maps OSV's group severity scores and handles exit 1 as findings rather than scanner failure. Invalid or incomplete evidence receives an explicit non-success outcome.
+
+Local verification: 204 tests passed, including 75 new OSV cases and 129 previous tests, with Ruff 0.17.6 passing. The GitHub scanner workflow exercises both npm and PyPI using fresh scan results, replays the clean snapshot and checks failure handling. See [OSV adapter specification](OSV_ADAPTER.md).
+
+**Next:** Verify CI on the OSV adapter branch, then continue with Gitleaks.
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.

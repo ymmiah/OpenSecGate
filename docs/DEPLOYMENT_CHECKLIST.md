@@ -4,8 +4,8 @@
 
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
-> **Current stage:** Stage 2 — Semgrep adapter implemented in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5); scanner readiness and common finding schema merged.  
-> **Next task:** Stage 2.2 — verify updated scanner pins and final checks in PR #5; OSV-Scanner adapter follows.  
+> **Current stage:** Stage 2.3 — OSV-Scanner adapter implemented; Semgrep adapter merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5).  
+> **Next task:** Stage 2.3 — verify the OSV adapter checks; Gitleaks adapter follows.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -16,7 +16,7 @@ This checklist is the quick reference for the current development sequence. The 
 | Stage | Work | Status |
 | --- | --- | --- |
 | 1 | Setup and common finding format | Schema merged; scheduled Dependabot and required merge checks outstanding |
-| 2 | Scanner installation and integration | Scanner readiness merged; Semgrep adapter implemented in PR #5 |
+| 2 | Scanner installation and integration | Semgrep merged; OSV-Scanner adapter implemented |
 | 3 | Context enrichment | Not started |
 | 4 | Decision engine | Not started |
 | 5 | CLI, GitHub Action and deployment | Not started |
@@ -69,8 +69,8 @@ All four tools passed installation, version checks and positive/negative synthet
 
 **Stages 2.2–2.5 — Individual adapters**
 
-- [ ] 2.2.01 — Prepare sanitised Semgrep SARIF fixtures; implement and test the Semgrep adapter. Implementation and local verification prepared for review; see [Semgrep adapter](SEMGREP_ADAPTER.md). Tick after nominated CI checks and review.
-- [ ] 2.3.01 — Prepare sanitised OSV-Scanner fixtures; implement and test the OSV adapter.
+- [x] 2.2.01 — Prepare sanitised Semgrep SARIF fixtures; implement and test the Semgrep adapter. [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5) merged; [CI #28](https://github.com/ymmiah/OpenSecGate/actions/runs/51230915426) and [scanner readiness #12](https://github.com/ymmiah/OpenSecGate/actions/runs/51230915534) passed. See [Semgrep adapter](SEMGREP_ADAPTER.md).
+- [ ] 2.3.01 — Prepare sanitised OSV-Scanner fixtures; implement and test the OSV adapter. Implementation and local checks complete; see [OSV adapter](OSV_ADAPTER.md).
 - [ ] 2.4.01 — Prepare synthetic, non-live secret fixtures; implement and test the Gitleaks adapter.
 - [ ] 2.5.01 — Prepare zizmor fixtures; implement and test the workflow adapter.
 

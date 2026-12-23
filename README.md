@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 23 December 2026:** Stage 2.2 Semgrep SARIF adapter is implemented in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5). The finding model and scanner readiness are merged in PRs #2 and #3. The adapter passed 129 tests on both Python versions and the pinned scanner smoke checks. The PR also updates the Semgrep and OSV-Scanner pins following release review.
+> **Project status — 23 December 2026:** Stage 2.3 OSV-Scanner adapter is implemented. The Semgrep adapter and scanner pin updates merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5), after both Python CI jobs and scanner readiness passed. The OSV adapter reads npm and PyPI source vulnerability reports and preserves grouped advisory IDs. See [OSV adapter documentation](docs/OSV_ADAPTER.md).
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -355,5 +355,5 @@ Scanner tools and their output formats may change. Their versions and test repor
 
 ---
 
-**Current status:** Stage 2.2 — Semgrep SARIF adapter implemented and tested in PR #5. Updated scanner pins are included. OSV-Scanner adapter follows.
+**Current status:** Stage 2.3 — OSV-Scanner source JSON adapter implemented. Semgrep adapter is merged in PR #5. Gitleaks adapter follows.
 
