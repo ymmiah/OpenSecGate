@@ -14,6 +14,7 @@ Python 3.11 remains the research baseline specified in the interim report. The d
 | setuptools | 84.2.1 | [PyPI](https://pypi.org/project/setuptools/84.2.1/) |
 | pytest | 9.2.0 | [PyPI](https://pypi.org/project/pytest/9.2.0/) |
 | Ruff | 0.17.7 | [PyPI](https://pypi.org/project/ruff/0.17.7/) |
+| PyYAML | 6.0.5 | [PyPI](https://pypi.org/project/PyYAML/6.0.5/) · Required for workflow evidence |
 | actions/checkout | v7.0.1 | [GitHub](https://github.com/actions/checkout/releases/tag/v7.0.1) |
 | actions/setup-python | v7.1.0 | [GitHub](https://github.com/actions/setup-python/releases/tag/v7.1.0) |
 | actions/upload-artifact | v7.0.2 | [GitHub](https://github.com/actions/upload-artifact/releases/tag/v7.0.2) |
@@ -30,7 +31,6 @@ The four scanner versions were rechecked and installed in the PR #3 readiness wo
 | OSV-Scanner | v2.8.1 | [GitHub](https://github.com/google/osv-scanner/releases/tag/v2.8.1) |
 | Gitleaks | v8.30.1 | [GitHub](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) |
 | zizmor | v1.33.1 | [GitHub](https://github.com/zizmorcore/zizmor/releases/tag/v1.33.1) |
-| PyYAML | 6.0.4 | [PyPI](https://pypi.org/project/PyYAML/6.0.4/) |
 | pytest-cov | 7.1.0 | [PyPI](https://pypi.org/project/pytest-cov/7.1.0/) |
 | build | 1.6.1 | [PyPI](https://pypi.org/project/build/1.6.1/) |
 | Jenkins | 2.580.3 LTS | [Jenkins](https://www.jenkins.io/download/) |
