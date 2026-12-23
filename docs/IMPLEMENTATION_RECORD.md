@@ -1,6 +1,6 @@
 # OpenSecGate — implementation and troubleshooting record
 
-**Updated 23 December 2026.** This record follows the work from the initial environment through Stage 3.03. It complements the dated [logbook](LOGBOOK.md), [checklist](DEPLOYMENT_CHECKLIST.md), Git history and stage specifications. The commit diff is the exact source-code record. Commands below are reproducible examples unless marked as an observed command. Do not publish live credentials, private scan output or unredacted logs.
+**Updated 23 December 2026.** This record follows the work from the initial environment through Stage 3.04. It complements the dated [logbook](LOGBOOK.md), [checklist](DEPLOYMENT_CHECKLIST.md), Git history and stage specifications. The commit diff is the exact source-code record. Commands below are reproducible examples unless marked as an observed command. Do not publish live credentials, private scan output or unredacted logs.
 
 ## Implementation trace
 
@@ -17,6 +17,7 @@
 | 3.01 (23 Dec) | `dependency_context.py` joins OSV package identity and source to an npm v2/v3 lockfile or pip v1 report. Local package fixtures serve as evidence for direct, transitive and unknown results. | [Method and reproduction](DEPENDENCY_CONTEXT.md), [test code](../tests/test_dependency_context.py), 20 new cases and 457 tests on both Python versions. [Merged PR #10](https://github.com/ymmiah/OpenSecGate/pull/10), [post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51299296164), [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51299296244). |
 | 3.02 (23 Dec) | Reused npm and pip parsing in `dependency_context.py`. Match exact versions to lockfile scope or paired pip resolutions. Unknown evidence leaves a diagnostic. | [Method and commands](DEPENDENCY_SCOPE.md), [13 new cases](../tests/test_dependency_scope.py), 470 tests passed locally. |
 | 3.03 (23 Dec) | Python AST and Node's module parser inspect selected source files. PyPI names are mapped explicitly. Test cases force missing parsers and malformed source to verify unknown results. | [Method and reproduction](IMPORT_CONTEXT.md), 480 local tests passed. |
+| 3.04 (23 Dec) | Join OSV CVEs to dated KEV JSON and EPSS CSV or gzip. Track each snapshot and preserve unknown values. | [Method](EXPLOITATION_CONTEXT.md), [saved replay](evidence/stage-3-04-exploitation.json), nine new cases and 489 tests passed locally. |
 
 ## Errors, investigation and resolution
 

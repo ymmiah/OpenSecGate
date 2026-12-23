@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 23 December 2026.** The four-scanner integration merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9). [PR #10](https://github.com/ymmiah/OpenSecGate/pull/10) merged direct and transitive dependency context. [PR #11](https://github.com/ymmiah/OpenSecGate/pull/11) merged production and development scope. Stage 3.03 adds [static import evidence](docs/IMPORT_CONTEXT.md).
+> **Project status — 23 December 2026.** The four-scanner integration merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9). [PR #10](https://github.com/ymmiah/OpenSecGate/pull/10) merged direct and transitive dependency context. [PR #11](https://github.com/ymmiah/OpenSecGate/pull/11) merged production and development scope. Stage 3.03 [merged static import evidence](https://github.com/ymmiah/OpenSecGate/pull/12). Stage 3.04 adds [dated KEV and EPSS evidence](docs/EXPLOITATION_CONTEXT.md).
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -31,7 +31,7 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Tests | 457 passed on both Python versions after PR #10 merged. 480 passed locally with Stage 3.03. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51299296164) |
+| Tests | 480 passed on both Python versions after PR #12 merged. 489 passed locally with Stage 3.04. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51302319995) |
 | Development CI | Ten successful runs as at the 10 December checklist review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |

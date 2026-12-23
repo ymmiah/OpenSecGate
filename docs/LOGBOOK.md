@@ -342,6 +342,12 @@ Ruff reformatted the two edited Python files. The lint check and all 470 tests p
 
 Ruff reformatted the two new Python files, then lint and 480 tests passed. The test suite deliberately checked malformed Python, a missing Node executable and a JavaScript module that throws if evaluated. See [the method, supported files and reproduction commands](IMPORT_CONTEXT.md). The next planned signal is **3.04 — known exploitation evidence**.
 
+## 23 December 2026 — Stage 3.04 KEV and EPSS evidence
+
+[PR #12](https://github.com/ymmiah/OpenSecGate/pull/12) merged and [both Python jobs](https://github.com/ymmiah/OpenSecGate/actions/runs/51302319995) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51302320204) passed. Stage 3.04 matches CVE aliases to complete dated snapshots. The first EPSS replay returned INVALID because a decimal-only check rejected scientific notation. The corrected parser validated the full official gzip and retained nine scores for the nine synthetic dependency findings. The CISA snapshot contained none of those nine CVEs. A preview ended with a broken pipe after its first lines, and the full read succeeded through Python.
+
+All 489 local tests passed. The [method and replay record](EXPLOITATION_CONTEXT.md) records dates, commands and source digests. The next signal is **3.05 — secret location**.
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.
