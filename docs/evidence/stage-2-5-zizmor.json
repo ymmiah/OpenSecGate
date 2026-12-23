@@ -1,0 +1,84 @@
+{
+  "scanner_version": "1.33.1",
+  "positive": {
+    "exit_code": 14,
+    "scanner": "zizmor",
+    "status": "SUCCESS",
+    "findings": [
+      {
+        "finding_id": "v1:bae9410ea66eb99a6183e1ae366dc3fd0cf0800e188fec146efae0d66954cfd3",
+        "scanner": "zizmor",
+        "rule_id": "artipacked",
+        "category": "workflow",
+        "severity": "MEDIUM",
+        "message": "GitHub Actions security finding. Review the rule and workflow location.",
+        "file_path": ".github/workflows/positive.yml",
+        "line_number": 8,
+        "column_number": 9,
+        "package_ecosystem": null,
+        "package_name": null,
+        "package_version": null,
+        "occurrence_index": null,
+        "vulnerability_ids": [],
+        "metadata": {
+          "end_line": 8,
+          "end_column": 34
+        }
+      },
+      {
+        "finding_id": "v1:f5123ed4b4792de235b852b8bfc1a76339847d67768f5befafb9d4da1f07eda1",
+        "scanner": "zizmor",
+        "rule_id": "unpinned-uses",
+        "category": "workflow",
+        "severity": "HIGH",
+        "message": "GitHub Actions security finding. Review the rule and workflow location.",
+        "file_path": ".github/workflows/positive.yml",
+        "line_number": 8,
+        "column_number": 15,
+        "package_ecosystem": null,
+        "package_name": null,
+        "package_version": null,
+        "occurrence_index": null,
+        "vulnerability_ids": [],
+        "metadata": {
+          "end_line": 8,
+          "end_column": 34
+        }
+      }
+    ],
+    "diagnostic": null
+  },
+  "clean": {
+    "exit_code": 0,
+    "scanner": "zizmor",
+    "status": "SUCCESS",
+    "findings": [],
+    "diagnostic": null
+  },
+  "missing_input": {
+    "exit_code": 1,
+    "scanner": "zizmor",
+    "status": "FAILED",
+    "findings": [],
+    "diagnostic": "REPORT_INVALID"
+  },
+  "malformed_input": {
+    "exit_code": 1,
+    "scanner": "zizmor",
+    "status": "FAILED",
+    "findings": [],
+    "diagnostic": "REPORT_INVALID"
+  },
+  "strict_mixed": {
+    "exit_code": 1,
+    "scanner": "zizmor",
+    "status": "FAILED",
+    "findings": [],
+    "diagnostic": "REPORT_INVALID"
+  },
+  "relaxed_collection_observation": {
+    "exit_code": 14,
+    "parse_warning": true,
+    "reported_records": 2
+  }
+}
