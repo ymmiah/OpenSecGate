@@ -3,10 +3,10 @@ name: Scanner readiness
 on:
   push:
     branches: [main]
-    paths: ['config/scanner-versions.json', 'scripts/*scanner*', 'scripts/check_semgrep_adapter.py', 'src/opensecgate/**', 'tests/fixtures/semgrep/**', '.github/workflows/scanner-check.yml']
+    paths: ['config/scanner-versions.json', 'scripts/*scanner*', 'scripts/check_semgrep_adapter.py', 'scripts/check_osv_adapter.py', 'src/opensecgate/**', 'tests/fixtures/semgrep/**', 'tests/fixtures/osv/**', '.github/workflows/scanner-check.yml']
   pull_request:
     branches: [main]
-    paths: ['config/scanner-versions.json', 'scripts/*scanner*', 'scripts/check_semgrep_adapter.py', 'src/opensecgate/**', 'tests/fixtures/semgrep/**', '.github/workflows/scanner-check.yml']
+    paths: ['config/scanner-versions.json', 'scripts/*scanner*', 'scripts/check_semgrep_adapter.py', 'scripts/check_osv_adapter.py', 'src/opensecgate/**', 'tests/fixtures/semgrep/**', 'tests/fixtures/osv/**', '.github/workflows/scanner-check.yml']
   workflow_dispatch:
   schedule:
     - cron: '0 9 * * 1'
@@ -34,6 +34,9 @@ jobs:
       - name: Verify Semgrep SARIF adapter against pinned scanner
         run: |
           PYTHONPATH=src python scripts/check_semgrep_adapter.py --semgrep .scanner-tools/semgrep-venv/bin/semgrep --output reports/scanners/semgrep-adapter.json
+      - name: Verify OSV JSON adapter against pinned scanner
+        run: |
+          PYTHONPATH=src python scripts/check_osv_adapter.py --osv-scanner .scanner-tools/bin/osv-scanner --output reports/scanners/osv-adapter.json
       - name: Check upstream releases
         env:
           GH_TOKEN: ${{ github.token }}
