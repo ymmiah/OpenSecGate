@@ -4,19 +4,19 @@
 
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
-> **Current stage:** Stage 2.3 — OSV-Scanner adapter implemented; Semgrep adapter merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5).  
-> **Next task:** Stage 2.3 — verify the OSV adapter checks; Gitleaks adapter follows.  
+> **Current stage:** Stage 2.4 — Gitleaks adapter locally verified; OSV-Scanner merged in [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6).  
+> **Next task:** Stage 2.4 — verified checks; merge before zizmor.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
-[Development logbook](LOGBOOK.md) · [Project diagrams](DIAGRAMS.md) · [Dependency versions](DEPENDENCIES.md) · [GitHub Actions](https://github.com/ymmiah/OpenSecGate/actions)
+[Development logbook](LOGBOOK.md) · [Implementation record](IMPLEMENTATION_RECORD.md) · [Project diagrams](DIAGRAMS.md) · [Dependency versions](DEPENDENCIES.md) · [GitHub Actions](https://github.com/ymmiah/OpenSecGate/actions)
 
 ## 1. Progress at a glance
 
 | Stage | Work | Status |
 | --- | --- | --- |
 | 1 | Setup and common finding format | Schema merged; scheduled Dependabot and required merge checks outstanding |
-| 2 | Scanner installation and integration | Semgrep merged; OSV-Scanner adapter implemented |
+| 2 | Scanner installation and integration | Semgrep and OSV merged; Gitleaks locally verified |
 | 3 | Context enrichment | Not started |
 | 4 | Decision engine | Not started |
 | 5 | CLI, GitHub Action and deployment | Not started |
@@ -70,8 +70,8 @@ All four tools passed installation, version checks and positive/negative synthet
 **Stages 2.2–2.5 — Individual adapters**
 
 - [x] 2.2.01 — Prepare sanitised Semgrep SARIF fixtures; implement and test the Semgrep adapter. [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5) merged; [CI #28](https://github.com/ymmiah/OpenSecGate/actions/runs/51230915426) and [scanner readiness #12](https://github.com/ymmiah/OpenSecGate/actions/runs/51230915534) passed. See [Semgrep adapter](SEMGREP_ADAPTER.md).
-- [ ] 2.3.01 — Prepare sanitised OSV-Scanner fixtures; implement and test the OSV adapter. Implementation and local checks complete; see [OSV adapter](OSV_ADAPTER.md).
-- [ ] 2.4.01 — Prepare synthetic, non-live secret fixtures; implement and test the Gitleaks adapter.
+- [x] 2.3.01 — Prepare sanitised OSV-Scanner fixtures; implement and test the OSV adapter. [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6) merged; [CI #30](https://github.com/ymmiah/OpenSecGate/actions/runs/51232326560) and [scanner #14](https://github.com/ymmiah/OpenSecGate/actions/runs/51232326275) passed. See [OSV adapter](OSV_ADAPTER.md).
+- [ ] 2.4.01 — Prepare synthetic, non-live secret fixtures; implement and test the Gitleaks adapter. 274 local tests and actual smoke checks passed; [CI #32](https://github.com/ymmiah/OpenSecGate/actions/runs/51234027026) passed both Python versions and [scanner readiness #16](https://github.com/ymmiah/OpenSecGate/actions/runs/51234026993) passed. [PR #7](https://github.com/ymmiah/OpenSecGate/pull/7) open; see [Gitleaks adapter](GITLEAKS_ADAPTER.md).
 - [ ] 2.5.01 — Prepare zizmor fixtures; implement and test the workflow adapter.
 
 **Stage 2.6 — Combined integration**

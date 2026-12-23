@@ -1,0 +1,209 @@
+{
+  "scanner_version": "2.8.1",
+  "positive": {
+    "exit_code": 1,
+    "scanner": "osv-scanner",
+    "status": "SUCCESS",
+    "findings": [
+      {
+        "finding_id": "v1:c5541edf7d0a478c9e4946798ab61be14dd1f90b60ef6e9599dcda53590a1471",
+        "scanner": "osv-scanner",
+        "rule_id": "GHSA-29mw-wpgm-hmr9",
+        "category": "dependency",
+        "severity": "MEDIUM",
+        "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+        "file_path": "package-lock.json",
+        "line_number": null,
+        "column_number": null,
+        "package_ecosystem": "npm",
+        "package_name": "lodash",
+        "package_version": "4.17.20",
+        "occurrence_index": null,
+        "vulnerability_ids": [
+          "CVE-2020-28500",
+          "GHSA-29mw-wpgm-hmr9"
+        ],
+        "metadata": {}
+      },
+      {
+        "finding_id": "v1:40860a113d34520008d45f839bd36b73241b9d8b14b2814bf65e49be793be9ac",
+        "scanner": "osv-scanner",
+        "rule_id": "GHSA-35jh-r3h4-6jhm",
+        "category": "dependency",
+        "severity": "HIGH",
+        "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+        "file_path": "package-lock.json",
+        "line_number": null,
+        "column_number": null,
+        "package_ecosystem": "npm",
+        "package_name": "lodash",
+        "package_version": "4.17.20",
+        "occurrence_index": null,
+        "vulnerability_ids": [
+          "CVE-2021-23337",
+          "GHSA-35jh-r3h4-6jhm"
+        ],
+        "metadata": {}
+      },
+      {
+        "finding_id": "v1:1195ba7f434903ca0cfb30140b3db248196f3f09d8a840a21ee833da0bab0f28",
+        "scanner": "osv-scanner",
+        "rule_id": "GHSA-r5fr-rjxr-66jc",
+        "category": "dependency",
+        "severity": "HIGH",
+        "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+        "file_path": "package-lock.json",
+        "line_number": null,
+        "column_number": null,
+        "package_ecosystem": "npm",
+        "package_name": "lodash",
+        "package_version": "4.17.20",
+        "occurrence_index": null,
+        "vulnerability_ids": [
+          "CVE-2026-4800",
+          "GHSA-r5fr-rjxr-66jc"
+        ],
+        "metadata": {}
+      },
+      {
+        "finding_id": "v1:b761f8158f5bfd1676023e89ad26e312499f8e49ba9641b631218d8fb6bc6483",
+        "scanner": "osv-scanner",
+        "rule_id": "GHSA-xxjr-mmjv-4gpg",
+        "category": "dependency",
+        "severity": "MEDIUM",
+        "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+        "file_path": "package-lock.json",
+        "line_number": null,
+        "column_number": null,
+        "package_ecosystem": "npm",
+        "package_name": "lodash",
+        "package_version": "4.17.20",
+        "occurrence_index": null,
+        "vulnerability_ids": [
+          "CVE-2025-13465",
+          "GHSA-xxjr-mmjv-4gpg"
+        ],
+        "metadata": {}
+      },
+      {
+        "finding_id": "v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684",
+        "scanner": "osv-scanner",
+        "rule_id": "GHSA-x84v-xcm2-53pg",
+        "category": "dependency",
+        "severity": "HIGH",
+        "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+        "file_path": "requirements.txt",
+        "line_number": null,
+        "column_number": null,
+        "package_ecosystem": "PyPI",
+        "package_name": "requests",
+        "package_version": "2.19.0",
+        "occurrence_index": null,
+        "vulnerability_ids": [
+          "CVE-2018-18074",
+          "GHSA-x84v-xcm2-53pg",
+          "PYSEC-2018-28"
+        ],
+        "metadata": {}
+      },
+      {
+        "finding_id": "v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de",
+        "scanner": "osv-scanner",
+        "rule_id": "GHSA-j8r2-6x86-q33q",
+        "category": "dependency",
+        "severity": "MEDIUM",
+        "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+        "file_path": "requirements.txt",
+        "line_number": null,
+        "column_number": null,
+        "package_ecosystem": "PyPI",
+        "package_name": "requests",
+        "package_version": "2.19.0",
+        "occurrence_index": null,
+        "vulnerability_ids": [
+          "CVE-2023-32681",
+          "GHSA-j8r2-6x86-q33q",
+          "PYSEC-2023-74"
+        ],
+        "metadata": {}
+      },
+      {
+        "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+        "scanner": "osv-scanner",
+        "rule_id": "GHSA-9hjg-9r4m-mvj7",
+        "category": "dependency",
+        "severity": "MEDIUM",
+        "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+        "file_path": "requirements.txt",
+        "line_number": null,
+        "column_number": null,
+        "package_ecosystem": "PyPI",
+        "package_name": "requests",
+        "package_version": "2.19.0",
+        "occurrence_index": null,
+        "vulnerability_ids": [
+          "CVE-2024-47081",
+          "GHSA-9hjg-9r4m-mvj7",
+          "PYSEC-2026-1872"
+        ],
+        "metadata": {}
+      },
+      {
+        "finding_id": "v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4",
+        "scanner": "osv-scanner",
+        "rule_id": "GHSA-9wx4-h78v-vm56",
+        "category": "dependency",
+        "severity": "MEDIUM",
+        "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+        "file_path": "requirements.txt",
+        "line_number": null,
+        "column_number": null,
+        "package_ecosystem": "PyPI",
+        "package_name": "requests",
+        "package_version": "2.19.0",
+        "occurrence_index": null,
+        "vulnerability_ids": [
+          "CVE-2024-35195",
+          "GHSA-9wx4-h78v-vm56",
+          "PYSEC-2026-1873"
+        ],
+        "metadata": {}
+      },
+      {
+        "finding_id": "v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e",
+        "scanner": "osv-scanner",
+        "rule_id": "GHSA-gc5v-m9x4-r6x2",
+        "category": "dependency",
+        "severity": "MEDIUM",
+        "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+        "file_path": "requirements.txt",
+        "line_number": null,
+        "column_number": null,
+        "package_ecosystem": "PyPI",
+        "package_name": "requests",
+        "package_version": "2.19.0",
+        "occurrence_index": null,
+        "vulnerability_ids": [
+          "CVE-2026-25645",
+          "GHSA-gc5v-m9x4-r6x2",
+          "PYSEC-2026-2275"
+        ],
+        "metadata": {}
+      }
+    ],
+    "diagnostic": null
+  },
+  "failed": {
+    "exit_code": 127,
+    "scanner": "osv-scanner",
+    "status": "FAILED",
+    "findings": [],
+    "diagnostic": "REPORT_INVALID"
+  },
+  "clean_snapshot": {
+    "scanner": "osv-scanner",
+    "status": "SUCCESS",
+    "findings": [],
+    "diagnostic": null
+  }
+}

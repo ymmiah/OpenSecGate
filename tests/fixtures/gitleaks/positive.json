@@ -1,0 +1,12 @@
+[
+  {
+    "RuleID": "opensecgate-synthetic-marker",
+    "StartLine": 1,
+    "EndLine": 1,
+    "StartColumn": 8,
+    "EndColumn": 35,
+    "Match": "REDACTED",
+    "Secret": "REDACTED",
+    "File": "example.txt"
+  }
+]

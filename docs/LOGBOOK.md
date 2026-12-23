@@ -294,6 +294,16 @@ Local verification: 204 tests passed, including 75 new OSV cases and 129 previou
 
 **Next:** Verify CI on the OSV adapter branch, then continue with Gitleaks.
 
+## 23 December 2026 — Stage 2.4 Gitleaks adapter
+
+PR #6 merged after [CI #30](https://github.com/ymmiah/OpenSecGate/actions/runs/51232326560) and [scanner #14](https://github.com/ymmiah/OpenSecGate/actions/runs/51232326275) passed. Gitleaks 8.30.1 was verified by archive SHA-256. Actual redacted synthetic directory reports gave exit 23 for one occurrence and exit 0 for a clean scan. The normaliser preserves validated rule and location fields, sets severity UNKNOWN, excludes raw secret and match values and returns explicit outcomes.
+
+Development exposed Ruff C408 and TRY004, resolved by a dictionary literal and TypeError respectively. The initial missing-directory negative smoke check also failed because the scanner returned exit 0 and an empty JSON report despite a warning. Malformed TOML gave a genuine failure (exit 1), which is now used in the smoke test. The missing-directory observation is preserved, and directory and scope validation remain a requirement for the future scanner runner.
+
+Local Python 3.12.16: 274 tests passed (70 new) and Ruff passed. Actual positive, clean and failed-configuration smoke checks passed. See [Gitleaks specification](GITLEAKS_ADAPTER.md), [sanitised evidence](evidence/stage-2-4-gitleaks.json) and [implementation and troubleshooting record](IMPLEMENTATION_RECORD.md), which consolidates earlier implementation methods, errors and fixes. [CI #32](https://github.com/ymmiah/OpenSecGate/actions/runs/51234027026) passed 274 tests in 0.46s (3.11.18) and 0.54s (3.15.3), including Ruff and evidence upload. [scanner readiness #16](https://github.com/ymmiah/OpenSecGate/actions/runs/51234026993) passed all scanner and adapter checks, release comparison and upload. Both runs tested commit 9fe7abcc0db93946567136d2a95c8ba9c243b3b4. PR #7 remains open.
+
+**Next:** Merge the verified Gitleaks adapter when appropriate, then proceed to zizmor.
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.

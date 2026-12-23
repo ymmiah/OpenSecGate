@@ -1,0 +1,44 @@
+{
+  "scanner_version": "1.190.0",
+  "positive": {
+    "exit_code": 0,
+    "scanner": "semgrep",
+    "status": "SUCCESS",
+    "findings": [
+      {
+        "finding_id": "v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2",
+        "scanner": "semgrep",
+        "rule_id": "opensecgate-synthetic-print",
+        "category": "code",
+        "severity": "MEDIUM",
+        "message": "Semgrep code finding. Review the rule and source location.",
+        "file_path": "example.py",
+        "line_number": 1,
+        "column_number": 1,
+        "package_ecosystem": null,
+        "package_name": null,
+        "package_version": null,
+        "occurrence_index": null,
+        "vulnerability_ids": [],
+        "metadata": {
+          "end_line": 1,
+          "end_column": 26
+        }
+      }
+    ],
+    "diagnostic": null
+  },
+  "clean": {
+    "exit_code": 0,
+    "scanner": "semgrep",
+    "status": "SUCCESS",
+    "findings": [],
+    "diagnostic": null
+  },
+  "missing_report": {
+    "scanner": "semgrep",
+    "status": "FAILED",
+    "findings": [],
+    "diagnostic": "REPORT_UNREADABLE"
+  }
+}
