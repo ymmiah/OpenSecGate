@@ -12,7 +12,7 @@ See the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) for the 
 | --- | --- | --- |
 | 1 | Setup and common finding format | Schema merged. Infrastructure follow-up items are tracked in the checklist. |
 | 2 | Scanner integration | Four adapters and combined reports merged. |
-| 3 | Context enrichment | Direct and transitive dependency signal tested. |
+| 3 | Context enrichment | Dependency relationship merged. Production and development scope tested. |
 | 4 | Decision engine | Not started |
 | 5 | GitHub Action | Not started |
 | 6 | Evaluation | Not started |
@@ -327,6 +327,14 @@ Implemented the first context signal. For npm, the lockfile root shows what the 
 The initial Git clone failed TLS certificate validation. The GitHub commit archive was verified file by file against its Git tree and used as the baseline. Ruff rejected three malformed-report test literals under ISC004. Multiline literals corrected the issue. The local baseline passed 437 tests. With the context signal, all 457 passed along with Ruff and the combined fixture replay.
 
 The next planned signal is **3.02 — production or development dependency**.
+
+## 23 December 2026 — Stage 3.02 dependency scope
+
+[PR #10](https://github.com/ymmiah/OpenSecGate/pull/10) merged and both [post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51299296164) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51299296244) passed. Stage 3.02 reused the resolver readers to identify whether the affected version is present in production or development only. The npm lockfile marks development-only entries. The Python path compares a complete production resolution with a development resolution using the same environment.
+
+The three local packages reproduced the same results in npm and pip. The runtime package was classified as production. The test package and its transitive helper were development-only. Missing or invalid production evidence and a mismatched Python environment both led to an unknown development classification. The [scope method](DEPENDENCY_SCOPE.md) records the code, exact resolver options and saved fixtures.
+
+Ruff reformatted the two edited Python files. The lint check and all 470 tests passed on Python 3.12.16. The next planned signal is **3.03 — imported in source code**.
 
 ## Logbook update format
 

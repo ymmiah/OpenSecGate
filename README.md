@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 23 December 2026.** The four-scanner integration merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9). Stage 3.01 adds [direct and transitive dependency context](docs/DEPENDENCY_CONTEXT.md).
+> **Project status — 23 December 2026.** The four-scanner integration merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9). [PR #10](https://github.com/ymmiah/OpenSecGate/pull/10) merged direct and transitive dependency context. Stage 3.02 adds [production and development scope](docs/DEPENDENCY_SCOPE.md).
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -31,7 +31,7 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Tests | 437 passed on both Python versions after PR #9 merged. 457 passed locally with Stage 3.01. [CI #40](https://github.com/ymmiah/OpenSecGate/actions/runs/51240048848) |
+| Tests | 457 passed on both Python versions after PR #10 merged. 470 passed locally with Stage 3.02. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51299296164) |
 | Development CI | Ten successful runs as at the 10 December checklist review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |
@@ -221,7 +221,7 @@ The pinned scanner versions in PR #5 are 1.190.0 (Semgrep), 2.8.1 (OSV-Scanner),
 | [Gitleaks JSON](docs/GITLEAKS_ADAPTER.md) | Redacted secret findings |
 | [zizmor JSON v1](docs/ZIZMOR_ADAPTER.md) | Workflow findings |
 
-[Combined scanner evidence](docs/COMBINED_SCANNERS.md) explains the report format, the 13-finding synthetic example and when an empty result is credible. [Dependency context](docs/DEPENDENCY_CONTEXT.md) uses npm and pip resolver output to identify direct and transitive dependencies.
+[Combined scanner evidence](docs/COMBINED_SCANNERS.md) explains the report format, the 13-finding synthetic example and when an empty result is credible. [Dependency context](docs/DEPENDENCY_CONTEXT.md) uses npm and pip resolver output to identify direct and transitive dependencies. [Dependency scope](docs/DEPENDENCY_SCOPE.md) identifies production and development-only packages.
 
 ## Development roadmap
 
@@ -233,7 +233,7 @@ The pinned scanner versions in PR #5 are 1.190.0 (Semgrep), 2.8.1 (OSV-Scanner),
 | --- | --- | --- | --- |
 | 1. Setup and common format | Configure Python 3.11 and 3.15 CI, project packaging and tests; define the normalised finding schema | A consistent basis for the four adapters | Schema merged; infrastructure follow-up checks pending |
 | 2. Scanner integration | Start with Semgrep SARIF, then add OSV-Scanner, Gitleaks and zizmor | One list of findings from all four scanners | Four adapters and combined report merged |
-| 3. Context enrichment | Add the six context signals | Findings contain relevant project context | Direct and transitive dependency signal tested |
+| 3. Context enrichment | Add the six context signals | Findings contain relevant project context | Dependency relationship and scope tested |
 | 4. Decision engine | Read `policy.yml`, apply weights, thresholds and the fixed safety rule | Explainable PASS, WARN or BLOCK decisions | Not started |
 | 5. GitHub Action | Add the CLI entry point, workflow integration and reporting | Version 1.0 usable in GitHub Actions | Not started |
 | 6. Evaluation | Compare decisions with a severity-only gate | Evidence of strengths, limitations and pipeline overhead | Not started |

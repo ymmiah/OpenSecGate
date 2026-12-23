@@ -1,4 +1,4 @@
-"""Identify how a reported package entered a project using saved resolver evidence."""
+"""Classify dependency relationships and installation scope from resolver evidence."""
 
 import json
 import re
@@ -35,6 +35,44 @@ class RoleReason(StrEnum):
     INVALID_EVIDENCE = "INVALID_EVIDENCE"
     UNSUPPORTED_EVIDENCE = "UNSUPPORTED_EVIDENCE"
     PACKAGE_VERSION_NOT_FOUND = "PACKAGE_VERSION_NOT_FOUND"
+
+
+class DependencyScope(StrEnum):
+    PRODUCTION = "PRODUCTION"
+    DEVELOPMENT = "DEVELOPMENT"
+    UNKNOWN = "UNKNOWN"
+
+
+class ScopeReason(StrEnum):
+    NPM_PRODUCTION_ENTRY = "NPM_PRODUCTION_ENTRY"
+    NPM_DEVELOPMENT_ONLY = "NPM_DEVELOPMENT_ONLY"
+    PIP_PRODUCTION_REPORT = "PIP_PRODUCTION_REPORT"
+    PIP_DEVELOPMENT_ONLY = "PIP_DEVELOPMENT_ONLY"
+    PIP_ENVIRONMENT_MISMATCH = "PIP_ENVIRONMENT_MISMATCH"
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PipScopeReports:
+    """Resolution reports from the same project revision and target environment."""
+
+    production: str | Path | None = None
+    development: str | Path | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class DependencyScopeContext:
+    finding_id: str
+    source_path: str | None
+    scope: DependencyScope
+    reason: ScopeReason | RoleReason
+
+    def to_dict(self) -> dict[str, str | None]:
+        return {
+            "finding_id": self.finding_id,
+            "source_path": self.source_path,
+            "scope": self.scope.value,
+            "reason": self.reason.value,
+        }
 
 
 @dataclass(frozen=True, slots=True)
@@ -78,7 +116,7 @@ def _pypi_name(name):
     return re.sub(r"[-_.]+", "-", name).lower()
 
 
-def _npm_index(document):
+def _npm_packages(document):
     version = document.get("lockfileVersion")
     if type(version) is not int or version not in (2, 3):
         raise _UnsupportedEvidence
@@ -98,7 +136,6 @@ def _npm_index(document):
             raise ValueError("Invalid npm declarations")
         declared.update(entries)
 
-    index = {}
     for location, package in packages.items():
         if location == "":
             continue
@@ -115,8 +152,13 @@ def _npm_index(document):
         version = package.get("version")
         if not _matches(name, _NPM_NAME) or not _matches(version, _VERSION):
             raise ValueError("Missing npm package name or version")
-        key = name, version
-        if len(slots) == 1 and slot in declared:
+        yield (name, version), len(slots) == 1 and slot in declared, package
+
+
+def _npm_index(document):
+    index = {}
+    for key, direct, _package in _npm_packages(document):
+        if direct:
             index[key] = DependencyRole.DIRECT, RoleReason.NPM_ROOT_DECLARATION
         else:
             index.setdefault(key, (DependencyRole.TRANSITIVE, RoleReason.NPM_INDIRECT_ENTRY))
@@ -176,6 +218,66 @@ def _read_index(path, parser):
         return {}, RoleReason.INVALID_EVIDENCE
 
 
+def _npm_scope_index(document):
+    index = {}
+    for key, _direct, package in _npm_packages(document):
+        dev = package.get("dev", False)
+        dev_optional = package.get("devOptional", False)
+        if type(dev) is not bool or type(dev_optional) is not bool or (dev and dev_optional):
+            raise ValueError("Invalid npm scope flags")
+        if dev:
+            index.setdefault(key, (DependencyScope.DEVELOPMENT, ScopeReason.NPM_DEVELOPMENT_ONLY))
+        else:
+            index[key] = DependencyScope.PRODUCTION, ScopeReason.NPM_PRODUCTION_ENTRY
+    return index
+
+
+def _pip_scope_report(document):
+    index = _pip_index(document)
+    environment = document["environment"]
+    marker_fields = {
+        "implementation_name",
+        "implementation_version",
+        "os_name",
+        "platform_machine",
+        "platform_release",
+        "platform_system",
+        "platform_version",
+        "python_full_version",
+        "platform_python_implementation",
+        "python_version",
+        "sys_platform",
+    }
+    if not isinstance(environment, dict) or not marker_fields <= environment.keys():
+        raise ValueError("Missing pip target environment")
+    if any(not isinstance(value, str) for value in environment.values()):
+        raise ValueError("Invalid pip target environment")
+    return index, environment
+
+
+def _pip_scope_index(reports):
+    if reports.production is None:
+        return {}, RoleReason.MISSING_EVIDENCE
+    production, error = _read_index(reports.production, _pip_scope_report)
+    if error:
+        return {}, error
+    production_packages, environment = production
+    index = dict.fromkeys(
+        production_packages, (DependencyScope.PRODUCTION, ScopeReason.PIP_PRODUCTION_REPORT)
+    )
+    if reports.development is None:
+        return index, RoleReason.MISSING_EVIDENCE
+    development, error = _read_index(reports.development, _pip_scope_report)
+    if error:
+        return index, error
+    development_packages, development_environment = development
+    if environment != development_environment:
+        return index, ScopeReason.PIP_ENVIRONMENT_MISMATCH
+    for key in development_packages:
+        index.setdefault(key, (DependencyScope.DEVELOPMENT, ScopeReason.PIP_DEVELOPMENT_ONLY))
+    return index, None
+
+
 def classify_dependencies(
     findings: Iterable[Finding],
     *,
@@ -190,9 +292,32 @@ def classify_dependencies(
     paths are opened. A scanner-supplied path is never used as a local path.
     """
     sources = {
-        "npm": (npm_lockfiles or {}, _npm_index, _NPM_NAME),
-        "PyPI": (pip_reports or {}, _pip_index, _PYPI_NAME),
+        "npm": (npm_lockfiles or {}, lambda path: _read_index(path, _npm_index), _NPM_NAME),
+        "PyPI": (pip_reports or {}, lambda path: _read_index(path, _pip_index), _PYPI_NAME),
     }
+    return _classify(findings, sources, DependencyRole.UNKNOWN, DependencyContext)
+
+
+def classify_dependency_scopes(
+    findings: Iterable[Finding],
+    *,
+    npm_lockfiles: Mapping[str, str | Path] | None = None,
+    pip_reports: Mapping[str, PipScopeReports] | None = None,
+) -> tuple[DependencyScopeContext, ...]:
+    """Classify resolved package versions using explicitly paired source evidence.
+
+    Provide complete pip resolutions for the production and development inputs
+    for the same revision, environment and configuration. A development-only
+    classification needs a valid production resolution even if it is empty.
+    """
+    sources = {
+        "npm": (npm_lockfiles or {}, lambda path: _read_index(path, _npm_scope_index), _NPM_NAME),
+        "PyPI": (pip_reports or {}, _pip_scope_index, _PYPI_NAME),
+    }
+    return _classify(findings, sources, DependencyScope.UNKNOWN, DependencyScopeContext)
+
+
+def _classify(findings, sources, unknown, context_type):
     indexes = {}
     contexts = []
     for finding in findings:
@@ -204,7 +329,7 @@ def classify_dependencies(
             finding.package_version,
         )
         file_path = finding.file_path
-        role = DependencyRole.UNKNOWN
+        classification = unknown
         if ecosystem not in sources:
             reason = (
                 RoleReason.MISSING_IDENTITY
@@ -214,20 +339,20 @@ def classify_dependencies(
         elif file_path is None:
             reason = RoleReason.MISSING_SOURCE
         else:
-            paths, parser, name_pattern = sources[ecosystem]
+            evidence, load_index, name_pattern = sources[ecosystem]
             if not _matches(name, name_pattern) or not _matches(version, _VERSION):
                 reason = RoleReason.MISSING_IDENTITY
-            elif file_path not in paths:
+            elif file_path not in evidence:
                 reason = RoleReason.MISSING_EVIDENCE
             else:
                 key = ecosystem, file_path
                 if key not in indexes:
-                    indexes[key] = _read_index(paths[file_path], parser)
+                    indexes[key] = load_index(evidence[file_path])
                 index, error = indexes[key]
                 lookup = _pypi_name(name) if ecosystem == "PyPI" else name
-                role, reason = index.get(
+                classification, reason = index.get(
                     (lookup, version),
-                    (DependencyRole.UNKNOWN, error or RoleReason.PACKAGE_VERSION_NOT_FOUND),
+                    (unknown, error or RoleReason.PACKAGE_VERSION_NOT_FOUND),
                 )
-        contexts.append(DependencyContext(finding.finding_id, file_path, role, reason))
+        contexts.append(context_type(finding.finding_id, file_path, classification, reason))
     return tuple(contexts)
