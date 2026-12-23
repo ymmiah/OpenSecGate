@@ -1,0 +1,52 @@
+{
+  "version": "1",
+  "pip_version": "26.3",
+  "install": [
+    {
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "example-runtime",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "example-test",
+        "version": "1.0.0",
+        "requires_dist": [
+          "example-helper==1.0.0"
+        ]
+      }
+    },
+    {
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "example-helper",
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.16",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "sanitised",
+    "platform_system": "Linux",
+    "platform_version": "sanitised",
+    "python_full_version": "3.12.16",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}
