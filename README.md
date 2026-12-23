@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 23 December 2026:** Stage 2.5 zizmor JSON-v1 adapter implemented and locally verified. Semgrep, OSV-Scanner and Gitleaks merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5), [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6) and [PR #7](https://github.com/ymmiah/OpenSecGate/pull/7). See [zizmor adapter documentation](docs/ZIZMOR_ADAPTER.md).
+> **Project status — 23 December 2026:** Stage 2.5 zizmor JSON-v1 adapter implemented and CI passed in [PR #8](https://github.com/ymmiah/OpenSecGate/pull/8). Semgrep, OSV-Scanner and Gitleaks merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5), [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6) and [PR #7](https://github.com/ymmiah/OpenSecGate/pull/7). See [zizmor adapter documentation](docs/ZIZMOR_ADAPTER.md).
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -31,7 +31,7 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Unit tests | 274 passed per Python version in PR #7; 355 passed locally for Stage 2.5 |
+| Unit tests | 355 passed per Python version in PR #8 (CI #35) |
 | Development CI | Ten successful runs as at the 10 December checklist review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |

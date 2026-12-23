@@ -310,9 +310,9 @@ Local Python 3.12.16: 274 tests passed (70 new) and Ruff passed. Actual positive
 
 Ruff TRY004 for a location-kind type check was corrected using TypeError. Actual missing input and malformed YAML returned exit 1. Non-strict collection of a directory with a malformed workflow warned and returned exit 14 with two findings; strict collection failed with exit 1. The report contract requires strict collection and normal severity exit codes. Future runner must verify scan scope.
 
-355 tests passed locally on Python 3.12.16, including 81 new cases. Ruff and real scanner smoke passed. [Specification](ZIZMOR_ADAPTER.md), [local evidence](evidence/stage-2-5-zizmor.json) and [implementation record](IMPLEMENTATION_RECORD.md) preserve details and reproduction commands. Remote verification follows.
+355 tests passed locally on Python 3.12.16, including 81 new cases. Ruff and real scanner smoke passed. [Specification](ZIZMOR_ADAPTER.md), [local evidence](evidence/stage-2-5-zizmor.json) and [implementation record](IMPLEMENTATION_RECORD.md) preserve details and reproduction commands. [CI #35](https://github.com/ymmiah/OpenSecGate/actions/runs/51235360194) passed 355 tests in 0.38s (3.11.18) and 0.40s (3.15.3), with Ruff and evidence upload. [scanner readiness #19](https://github.com/ymmiah/OpenSecGate/actions/runs/51235360116) passed all four adapter checks, upstream release comparison and upload. Both runs tested commit 0754fde30e6c91973d545364b31521394d926d35. PR #8 remains open.
 
-**Next:** Verify zizmor CI and complete Stage 2.6 combined scanner integration.
+**Next:** Merge the verified zizmor adapter when appropriate, then complete Stage 2.6 combined scanner integration.
 
 ## Logbook update format
 

@@ -5,7 +5,7 @@
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
 > **Current stage:** Stage 2.5 — zizmor adapter locally verified; Gitleaks merged in [PR #7](https://github.com/ymmiah/OpenSecGate/pull/7).  
-> **Next task:** Stage 2.5 — verify zizmor checks; combined integration follows.  
+> **Next task:** Stage 2.5 — verified checks; merge before combined integration.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -72,7 +72,7 @@ All four tools passed installation, version checks and positive/negative synthet
 - [x] 2.2.01 — Prepare sanitised Semgrep SARIF fixtures; implement and test the Semgrep adapter. [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5) merged; [CI #28](https://github.com/ymmiah/OpenSecGate/actions/runs/51230915426) and [scanner readiness #12](https://github.com/ymmiah/OpenSecGate/actions/runs/51230915534) passed. See [Semgrep adapter](SEMGREP_ADAPTER.md).
 - [x] 2.3.01 — Prepare sanitised OSV-Scanner fixtures; implement and test the OSV adapter. [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6) merged; [CI #30](https://github.com/ymmiah/OpenSecGate/actions/runs/51232326560) and [scanner #14](https://github.com/ymmiah/OpenSecGate/actions/runs/51232326275) passed. See [OSV adapter](OSV_ADAPTER.md).
 - [x] 2.4.01 — Prepare synthetic, non-live secret fixtures; implement and test the Gitleaks adapter. 274 local tests and actual smoke checks passed; [CI #32](https://github.com/ymmiah/OpenSecGate/actions/runs/51234027026) passed both Python versions and [scanner readiness #16](https://github.com/ymmiah/OpenSecGate/actions/runs/51234026993) passed. [PR #7](https://github.com/ymmiah/OpenSecGate/pull/7) merged; see [Gitleaks adapter](GITLEAKS_ADAPTER.md).
-- [ ] 2.5.01 — Prepare zizmor fixtures; implement and test the workflow adapter. 355 local tests and actual smoke checks passed; see [zizmor adapter](ZIZMOR_ADAPTER.md).
+- [ ] 2.5.01 — Prepare zizmor fixtures; implement and test the workflow adapter. 355 local tests and actual smoke checks passed; [CI #35](https://github.com/ymmiah/OpenSecGate/actions/runs/51235360194) passed both Python versions and [scanner readiness #19](https://github.com/ymmiah/OpenSecGate/actions/runs/51235360116) passed. [PR #8](https://github.com/ymmiah/OpenSecGate/pull/8) open; see [zizmor adapter](ZIZMOR_ADAPTER.md).
 
 **Stage 2.6 — Combined integration**
 
