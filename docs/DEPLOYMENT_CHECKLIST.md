@@ -69,7 +69,7 @@ All four tools passed installation, version checks and positive/negative synthet
 
 **Stages 2.2–2.5 — Individual adapters**
 
-- [ ] 2.2.01 — Prepare sanitised Semgrep SARIF fixtures; implement and test the Semgrep adapter.
+- [ ] 2.2.01 — Prepare sanitised Semgrep SARIF fixtures; implement and test the Semgrep adapter. Implementation and local verification prepared for review; see [Semgrep adapter](SEMGREP_ADAPTER.md). Tick after nominated CI checks and review.
 - [ ] 2.3.01 — Prepare sanitised OSV-Scanner fixtures; implement and test the OSV adapter.
 - [ ] 2.4.01 — Prepare synthetic, non-live secret fixtures; implement and test the Gitleaks adapter.
 - [ ] 2.5.01 — Prepare zizmor fixtures; implement and test the workflow adapter.
@@ -163,4 +163,5 @@ For every development task, review the plan first, implement the agreed changes 
 Update this checklist and the logbook after each meaningful verified change. Keep task IDs stable, preserve completed work, move the **Next task** label to the next outstanding implementation item and add links to the relevant commits, pull requests or workflow runs. Tick a box only when all parts of that task have been evidenced. Leave partially completed tasks unchecked and describe their status in the logbook. If a regression invalidates a completed check, reopen it and record why.
 
 Planned work, successful package smoke tests and actual security-gate functionality must remain distinct. Do not tick an installation, deployment, scheduled run or evaluation task just because its configuration exists. GitHub Markdown checkboxes are a version-controlled status record, not an automatic test result.
+
 

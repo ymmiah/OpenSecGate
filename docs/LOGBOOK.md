@@ -264,6 +264,19 @@ The [scanner documentation](SCANNERS.md), FigJam diagram, README and checklist n
 
 ---
 
+## 23 December 2026 — Stage 2.2 Semgrep adapter (implementation review)
+
+**Focus:** Convert Semgrep reports to the v1 model.
+
+The pinned Semgrep 1.189.0 generated actual positive and empty SARIF reports using a harmless synthetic rule. The exporter identifies itself as Semgrep OSS and provides severity in the rule default configuration. The adapter maps rule identity, level and source location, excludes raw message and snippet content, and distinguishes valid empty reports from partial or failed evidence. Fixtures and tests cover malicious paths, invalid JSON, unknown severity, inconsistent rule references and scanner failures.
+
+Local verification on Python 3.12.16: 129 tests passed, including 56 adapter cases, and pinned Ruff 0.17.6 passed. The fresh pinned Semgrep smoke script passed positive, clean and missing-report checks. GitHub compatibility checks and author review are pending. No release pin changes or policy decisions were made; the release-monitoring review remains separate.
+
+**Next:** Review pull-request checks and compatibility before marking 2.2.01 complete. Then begin the OSV-Scanner adapter.
+
+[Adapter documentation](SEMGREP_ADAPTER.md).
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.
+
