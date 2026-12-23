@@ -10,3 +10,4 @@ python -m pip freeze > reports/environment.txt
 
 python -m ruff check .
 python -m pytest -q --junitxml=reports/junit.xml
+python scripts/check_context_enrichment.py
