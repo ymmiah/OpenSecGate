@@ -4,8 +4,8 @@
 
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
-> **Current stage:** Stage 2.5 — zizmor adapter locally verified; Gitleaks merged in [PR #7](https://github.com/ymmiah/OpenSecGate/pull/7).  
-> **Next task:** Stage 2.5 — verified checks; merge before combined integration.  
+> **Current stage** — Stage 3.01 classifies direct and transitive dependencies from resolver evidence.  
+> **Next task** — Stage 3.02 identifies production and development dependencies.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -16,8 +16,8 @@ This checklist is the quick reference for the current development sequence. The 
 | Stage | Work | Status |
 | --- | --- | --- |
 | 1 | Setup and common finding format | Schema merged; scheduled Dependabot and required merge checks outstanding |
-| 2 | Scanner installation and integration | Semgrep, OSV and Gitleaks merged; zizmor locally verified |
-| 3 | Context enrichment | Not started |
+| 2 | Scanner installation and integration | Four adapters and combined reporting merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9) |
+| 3 | Context enrichment | First signal implemented and tested. See [dependency context](DEPENDENCY_CONTEXT.md). |
 | 4 | Decision engine | Not started |
 | 5 | CLI, GitHub Action and deployment | Not started |
 | 6 | Research evaluation | Not started |
@@ -72,18 +72,18 @@ All four tools passed installation, version checks and positive/negative synthet
 - [x] 2.2.01 — Prepare sanitised Semgrep SARIF fixtures; implement and test the Semgrep adapter. [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5) merged; [CI #28](https://github.com/ymmiah/OpenSecGate/actions/runs/51230915426) and [scanner readiness #12](https://github.com/ymmiah/OpenSecGate/actions/runs/51230915534) passed. See [Semgrep adapter](SEMGREP_ADAPTER.md).
 - [x] 2.3.01 — Prepare sanitised OSV-Scanner fixtures; implement and test the OSV adapter. [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6) merged; [CI #30](https://github.com/ymmiah/OpenSecGate/actions/runs/51232326560) and [scanner #14](https://github.com/ymmiah/OpenSecGate/actions/runs/51232326275) passed. See [OSV adapter](OSV_ADAPTER.md).
 - [x] 2.4.01 — Prepare synthetic, non-live secret fixtures; implement and test the Gitleaks adapter. 274 local tests and actual smoke checks passed; [CI #32](https://github.com/ymmiah/OpenSecGate/actions/runs/51234027026) passed both Python versions and [scanner readiness #16](https://github.com/ymmiah/OpenSecGate/actions/runs/51234026993) passed. [PR #7](https://github.com/ymmiah/OpenSecGate/pull/7) merged; see [Gitleaks adapter](GITLEAKS_ADAPTER.md).
-- [ ] 2.5.01 — Prepare zizmor fixtures; implement and test the workflow adapter. 355 local tests and actual smoke checks passed; [CI #35](https://github.com/ymmiah/OpenSecGate/actions/runs/51235360194) passed both Python versions and [scanner readiness #19](https://github.com/ymmiah/OpenSecGate/actions/runs/51235360116) passed. [PR #8](https://github.com/ymmiah/OpenSecGate/pull/8) open; see [zizmor adapter](ZIZMOR_ADAPTER.md).
+- [x] 2.5.01 — Prepare zizmor fixtures; implement and test the workflow adapter. 355 local tests and actual smoke checks passed; [CI #35](https://github.com/ymmiah/OpenSecGate/actions/runs/51235360194) passed both Python versions and [scanner readiness #19](https://github.com/ymmiah/OpenSecGate/actions/runs/51235360116) passed. [PR #8](https://github.com/ymmiah/OpenSecGate/pull/8) merged. See [zizmor adapter](ZIZMOR_ADAPTER.md).
 
 **Stage 2.6 — Combined integration**
 
-- [ ] 2.6.01 — Convert all four scanner outputs to the common format.
-- [ ] 2.6.02 — Test empty, malformed, unsupported and failed scanner reports.
-- [ ] 2.6.03 — Verify combined results, record scanner versions and preserve evidence.
-- [ ] 2.6.04 — Review and merge integration changes with passing CI; update documentation.
+- [x] 2.6.01 — Convert all four scanner outputs to the common format. See [the combined report specification](COMBINED_SCANNERS.md).
+- [x] 2.6.02 — Test empty, malformed, unsupported and failed scanner reports. 82 integration cases passed in the 437-test suite.
+- [x] 2.6.03 — Verify combined results, record scanner versions and preserve evidence. See [the fresh synthetic report](evidence/stage-2-6-combined.json).
+- [x] 2.6.04 — Review and merge integration changes with passing CI and update documentation. [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9) merged. [CI #40](https://github.com/ymmiah/OpenSecGate/actions/runs/51240048848) and [scanner readiness #23](https://github.com/ymmiah/OpenSecGate/actions/runs/51240048843) passed.
 
 ### Stage 3 — Context enrichment
 
-- [ ] 3.01 — Direct or transitive dependency.
+- [x] 3.01 — Direct or transitive dependency. Matches OSV findings to npm and pip evidence. See [method and tests](DEPENDENCY_CONTEXT.md).
 - [ ] 3.02 — Production or development dependency.
 - [ ] 3.03 — Imported in source code.
 - [ ] 3.04 — Known exploitation: CISA KEV and EPSS.
@@ -153,7 +153,7 @@ This is not a prerequisite for the assessed GitHub Actions evaluation.
 | Initial Dependabot checks | [Python packages](https://github.com/ymmiah/OpenSecGate/actions/runs/48517488990), [GitHub Actions](https://github.com/ymmiah/OpenSecGate/actions/runs/48517489365) |
 | Figma diagrams on GitHub | [Diagram documentation](DIAGRAMS.md), [commit](https://github.com/ymmiah/OpenSecGate/commit/5e8e2a76d24760ccead7927d024ae0705ee25321) |
 | Common finding schema v1 | [PR #2 CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) — 73 tests passed on each Python version |
-| Latest reviewed main-branch development CI | [Run #17](https://github.com/ymmiah/OpenSecGate/actions/runs/48535735578) — success |
+| Latest reviewed main-branch development CI | [Run #40](https://github.com/ymmiah/OpenSecGate/actions/runs/51240048848) — Stage 2.6 passed on both Python versions |
 | Scanner readiness | [Scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829) — all four installations, versions, positive/negative checks and release review passed; schedule pending |
 
 ## 4. How to keep this checklist current
