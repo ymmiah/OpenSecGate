@@ -10,19 +10,19 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 23 December 2026:** Stage 2.5 zizmor JSON-v1 adapter implemented and CI passed in [PR #8](https://github.com/ymmiah/OpenSecGate/pull/8). Semgrep, OSV-Scanner and Gitleaks merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5), [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6) and [PR #7](https://github.com/ymmiah/OpenSecGate/pull/7). See [zizmor adapter documentation](docs/ZIZMOR_ADAPTER.md).
+> **Project status — 23 December 2026.** The four-scanner integration merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9). Stage 3.01 adds [direct and transitive dependency context](docs/DEPENDENCY_CONTEXT.md).
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
 ## Development progress at a glance
 
-*The following figure records the earlier CI foundation milestone; the latest schema results are shown below.*
+*The following figure records the earlier CI foundation milestone; the latest verification results are shown below.*
 
 ![Development progress: successful CI and Dependabot activation, with weekly verification and finding schema pending](docs/diagrams/01-development-progress.png)
 
 [Edit diagram in FigJam](https://www.figma.com/board/0sfbtAJ0MBCXz1sHG8OWRh)
 
-Green indicates verified work; amber indicates outstanding work; grey-blue indicates the proposed design. The development environment is operational, but the security-gate implementation is still planned.
+Green indicates verified work; amber indicates outstanding work; grey-blue indicates the proposed design. The figure shows the earlier setup phase. See the checklist for the current stage.
 
 ## Current development results
 
@@ -31,13 +31,13 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Unit tests | 355 passed per Python version in PR #8 (CI #35) |
+| Tests | 437 passed on both Python versions after PR #9 merged. 457 passed locally with Stage 3.01. [CI #40](https://github.com/ymmiah/OpenSecGate/actions/runs/51240048848) |
 | Development CI | Ten successful runs as at the 10 December checklist review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |
 | PR #1 | Merged; post-merge CI passed |
 
-The [dual-version CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340), [latest reviewed development CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) and [merged dependency configuration PR](https://github.com/ymmiah/OpenSecGate/pull/1) provide the supporting evidence. The [schema CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) verifies the v1 model on both Python versions. The combined integration, context signals, decision engine and final OpenSecGate GitHub Action remain unimplemented. The model was merged in PR #2; [post-merge CI #17](https://github.com/ymmiah/OpenSecGate/actions/runs/48535735578) passed.
+The [post-merge CI run](https://github.com/ymmiah/OpenSecGate/actions/runs/51240048848) verifies the combined integration on both Python versions. [Scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51240048843) also combines four fresh reports from a synthetic project.
 
 ## Development logbook
 
@@ -102,7 +102,7 @@ The project will not develop new vulnerability detection methods, provide a web 
 | pip | 26.3.1 | Package installation |
 | setuptools | 84.2.1 | Package build backend |
 | pytest | 9.2.0 | Unit and integration testing |
-| Ruff | 0.17.6 | Python linting |
+| Ruff | 0.17.7 | Python linting |
 | actions/checkout | v7.0.1 | Repository checkout |
 | actions/setup-python | v7.1.0 | CI Python setup |
 | actions/upload-artifact | v7.0.2 | CI evidence collection |
@@ -212,89 +212,16 @@ The v1 implementation uses a fixed-order canonical JSON array and SHA-256 to der
 
 The pinned scanner versions in PR #5 are 1.190.0 (Semgrep), 2.8.1 (OSV-Scanner), 8.30.1 (Gitleaks) and 1.33.1 (zizmor). Initial scanner readiness passed in [run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829), and PR #3 merged. [Run #11](https://github.com/ymmiah/OpenSecGate/actions/runs/51230032641) passed the adapter smoke check and flagged newer scanner releases. See the [scanner update review](docs/SCANNERS.md#scanner-update-review--23-december-2026). The scanner host is Linux x86-64 with Python 3.11.18; application tests still cover both Python versions.
 
-## Stage 2.2 — Semgrep SARIF adapter
+## Scanner adapters and context
 
-The v1 schema is merged. The Semgrep adapter in PR #5 reads saved **Semgrep SARIF 2.1.0** output and converts its results into the common format. See [adapter documentation](docs/SEMGREP_ADAPTER.md) for the mapping, outcomes, verification and limitations.
+| Source | Normalised evidence |
+| --- | --- |
+| [Semgrep SARIF](docs/SEMGREP_ADAPTER.md) | Source code findings |
+| [OSV-Scanner JSON](docs/OSV_ADAPTER.md) | Dependency findings |
+| [Gitleaks JSON](docs/GITLEAKS_ADAPTER.md) | Redacted secret findings |
+| [zizmor JSON v1](docs/ZIZMOR_ADAPTER.md) | Workflow findings |
 
-SARIF is a JSON-based format. The fields needed at this stage include `version`, `runs`, `results`, `ruleId`, `message`, `level` and any available file locations or rule metadata. Some details are optional, so missing locations and other optional fields must be handled without inventing information.
-
-The [v1 finding contract](docs/FINDING_SCHEMA.md) defines 15 wire fields, strict validation, a versioned identifier and separate scan outcomes.
-
-### Initial test cases
-
-The adapter will be checked against:
-
-- A valid SARIF report with one finding.
-- A valid report with no findings.
-- Several findings across more than one run.
-- Missing optional fields, such as a file location or line number.
-- Invalid JSON, unsupported SARIF versions and malformed required data.
-- Consistent mapping of scanner levels and rule metadata.
-
-A valid report with no findings is different from a report that failed to load. The latter must return an error and must not be presented as a successful scan.
-
-The existing development checks will also be used for the adapter when its tests have been written:
-
-```bash
-python -m pytest -q
-python -m ruff check .
-```
-
-The model and package tests passed in [CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829). No scanner integration or security decision tests have been completed yet.
-
-### Current repository layout
-
-```text
-OpenSecGate/
-├── .github/
-│   ├── dependabot.yml
-│   └── workflows/ci.yml
-├── docs/
-│   ├── SCANNERS.md
-│   ├── FINDING_SCHEMA.md
-│   ├── DEPLOYMENT_CHECKLIST.md
-│   ├── DEPENDENCIES.md
-│   ├── DIAGRAMS.md
-│   └── LOGBOOK.md
-├── scripts/ci.sh
-├── src/opensecgate/
-│   ├── __init__.py
-│   ├── models.py
-│   ├── exceptions.py
-│   └── adapters/__init__.py
-├── tests/
-│   ├── test_setup.py
-│   └── test_models.py
-├── .gitignore
-├── pyproject.toml
-└── README.md
-```
-
-### Planned project layout
-
-```text
-OpenSecGate/
-├── README.md
-├── .gitignore
-├── pyproject.toml
-├── policy.yml
-├── src/
-│   └── opensecgate/
-│       ├── __init__.py
-│       ├── models.py
-│       └── adapters/
-│           ├── __init__.py
-│           ├── semgrep.py
-│           ├── osv.py
-│           ├── gitleaks.py
-│           └── zizmor.py
-├── tests/
-│   ├── fixtures/
-│   └── test_semgrep_adapter.py
-└── action.yml
-```
-
-The proposed layout above includes future application files. The current repository layout is shown separately so that planned modules are not mistaken for implemented features.
+[Combined scanner evidence](docs/COMBINED_SCANNERS.md) explains the report format, the 13-finding synthetic example and when an empty result is credible. [Dependency context](docs/DEPENDENCY_CONTEXT.md) uses npm and pip resolver output to identify direct and transitive dependencies.
 
 ## Development roadmap
 
@@ -305,8 +232,8 @@ The proposed layout above includes future application files. The current reposit
 | Stage | Work | Expected result | Status |
 | --- | --- | --- | --- |
 | 1. Setup and common format | Configure Python 3.11 and 3.15 CI, project packaging and tests; define the normalised finding schema | A consistent basis for the four adapters | Schema merged; infrastructure follow-up checks pending |
-| 2. Scanner integration | Start with Semgrep SARIF, then add OSV-Scanner, Gitleaks and zizmor | One list of findings from all four scanners | Three adapters merged; zizmor locally verified |
-| 3. Context enrichment | Add the six context signals | Findings contain relevant project context | Not started |
+| 2. Scanner integration | Start with Semgrep SARIF, then add OSV-Scanner, Gitleaks and zizmor | One list of findings from all four scanners | Four adapters and combined report merged |
+| 3. Context enrichment | Add the six context signals | Findings contain relevant project context | Direct and transitive dependency signal tested |
 | 4. Decision engine | Read `policy.yml`, apply weights, thresholds and the fixed safety rule | Explainable PASS, WARN or BLOCK decisions | Not started |
 | 5. GitHub Action | Add the CLI entry point, workflow integration and reporting | Version 1.0 usable in GitHub Actions | Not started |
 | 6. Evaluation | Compare decisions with a severity-only gate | Evidence of strengths, limitations and pipeline overhead | Not started |
@@ -354,6 +281,3 @@ Scanner tools and their output formats may change. Their versions and test repor
 - [Ruff documentation](https://docs.astral.sh/ruff/)
 
 ---
-
-**Current status:** Stage 2.5 — zizmor adapter locally verified; combined scanner integration follows after CI verification.
-

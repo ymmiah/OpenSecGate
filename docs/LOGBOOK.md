@@ -10,9 +10,9 @@ See the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) for the 
 
 | Stage | Description | Status |
 | --- | --- | --- |
-| 1 | Setup and common finding format | **In progress** — v1 finding model and tests verified in draft PR #2; author review and merge outstanding |
-| 2 | Scanner integration | Not started |
-| 3 | Context enrichment | Not started |
+| 1 | Setup and common finding format | Schema merged. Infrastructure follow-up items are tracked in the checklist. |
+| 2 | Scanner integration | Four adapters and combined reports merged. |
+| 3 | Context enrichment | Direct and transitive dependency signal tested. |
 | 4 | Decision engine | Not started |
 | 5 | GitHub Action | Not started |
 | 6 | Evaluation | Not started |
@@ -313,6 +313,20 @@ Ruff TRY004 for a location-kind type check was corrected using TypeError. Actual
 355 tests passed locally on Python 3.12.16, including 81 new cases. Ruff and real scanner smoke passed. [Specification](ZIZMOR_ADAPTER.md), [local evidence](evidence/stage-2-5-zizmor.json) and [implementation record](IMPLEMENTATION_RECORD.md) preserve details and reproduction commands. [CI #35](https://github.com/ymmiah/OpenSecGate/actions/runs/51235360194) passed 355 tests in 0.38s (3.11.18) and 0.40s (3.15.3), with Ruff and evidence upload. [scanner readiness #19](https://github.com/ymmiah/OpenSecGate/actions/runs/51235360116) passed all four adapter checks, upstream release comparison and upload. Both runs tested commit 0754fde30e6c91973d545364b31521394d926d35. PR #8 remains open.
 
 **Next:** Merge the verified zizmor adapter when appropriate, then complete Stage 2.6 combined scanner integration.
+
+## 23 December 2026 — Stage 2.6 combined scanner integration
+
+[PR #9](https://github.com/ymmiah/OpenSecGate/pull/9) combined four scanner reports into one ordered list with scanner versions, exit codes and diagnostics. It keeps usable evidence when a scanner fails and requires four successful reports for a clean result. The fresh synthetic run returned 13 findings. The clean fixture replay returned zero with all scanners accounted for. The [combined report specification](COMBINED_SCANNERS.md) records the method and the [evidence file](evidence/stage-2-6-combined.json) holds the ledger and findings.
+
+The first fresh Gitleaks test stopped on a warning for its expected marker detection. Reproducing that message alongside a skipped directory showed they needed different treatment. The final check accepts the expected marker count only, verifies redaction and treats skipped inputs as incomplete. [Post-merge CI #40](https://github.com/ymmiah/OpenSecGate/actions/runs/51240048848) passed 437 tests per Python version and [scanner readiness #23](https://github.com/ymmiah/OpenSecGate/actions/runs/51240048843) passed the fresh four-tool check.
+
+## 23 December 2026 — Stage 3.01 dependency relationships
+
+Implemented the first context signal. For npm, the lockfile root shows what the project declared and each installation slot identifies the resolved version. For Python, pip’s report identifies the distributions requested from the project inputs. Both inputs are paired explicitly with the OSV source. A missing, invalid or unmatched input returns UNKNOWN. The [method and worked example](DEPENDENCY_CONTEXT.md) shows how to reproduce the 20 new tests.
+
+The initial Git clone failed TLS certificate validation. The GitHub commit archive was verified file by file against its Git tree and used as the baseline. Ruff rejected three malformed-report test literals under ISC004. Multiline literals corrected the issue. The local baseline passed 437 tests. With the context signal, all 457 passed along with Ruff and the combined fixture replay.
+
+The next planned signal is **3.02 — production or development dependency**.
 
 ## Logbook update format
 

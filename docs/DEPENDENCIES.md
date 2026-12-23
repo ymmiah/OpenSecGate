@@ -13,7 +13,7 @@ Python 3.11 remains the research baseline specified in the interim report. The d
 | pip | 26.3.1 | [PyPI](https://pypi.org/project/pip/26.3.1/) |
 | setuptools | 84.2.1 | [PyPI](https://pypi.org/project/setuptools/84.2.1/) |
 | pytest | 9.2.0 | [PyPI](https://pypi.org/project/pytest/9.2.0/) |
-| Ruff | 0.17.6 | [PyPI](https://pypi.org/project/ruff/0.17.6/) |
+| Ruff | 0.17.7 | [PyPI](https://pypi.org/project/ruff/0.17.7/) |
 | actions/checkout | v7.0.1 | [GitHub](https://github.com/actions/checkout/releases/tag/v7.0.1) |
 | actions/setup-python | v7.1.0 | [GitHub](https://github.com/actions/setup-python/releases/tag/v7.1.0) |
 | actions/upload-artifact | v7.0.2 | [GitHub](https://github.com/actions/upload-artifact/releases/tag/v7.0.2) |
