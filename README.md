@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 23 December 2026:** Stage 2.4 Gitleaks JSON adapter implemented and CI passed in [PR #7](https://github.com/ymmiah/OpenSecGate/pull/7). Semgrep and OSV-Scanner merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5) and [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6). See [Gitleaks adapter documentation](docs/GITLEAKS_ADAPTER.md).
+> **Project status — 23 December 2026:** Stage 2.5 zizmor JSON-v1 adapter implemented and locally verified. Semgrep, OSV-Scanner and Gitleaks merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5), [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6) and [PR #7](https://github.com/ymmiah/OpenSecGate/pull/7). See [zizmor adapter documentation](docs/ZIZMOR_ADAPTER.md).
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -31,13 +31,13 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Unit tests | 274 passed per Python version in PR #7 (CI #32) |
+| Unit tests | 274 passed per Python version in PR #7; 355 passed locally for Stage 2.5 |
 | Development CI | Ten successful runs as at the 10 December checklist review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |
 | PR #1 | Merged; post-merge CI passed |
 
-The [dual-version CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340), [latest reviewed development CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) and [merged dependency configuration PR](https://github.com/ymmiah/OpenSecGate/pull/1) provide the supporting evidence. The [schema CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) verifies the v1 model on both Python versions. The zizmor adapter, combined integration, context signals, decision engine and final OpenSecGate GitHub Action remain unimplemented. The model was merged in PR #2; [post-merge CI #17](https://github.com/ymmiah/OpenSecGate/actions/runs/48535735578) passed.
+The [dual-version CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340), [latest reviewed development CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) and [merged dependency configuration PR](https://github.com/ymmiah/OpenSecGate/pull/1) provide the supporting evidence. The [schema CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) verifies the v1 model on both Python versions. The combined integration, context signals, decision engine and final OpenSecGate GitHub Action remain unimplemented. The model was merged in PR #2; [post-merge CI #17](https://github.com/ymmiah/OpenSecGate/actions/runs/48535735578) passed.
 
 ## Development logbook
 
@@ -111,7 +111,7 @@ These are the configured versions at the time of review. GitHub Actions are pinn
 
 Python's built-in `json`, `pathlib`, `dataclasses` and `typing` modules are sufficient for the first SARIF-reading stage. **No third-party runtime dependency is required just to read a SARIF JSON file.**
 
-The package configuration and setuptools backend are already defined in `pyproject.toml`. Further dependencies will be introduced when their features are developed, including PyYAML for reading `policy.yml` safely. All four scanners are installed and verified on a Linux CI host in PR #3. Semgrep and OSV adapters are merged; Gitleaks is implemented and locally verified. The [dependency register](docs/DEPENDENCIES.md#planned-integrations) lists their reviewed releases.
+The package configuration and setuptools backend are already defined in `pyproject.toml`. Further dependencies will be introduced when their features are developed, including PyYAML for reading `policy.yml` safely. All four scanners are installed and verified on a Linux CI host in PR #3. Semgrep, OSV and Gitleaks adapters are merged; zizmor is implemented and locally verified. The [dependency register](docs/DEPENDENCIES.md#planned-integrations) lists their reviewed releases.
 
 ### Local setup
 
@@ -305,7 +305,7 @@ The proposed layout above includes future application files. The current reposit
 | Stage | Work | Expected result | Status |
 | --- | --- | --- | --- |
 | 1. Setup and common format | Configure Python 3.11 and 3.15 CI, project packaging and tests; define the normalised finding schema | A consistent basis for the four adapters | Schema merged; infrastructure follow-up checks pending |
-| 2. Scanner integration | Start with Semgrep SARIF, then add OSV-Scanner, Gitleaks and zizmor | One list of findings from all four scanners | Semgrep and OSV merged; Gitleaks locally verified |
+| 2. Scanner integration | Start with Semgrep SARIF, then add OSV-Scanner, Gitleaks and zizmor | One list of findings from all four scanners | Three adapters merged; zizmor locally verified |
 | 3. Context enrichment | Add the six context signals | Findings contain relevant project context | Not started |
 | 4. Decision engine | Read `policy.yml`, apply weights, thresholds and the fixed safety rule | Explainable PASS, WARN or BLOCK decisions | Not started |
 | 5. GitHub Action | Add the CLI entry point, workflow integration and reporting | Version 1.0 usable in GitHub Actions | Not started |
@@ -355,5 +355,5 @@ Scanner tools and their output formats may change. Their versions and test repor
 
 ---
 
-**Current status:** Stage 2.4 — Gitleaks adapter locally verified; zizmor follows after CI verification.
+**Current status:** Stage 2.5 — zizmor adapter locally verified; combined scanner integration follows after CI verification.
 

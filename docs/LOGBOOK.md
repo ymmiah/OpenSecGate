@@ -304,6 +304,16 @@ Local Python 3.12.16: 274 tests passed (70 new) and Ruff passed. Actual positive
 
 **Next:** Merge the verified Gitleaks adapter when appropriate, then proceed to zizmor.
 
+## 23 December 2026 — Stage 2.5 zizmor adapter
+
+[PR #7](https://github.com/ymmiah/OpenSecGate/pull/7) merged following [CI #33](https://github.com/ymmiah/OpenSecGate/actions/runs/51234307123) and [scanner readiness #17](https://github.com/ymmiah/OpenSecGate/actions/runs/51234307167). zizmor 1.33.1 archive SHA-256 matched the manifest. A synthetic workflow returned two audit findings with exit 14. A clean workflow returned exit 0. The adapter maps local primary locations and severity, converts zero-based coordinates, preserves distinct occurrences and discards raw workflow snippets and annotations.
+
+Ruff TRY004 for a location-kind type check was corrected using TypeError. Actual missing input and malformed YAML returned exit 1. Non-strict collection of a directory with a malformed workflow warned and returned exit 14 with two findings; strict collection failed with exit 1. The report contract requires strict collection and normal severity exit codes. Future runner must verify scan scope.
+
+355 tests passed locally on Python 3.12.16, including 81 new cases. Ruff and real scanner smoke passed. [Specification](ZIZMOR_ADAPTER.md), [local evidence](evidence/stage-2-5-zizmor.json) and [implementation record](IMPLEMENTATION_RECORD.md) preserve details and reproduction commands. Remote verification follows.
+
+**Next:** Verify zizmor CI and complete Stage 2.6 combined scanner integration.
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.
