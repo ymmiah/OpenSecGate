@@ -4,8 +4,8 @@
 
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
-> **Current stage** — Stage 3.02 classifies production and development dependencies.  
-> **Next task** — Stage 3.03 checks whether a reported package is imported in source code.  
+> **Current stage** — Stage 3.03 checks static imports in the supplied source files.  
+> **Next task** — Stage 3.04 checks CISA KEV and EPSS evidence.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -17,7 +17,7 @@ This checklist is the quick reference for the current development sequence. The 
 | --- | --- | --- |
 | 1 | Setup and common finding format | Schema merged; scheduled Dependabot and required merge checks outstanding |
 | 2 | Scanner installation and integration | Four adapters and combined reporting merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9) |
-| 3 | Context enrichment | Two dependency signals implemented. See [relationship](DEPENDENCY_CONTEXT.md) and [scope](DEPENDENCY_SCOPE.md). |
+| 3 | Context enrichment | Three dependency signals implemented. See [relationship](DEPENDENCY_CONTEXT.md) and [scope](DEPENDENCY_SCOPE.md). |
 | 4 | Decision engine | Not started |
 | 5 | CLI, GitHub Action and deployment | Not started |
 | 6 | Research evaluation | Not started |
@@ -84,8 +84,8 @@ All four tools passed installation, version checks and positive/negative synthet
 ### Stage 3 — Context enrichment
 
 - [x] 3.01 — Direct or transitive dependency. Matches OSV findings to npm and pip evidence. [PR #10](https://github.com/ymmiah/OpenSecGate/pull/10) merged. [CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51299296164) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51299296244) passed after merge. See [method and tests](DEPENDENCY_CONTEXT.md).
-- [x] 3.02 — Production or development dependency. See [scope method and fixtures](DEPENDENCY_SCOPE.md).
-- [ ] 3.03 — Imported in source code.
+- [x] 3.02 — Production or development dependency. [PR #11](https://github.com/ymmiah/OpenSecGate/pull/11) merged. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51301047423) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51301047617) passed.
+- [x] 3.03 — Imported in source code. See [static import evidence](IMPORT_CONTEXT.md).
 - [ ] 3.04 — Known exploitation: CISA KEV and EPSS.
 - [ ] 3.05 — Secret location: live code or fixture.
 - [ ] 3.06 — Workflow privilege: write permissions, risky triggers and unpinned actions.
