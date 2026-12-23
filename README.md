@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 23 December 2026.** The four-scanner integration merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9). [PR #10](https://github.com/ymmiah/OpenSecGate/pull/10) merged direct and transitive dependency context. [PR #11](https://github.com/ymmiah/OpenSecGate/pull/11) merged production and development scope. Stage 3.03 [merged static import evidence](https://github.com/ymmiah/OpenSecGate/pull/12). [PR #13](https://github.com/ymmiah/OpenSecGate/pull/13) merged dated KEV and EPSS evidence. Stage 3.05 adds [secret location context](docs/SECRET_CONTEXT.md).
+> **Project status — 23 December 2026.** The four-scanner integration merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9). [PR #10](https://github.com/ymmiah/OpenSecGate/pull/10) merged direct and transitive dependency context. [PR #11](https://github.com/ymmiah/OpenSecGate/pull/11) merged production and development scope. Stage 3.03 [merged static import evidence](https://github.com/ymmiah/OpenSecGate/pull/12). [PR #13](https://github.com/ymmiah/OpenSecGate/pull/13) merged dated KEV and EPSS evidence. [PR #14](https://github.com/ymmiah/OpenSecGate/pull/14) merged secret location context. Stage 3.06 adds [workflow privilege evidence](docs/WORKFLOW_CONTEXT.md) and Stage 3.07 defines [context evidence states](docs/CONTEXT_STATES.md).
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -31,7 +31,7 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Tests | 489 passed on both Python versions after PR #13 merged. 510 passed locally with Stage 3.05. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51314720844) |
+| Tests | 510 passed locally during Stage 3.05, and 539 passed locally with Stage 3.07. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51315786352) |
 | Development CI | Ten successful runs as at the 10 December checklist review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |
@@ -111,7 +111,7 @@ These are the configured versions at the time of review. GitHub Actions are pinn
 
 Python's built-in `json`, `pathlib`, `dataclasses` and `typing` modules are sufficient for the first SARIF-reading stage. **No third-party runtime dependency is required just to read a SARIF JSON file.**
 
-The package configuration and setuptools backend are already defined in `pyproject.toml`. Further dependencies will be introduced when their features are developed, including PyYAML for reading `policy.yml` safely. All four scanners are installed and verified on a Linux CI host in PR #3. Semgrep, OSV and Gitleaks adapters are merged; zizmor is implemented and locally verified. The [dependency register](docs/DEPENDENCIES.md#planned-integrations) lists their reviewed releases.
+The package configuration and setuptools backend are already defined in `pyproject.toml`. PyYAML 6.0.5 is pinned for workflow evidence. All four scanner adapters are merged and verified on the Linux scanner host. The [dependency register](docs/DEPENDENCIES.md#planned-integrations) lists their reviewed releases.
 
 ### Local setup
 

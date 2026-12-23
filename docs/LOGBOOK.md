@@ -354,6 +354,20 @@ All 489 local tests passed. The [method and replay record](EXPLOITATION_CONTEXT.
 
 Ruff formatted one test file. All 510 tests passed, including 21 new cases that cover boundary matching, ambiguous locations, invalid rules and the saved Gitleaks fixture. The [method and reproduction commands](SECRET_CONTEXT.md) show the fixture rule and test scenarios. The next planned signal is **3.06 — workflow privilege**.
 
+## 23 December 2026 — Stage 3.06 workflow privilege
+
+[PR #14](https://github.com/ymmiah/OpenSecGate/pull/14) merged. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51315786352) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51315786347) verify the secret location work. Stage 3.06 joins zizmor findings to an explicitly paired workflow file. It records write declarations, selected risky events and unpinned remote references. The implementation pins PyYAML 6.0.5 and uses a restricted base loader so the GitHub `on` key retains its literal value.
+
+During implementation, a patch failed because Ruff had reformatted the surrounding block. The change was reapplied to the formatted code, and the test suite exercised malformed jobs and missing permissions. Ruff, dependency checks and 528 local tests passed. The [saved comparison and reproduction steps](WORKFLOW_CONTEXT.md) show both the synthetic workflow and the merged CI workflow.
+
+The next task is **3.07 — handling unknown and inapplicable context**.
+
+## 23 December 2026 — Stage 3.07 context evidence states
+
+Continued the context changes on draft [PR #15](https://github.com/ymmiah/OpenSecGate/pull/15) because Stage 3.06 was still awaiting merge. The shared state model retains unknown reasons and makes inapplicability explicit by finding category. Known false, zero and empty values keep their meaning. Context with a different finding ID is rejected before policy use.
+
+Ruff formatted both edited files and passed. All 539 local tests passed, including 11 new cases for unavailable data, observed negatives, category applicability and identity checks. The [context state contract](CONTEXT_STATES.md) records the rules and reproduction commands. Stage 3.08 will verify the combined enrichment flow and error handling.
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.

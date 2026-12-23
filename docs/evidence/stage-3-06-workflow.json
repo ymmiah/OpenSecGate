@@ -1,0 +1,24 @@
+{
+  "synthetic_workflow": [
+    {
+      "finding_id": "v1:bae9410ea66eb99a6183e1ae366dc3fd0cf0800e188fec146efae0d66954cfd3",
+      "status": "AVAILABLE",
+      "write_permissions": true,
+      "risky_triggers": [],
+      "unpinned_actions": true
+    },
+    {
+      "finding_id": "v1:f5123ed4b4792de235b852b8bfc1a76339847d67768f5befafb9d4da1f07eda1",
+      "status": "AVAILABLE",
+      "write_permissions": true,
+      "risky_triggers": [],
+      "unpinned_actions": true
+    }
+  ],
+  "project_ci_workflow": {
+    "status": "AVAILABLE",
+    "write_permissions": false,
+    "risky_triggers": [],
+    "unpinned_actions": false
+  }
+}

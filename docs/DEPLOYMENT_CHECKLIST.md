@@ -4,8 +4,8 @@
 
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
-> **Current stage** — Stage 3.05 classifies redacted secret findings by reported path.  
-> **Next task** — Stage 3.06 adds GitHub Actions workflow privilege evidence.  
+> **Current stage** — Stage 3.07 distinguishes known, unknown and inapplicable context.  
+> **Next task** — Stage 3.08 tests combined enrichment and error handling across all six signals.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -17,7 +17,7 @@ This checklist is the quick reference for the current development sequence. The 
 | --- | --- | --- |
 | 1 | Setup and common finding format | Schema merged; scheduled Dependabot and required merge checks outstanding |
 | 2 | Scanner installation and integration | Four adapters and combined reporting merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9) |
-| 3 | Context enrichment | Three dependency signals implemented. See [relationship](DEPENDENCY_CONTEXT.md) and [scope](DEPENDENCY_SCOPE.md). |
+| 3 | Context enrichment | Six context signals implemented. See [workflow privilege evidence](WORKFLOW_CONTEXT.md) for the latest signal. |
 | 4 | Decision engine | Not started |
 | 5 | CLI, GitHub Action and deployment | Not started |
 | 6 | Research evaluation | Not started |
@@ -87,9 +87,9 @@ All four tools passed installation, version checks and positive/negative synthet
 - [x] 3.02 — Production or development dependency. [PR #11](https://github.com/ymmiah/OpenSecGate/pull/11) merged. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51301047423) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51301047617) passed.
 - [x] 3.03 — Imported in source code. [PR #12](https://github.com/ymmiah/OpenSecGate/pull/12) merged. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51302319995) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51302320204) passed.
 - [x] 3.04 — Known exploitation: CISA KEV and EPSS. [PR #13](https://github.com/ymmiah/OpenSecGate/pull/13) merged and the [post-merge test suite](https://github.com/ymmiah/OpenSecGate/actions/runs/51314720844) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51314720810) passed.
-- [x] 3.05 — Secret location: live code or fixture. See [location rules, examples and tests](SECRET_CONTEXT.md).
-- [ ] 3.06 — Workflow privilege: write permissions, risky triggers and unpinned actions.
-- [ ] 3.07 — Handle unknown and inapplicable context safely.
+- [x] 3.05 — Secret location: live code or fixture. [PR #14](https://github.com/ymmiah/OpenSecGate/pull/14) merged. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51315786352) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51315786347) verify the stage.
+- [x] 3.06 — Workflow privilege: write permissions, risky triggers and unpinned actions. See [method and saved comparison](WORKFLOW_CONTEXT.md).
+- [x] 3.07 — Handle unknown and inapplicable context safely. See [the context state contract and tests](CONTEXT_STATES.md).
 - [ ] 3.08 — Test all six signals, combined enrichment and error handling.
 - [ ] 3.09 — Review and merge the context changes; update evidence and documentation.
 
