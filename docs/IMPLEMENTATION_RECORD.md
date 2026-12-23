@@ -1,6 +1,6 @@
 # OpenSecGate — implementation and troubleshooting record
 
-**Updated 23 December 2026.** This record follows the work from the initial environment through Stage 3.04. It complements the dated [logbook](LOGBOOK.md), [checklist](DEPLOYMENT_CHECKLIST.md), Git history and stage specifications. The commit diff is the exact source-code record. Commands below are reproducible examples unless marked as an observed command. Do not publish live credentials, private scan output or unredacted logs.
+**Updated 23 December 2026.** This record follows the work from the initial environment through Stage 3.05. It complements the dated [logbook](LOGBOOK.md), [checklist](DEPLOYMENT_CHECKLIST.md), Git history and stage specifications. The commit diff is the exact source-code record. Commands below are reproducible examples unless marked as an observed command. Do not publish live credentials, private scan output or unredacted logs.
 
 ## Implementation trace
 
@@ -18,6 +18,7 @@
 | 3.02 (23 Dec) | Reused npm and pip parsing in `dependency_context.py`. Match exact versions to lockfile scope or paired pip resolutions. Unknown evidence leaves a diagnostic. | [Method and commands](DEPENDENCY_SCOPE.md), [13 new cases](../tests/test_dependency_scope.py), 470 tests passed locally. |
 | 3.03 (23 Dec) | Python AST and Node's module parser inspect selected source files. PyPI names are mapped explicitly. Test cases force missing parsers and malformed source to verify unknown results. | [Method and reproduction](IMPORT_CONTEXT.md), 480 local tests passed. |
 | 3.04 (23 Dec) | Join OSV CVEs to dated KEV JSON and EPSS CSV or gzip. Track each snapshot and preserve unknown values. | [Method](EXPLOITATION_CONTEXT.md), [saved replay](evidence/stage-3-04-exploitation.json), nine new cases and 489 tests passed locally. |
+| 3.05 (23 Dec) | `secret_context.py` applies configured application paths before exact reviewed fixture files. Missing and unmatched paths remain unknown. It uses the redacted finding without opening the reported file. | [Method](SECRET_CONTEXT.md), [21 new cases](../tests/test_secret_context.py), and 510 local tests passed. |
 
 ## Errors, investigation and resolution
 

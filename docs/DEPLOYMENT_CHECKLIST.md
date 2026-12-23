@@ -4,8 +4,8 @@
 
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
-> **Current stage** — Stage 3.04 attaches dated CISA KEV and FIRST EPSS evidence.  
-> **Next task** — Stage 3.05 classifies secret findings by file location.  
+> **Current stage** — Stage 3.05 classifies redacted secret findings by reported path.  
+> **Next task** — Stage 3.06 adds GitHub Actions workflow privilege evidence.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -86,8 +86,8 @@ All four tools passed installation, version checks and positive/negative synthet
 - [x] 3.01 — Direct or transitive dependency. Matches OSV findings to npm and pip evidence. [PR #10](https://github.com/ymmiah/OpenSecGate/pull/10) merged. [CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51299296164) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51299296244) passed after merge. See [method and tests](DEPENDENCY_CONTEXT.md).
 - [x] 3.02 — Production or development dependency. [PR #11](https://github.com/ymmiah/OpenSecGate/pull/11) merged. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51301047423) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51301047617) passed.
 - [x] 3.03 — Imported in source code. [PR #12](https://github.com/ymmiah/OpenSecGate/pull/12) merged. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51302319995) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51302320204) passed.
-- [x] 3.04 — Known exploitation: CISA KEV and EPSS. See [snapshot method and evidence](EXPLOITATION_CONTEXT.md).
-- [ ] 3.05 — Secret location: live code or fixture.
+- [x] 3.04 — Known exploitation: CISA KEV and EPSS. [PR #13](https://github.com/ymmiah/OpenSecGate/pull/13) merged and the [post-merge test suite](https://github.com/ymmiah/OpenSecGate/actions/runs/51314720844) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51314720810) passed.
+- [x] 3.05 — Secret location: live code or fixture. See [location rules, examples and tests](SECRET_CONTEXT.md).
 - [ ] 3.06 — Workflow privilege: write permissions, risky triggers and unpinned actions.
 - [ ] 3.07 — Handle unknown and inapplicable context safely.
 - [ ] 3.08 — Test all six signals, combined enrichment and error handling.
