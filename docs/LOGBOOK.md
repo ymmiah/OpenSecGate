@@ -362,6 +362,12 @@ During implementation, a patch failed because Ruff had reformatted the surroundi
 
 The next task is **3.07 — handling unknown and inapplicable context**.
 
+## 23 December 2026 — Stage 3.07 context evidence states
+
+Continued the context changes on draft [PR #15](https://github.com/ymmiah/OpenSecGate/pull/15) because Stage 3.06 was still awaiting merge. The shared state model retains unknown reasons and makes inapplicability explicit by finding category. Known false, zero and empty values keep their meaning. Context with a different finding ID is rejected before policy use.
+
+Ruff formatted both edited files and passed. All 539 local tests passed, including 11 new cases for unavailable data, observed negatives, category applicability and identity checks. The [context state contract](CONTEXT_STATES.md) records the rules and reproduction commands. Stage 3.08 will verify the combined enrichment flow and error handling.
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.

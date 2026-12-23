@@ -4,8 +4,8 @@
 
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
-> **Current stage** — Stage 3.06 records workflow write declarations, risky triggers and unpinned references.  
-> **Next task** — Stage 3.07 handles unknown and inapplicable context across the signals.  
+> **Current stage** — Stage 3.07 distinguishes known, unknown and inapplicable context.  
+> **Next task** — Stage 3.08 tests combined enrichment and error handling across all six signals.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -89,7 +89,7 @@ All four tools passed installation, version checks and positive/negative synthet
 - [x] 3.04 — Known exploitation: CISA KEV and EPSS. [PR #13](https://github.com/ymmiah/OpenSecGate/pull/13) merged and the [post-merge test suite](https://github.com/ymmiah/OpenSecGate/actions/runs/51314720844) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51314720810) passed.
 - [x] 3.05 — Secret location: live code or fixture. [PR #14](https://github.com/ymmiah/OpenSecGate/pull/14) merged. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51315786352) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51315786347) verify the stage.
 - [x] 3.06 — Workflow privilege: write permissions, risky triggers and unpinned actions. See [method and saved comparison](WORKFLOW_CONTEXT.md).
-- [ ] 3.07 — Handle unknown and inapplicable context safely.
+- [x] 3.07 — Handle unknown and inapplicable context safely. See [the context state contract and tests](CONTEXT_STATES.md).
 - [ ] 3.08 — Test all six signals, combined enrichment and error handling.
 - [ ] 3.09 — Review and merge the context changes; update evidence and documentation.
 

@@ -1,6 +1,6 @@
 # OpenSecGate — implementation and troubleshooting record
 
-**Updated 23 December 2026.** This record follows the work from the initial environment through Stage 3.06. It complements the dated [logbook](LOGBOOK.md), [checklist](DEPLOYMENT_CHECKLIST.md), Git history and stage specifications. The commit diff is the exact source-code record. Commands below are reproducible examples unless marked as an observed command. Do not publish live credentials, private scan output or unredacted logs.
+**Updated 23 December 2026.** This record follows the work from the initial environment through Stage 3.07. It complements the dated [logbook](LOGBOOK.md), [checklist](DEPLOYMENT_CHECKLIST.md), Git history and stage specifications. The commit diff is the exact source-code record. Commands below are reproducible examples unless marked as an observed command. Do not publish live credentials, private scan output or unredacted logs.
 
 ## Implementation trace
 
@@ -20,6 +20,7 @@
 | 3.04 (23 Dec) | Join OSV CVEs to dated KEV JSON and EPSS CSV or gzip. Track each snapshot and preserve unknown values. | [Method](EXPLOITATION_CONTEXT.md), [saved replay](evidence/stage-3-04-exploitation.json), nine new cases and 489 tests passed locally. |
 | 3.05 (23 Dec) | `secret_context.py` applies configured application paths before exact reviewed fixture files. Missing and unmatched paths remain unknown. It uses the redacted finding without opening the reported file. | [Method](SECRET_CONTEXT.md), [21 new cases](../tests/test_secret_context.py), and 510 local tests passed. |
 | 3.06 (23 Dec) | Pinned PyYAML 6.0.5 and added a bounded base loader for paired workflow files. Read declarations for three signals and retain unknown states. | [Method and comparison](WORKFLOW_CONTEXT.md), [18 new cases](../tests/test_workflow_context.py), 528 local tests passed. |
+| 3.07 (23 Dec) | `context.py` normalises the six observations by category and rejects mismatched finding IDs. Known false, zero and empty values retain their meaning. | [State contract](CONTEXT_STATES.md), [11 new cases](../tests/test_context.py), 539 local tests passed. |
 
 ## Errors, investigation and resolution
 
