@@ -1,0 +1,50 @@
+{
+  "scanner_version": "8.30.1",
+  "positive": {
+    "exit_code": 23,
+    "scanner": "gitleaks",
+    "status": "SUCCESS",
+    "findings": [
+      {
+        "finding_id": "v1:c80f88831835d5060714e3eed49221f1809062fee4c4e81b61b372b2813708ab",
+        "scanner": "gitleaks",
+        "rule_id": "opensecgate-synthetic-marker",
+        "category": "secret",
+        "severity": "UNKNOWN",
+        "message": "Potential secret detected.",
+        "file_path": "example.txt",
+        "line_number": 1,
+        "column_number": 8,
+        "package_ecosystem": null,
+        "package_name": null,
+        "package_version": null,
+        "occurrence_index": null,
+        "vulnerability_ids": [],
+        "metadata": {
+          "end_line": 1,
+          "end_column": 35
+        }
+      }
+    ],
+    "diagnostic": null
+  },
+  "clean": {
+    "exit_code": 0,
+    "scanner": "gitleaks",
+    "status": "SUCCESS",
+    "findings": [],
+    "diagnostic": null
+  },
+  "missing_directory_observation": {
+    "exit_code": 0,
+    "report_created": true,
+    "directory_exists": false
+  },
+  "failed": {
+    "exit_code": 1,
+    "scanner": "gitleaks",
+    "status": "FAILED",
+    "findings": [],
+    "diagnostic": "REPORT_UNREADABLE"
+  }
+}

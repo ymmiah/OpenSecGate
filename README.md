@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 23 December 2026:** Stage 2.3 OSV-Scanner adapter is implemented. The Semgrep adapter and scanner pin updates merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5), after both Python CI jobs and scanner readiness passed. The OSV adapter reads npm and PyPI source vulnerability reports and preserves grouped advisory IDs. See [OSV adapter documentation](docs/OSV_ADAPTER.md).
+> **Project status — 23 December 2026:** Stage 2.4 Gitleaks JSON adapter implemented and locally verified. Semgrep and OSV-Scanner merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5) and [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6). See [Gitleaks adapter documentation](docs/GITLEAKS_ADAPTER.md).
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -31,17 +31,17 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Unit tests | 73 passed per Python version in PR #2 (71 model/validation cases and two smoke tests) |
+| Unit tests | 204 passed per Python version in PR #6; 274 passed locally for Stage 2.4 |
 | Development CI | Ten successful runs as at the 10 December checklist review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |
 | PR #1 | Merged; post-merge CI passed |
 
-The [dual-version CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340), [latest reviewed development CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) and [merged dependency configuration PR](https://github.com/ymmiah/OpenSecGate/pull/1) provide the supporting evidence. The [schema CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) verifies the v1 model on both Python versions. The scanner adapters, context signals, decision engine and final OpenSecGate GitHub Action remain unimplemented. The AI-assisted model was merged in PR #2; [post-merge CI #17](https://github.com/ymmiah/OpenSecGate/actions/runs/48535735578) passed.
+The [dual-version CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340), [latest reviewed development CI result](https://github.com/ymmiah/OpenSecGate/actions/runs/48529581454) and [merged dependency configuration PR](https://github.com/ymmiah/OpenSecGate/pull/1) provide the supporting evidence. The [schema CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) verifies the v1 model on both Python versions. The zizmor adapter, combined integration, context signals, decision engine and final OpenSecGate GitHub Action remain unimplemented. The model was merged in PR #2; [post-merge CI #17](https://github.com/ymmiah/OpenSecGate/actions/runs/48535735578) passed.
 
 ## Development logbook
 
-Development progress, decisions, testing evidence and next steps are recorded in the [OpenSecGate Development Logbook](docs/LOGBOOK.md). Each entry is dated and distinguishes completed work from planned work.
+Development progress, decisions, testing evidence and next steps are recorded in the [OpenSecGate Development Logbook](docs/LOGBOOK.md). Each entry is dated and distinguishes completed work from planned work. The [implementation and troubleshooting record](docs/IMPLEMENTATION_RECORD.md) links code, methods, real errors, fixes and saved evidence.
 
 The [project diagrams](docs/DIAGRAMS.md) explain the working CI pipeline, Dependabot, planned security-gate architecture, six-stage roadmap, future Jenkins compatibility and PRISMA-inspired literature-selection process. The [dependency register](docs/DEPENDENCIES.md) records the versions and upstream sources.
 
@@ -111,7 +111,7 @@ These are the configured versions at the time of review. GitHub Actions are pinn
 
 Python's built-in `json`, `pathlib`, `dataclasses` and `typing` modules are sufficient for the first SARIF-reading stage. **No third-party runtime dependency is required just to read a SARIF JSON file.**
 
-The package configuration and setuptools backend are already defined in `pyproject.toml`. Further dependencies will be introduced when their features are developed, including PyYAML for reading `policy.yml` safely. All four scanners are installed and verified on a Linux CI host in PR #3. The OpenSecGate adapters are still planned. The [dependency register](docs/DEPENDENCIES.md#planned-integrations) lists their reviewed releases.
+The package configuration and setuptools backend are already defined in `pyproject.toml`. Further dependencies will be introduced when their features are developed, including PyYAML for reading `policy.yml` safely. All four scanners are installed and verified on a Linux CI host in PR #3. Semgrep and OSV adapters are merged; Gitleaks is implemented and locally verified. The [dependency register](docs/DEPENDENCIES.md#planned-integrations) lists their reviewed releases.
 
 ### Local setup
 
@@ -305,7 +305,7 @@ The proposed layout above includes future application files. The current reposit
 | Stage | Work | Expected result | Status |
 | --- | --- | --- | --- |
 | 1. Setup and common format | Configure Python 3.11 and 3.15 CI, project packaging and tests; define the normalised finding schema | A consistent basis for the four adapters | Schema merged; infrastructure follow-up checks pending |
-| 2. Scanner integration | Start with Semgrep SARIF, then add OSV-Scanner, Gitleaks and zizmor | One list of findings from all four scanners | Not started |
+| 2. Scanner integration | Start with Semgrep SARIF, then add OSV-Scanner, Gitleaks and zizmor | One list of findings from all four scanners | Semgrep and OSV merged; Gitleaks locally verified |
 | 3. Context enrichment | Add the six context signals | Findings contain relevant project context | Not started |
 | 4. Decision engine | Read `policy.yml`, apply weights, thresholds and the fixed safety rule | Explainable PASS, WARN or BLOCK decisions | Not started |
 | 5. GitHub Action | Add the CLI entry point, workflow integration and reporting | Version 1.0 usable in GitHub Actions | Not started |
@@ -355,5 +355,5 @@ Scanner tools and their output formats may change. Their versions and test repor
 
 ---
 
-**Current status:** Stage 2.3 — OSV-Scanner source JSON adapter implemented. Semgrep adapter is merged in PR #5. Gitleaks adapter follows.
+**Current status:** Stage 2.4 — Gitleaks adapter locally verified; zizmor follows after CI verification.
 
