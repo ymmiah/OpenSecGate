@@ -368,6 +368,12 @@ Continued the context changes on draft [PR #15](https://github.com/ymmiah/OpenSe
 
 Ruff formatted both edited files and passed. All 539 local tests passed, including 11 new cases for unavailable data, observed negatives, category applicability and identity checks. The [context state contract](CONTEXT_STATES.md) records the rules and reproduction commands. Stage 3.08 will verify the combined enrichment flow and error handling.
 
+## 23 December 2026 — Stage 3.08 combined context replay
+
+[PR #15](https://github.com/ymmiah/OpenSecGate/pull/15) merged and both post-merge workflows passed. The new enrichment entry point joins all six context providers by finding position. The first replay uses synthetic context inputs with 13 findings from the four saved scanner reports. The second replay supplies malformed EPSS input and omits the workflow source. The affected signals remain unknown while the original scan result and independent evidence are preserved.
+
+The first evidence preview could not find the report because the script used the scanner-only output directory. The default path was corrected to reports/context/enrichment.json and the replay was regenerated. Five integration cases cover complete enrichment, malformed and missing context, an unreadable scanner report, a clean report and repeated identities. Ruff formatted all three edited Python files. All 544 tests passed locally. The [combined workflow notes and comparison](COMBINED_ENRICHMENT.md) give the reproduction commands.
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.

@@ -1,0 +1,185 @@
+{
+  "evidence_type": "synthetic context inputs with saved scanner reports",
+  "scenarios": {
+    "malformed_epss_and_missing_workflow": {
+      "dependency": {
+        "dependency_role": {
+          "reason": "PIP_REQUESTED",
+          "state": "KNOWN",
+          "value": "DIRECT"
+        },
+        "dependency_scope": {
+          "reason": "PIP_PRODUCTION_REPORT",
+          "state": "KNOWN",
+          "value": "PRODUCTION"
+        },
+        "exploitation": {
+          "cves": [
+            {
+              "cve": "CVE-2024-47081",
+              "epss_percentile": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "epss_probability": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            }
+          ],
+          "epss_state": "UNKNOWN",
+          "kev_listed": {
+            "reason": "KEV_MEMBERSHIP",
+            "state": "KNOWN",
+            "value": false
+          }
+        },
+        "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+        "source_import": {
+          "reason": "STATIC_IMPORT_FOUND",
+          "state": "KNOWN",
+          "value": true
+        }
+      },
+      "finding_count": 13,
+      "independent_sources": {
+        "epss": {
+          "date": null,
+          "status": "INVALID",
+          "version": null
+        },
+        "kev": {
+          "date": "2026-12-22",
+          "status": "AVAILABLE",
+          "version": "synthetic"
+        }
+      },
+      "scanner_status": "SUCCESS",
+      "secret": {
+        "finding_id": "v1:c80f88831835d5060714e3eed49221f1809062fee4c4e81b61b372b2813708ab",
+        "secret_location": {
+          "reason": "REVIEWED_FIXTURE_FILE",
+          "state": "KNOWN",
+          "value": "FIXTURE"
+        }
+      },
+      "workflow": {
+        "finding_id": "v1:bae9410ea66eb99a6183e1ae366dc3fd0cf0800e188fec146efae0d66954cfd3",
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          },
+          "unpinned_actions": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          },
+          "write_permissions": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        }
+      }
+    },
+    "supplied_evidence": {
+      "dependency": {
+        "dependency_role": {
+          "reason": "PIP_REQUESTED",
+          "state": "KNOWN",
+          "value": "DIRECT"
+        },
+        "dependency_scope": {
+          "reason": "PIP_PRODUCTION_REPORT",
+          "state": "KNOWN",
+          "value": "PRODUCTION"
+        },
+        "exploitation": {
+          "cves": [
+            {
+              "cve": "CVE-2024-47081",
+              "epss_percentile": {
+                "reason": "EPSS_PERCENTILE",
+                "state": "KNOWN",
+                "value": 0.0
+              },
+              "epss_probability": {
+                "reason": "EPSS_PROBABILITY",
+                "state": "KNOWN",
+                "value": 0.0
+              },
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            }
+          ],
+          "epss_state": "KNOWN",
+          "kev_listed": {
+            "reason": "KEV_MEMBERSHIP",
+            "state": "KNOWN",
+            "value": false
+          }
+        },
+        "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+        "source_import": {
+          "reason": "STATIC_IMPORT_FOUND",
+          "state": "KNOWN",
+          "value": true
+        }
+      },
+      "finding_count": 13,
+      "independent_sources": {
+        "epss": {
+          "date": "2026-12-22",
+          "status": "AVAILABLE",
+          "version": "synthetic"
+        },
+        "kev": {
+          "date": "2026-12-22",
+          "status": "AVAILABLE",
+          "version": "synthetic"
+        }
+      },
+      "scanner_status": "SUCCESS",
+      "secret": {
+        "finding_id": "v1:c80f88831835d5060714e3eed49221f1809062fee4c4e81b61b372b2813708ab",
+        "secret_location": {
+          "reason": "REVIEWED_FIXTURE_FILE",
+          "state": "KNOWN",
+          "value": "FIXTURE"
+        }
+      },
+      "workflow": {
+        "finding_id": "v1:bae9410ea66eb99a6183e1ae366dc3fd0cf0800e188fec146efae0d66954cfd3",
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "DECLARED_RISKY_TRIGGERS",
+            "state": "KNOWN",
+            "value": []
+          },
+          "unpinned_actions": {
+            "reason": "DECLARED_ACTION_REFERENCES",
+            "state": "KNOWN",
+            "value": true
+          },
+          "write_permissions": {
+            "reason": "DECLARED_WRITE_PERMISSIONS",
+            "state": "KNOWN",
+            "value": true
+          }
+        }
+      }
+    }
+  }
+}
