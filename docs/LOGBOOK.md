@@ -348,6 +348,12 @@ Ruff reformatted the two new Python files, then lint and 480 tests passed. The t
 
 All 489 local tests passed. The [method and replay record](EXPLOITATION_CONTEXT.md) records dates, commands and source digests. The next signal is **3.05 — secret location**.
 
+## 23 December 2026 — Stage 3.05 secret locations
+
+[PR #13](https://github.com/ymmiah/OpenSecGate/pull/13) merged and both [post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51314720844) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51314720810) passed. Stage 3.05 classifies the reported location as application, reviewed fixture or unknown. Application rules take precedence. Fixture labels require an exact reviewed file. The classifier uses redacted evidence and keeps the original finding ID.
+
+Ruff formatted one test file. All 510 tests passed, including 21 new cases that cover boundary matching, ambiguous locations, invalid rules and the saved Gitleaks fixture. The [method and reproduction commands](SECRET_CONTEXT.md) show the fixture rule and test scenarios. The next planned signal is **3.06 — workflow privilege**.
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.
