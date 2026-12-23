@@ -1,17 +1,17 @@
 # Scanner installation and readiness
 
-**Stage 2.1 — PR #3 (installation, positive/negative smoke checks and upstream release comparison verified; review/merge pending).**
+**Stage 2.1 merged in PR #3. Stage 2.2 and scanner pin updates are tracked in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5).**
 
 The supported scanner host is Ubuntu 24.04 / Linux x86-64 with Python 3.11.18. The application CI still tests Python 3.11.18 and 3.15.3 independently. Semgrep runs in its own virtual environment to avoid changing the application dependencies.
 
 | Scanner | Pinned release | Source |
 | --- | --- | --- |
-| Semgrep CE | 1.189.0 | [PyPI](https://pypi.org/project/semgrep/1.189.0/) |
-| OSV-Scanner | 2.7.1 | [Release](https://github.com/google/osv-scanner/releases/tag/v2.7.1) |
+| Semgrep CE | 1.190.0 | [PyPI](https://pypi.org/project/semgrep/1.190.0/) |
+| OSV-Scanner | 2.8.1 | [Release](https://github.com/google/osv-scanner/releases/tag/v2.8.1) |
 | Gitleaks | 8.30.1 | [Release](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) |
 | zizmor | 1.33.1 | [Release](https://github.com/zizmorcore/zizmor/releases/tag/v1.33.1) |
 
-The latest GitHub release tags were checked on 10 December 2026. The JSON manifest in `config/scanner-versions.json` contains the native release asset names and SHA-256 digests returned by the official GitHub release API. Native downloads must match the pinned digests before executable files are copied out of archives. The Semgrep wheel is checked against the version-specific official PyPI metadata before installation; this is not independent signature/attestation verification or a complete transitive hash lock. Its dependency environment is recorded for each run.
+The latest GitHub release tags were checked on 23 December 2026. The JSON manifest in `config/scanner-versions.json` contains the native release asset names and SHA-256 digests returned by the official GitHub release API. Native downloads must match the pinned digests before executable files are copied out of archives. The Semgrep wheel is checked against the version-specific official PyPI metadata before installation; this is not independent signature/attestation verification or a complete transitive hash lock. Its dependency environment is recorded for each run.
 
 ![Scanner readiness workflow: release pins, integrity checks, synthetic smoke tests and release review](diagrams/09-scanner-readiness.png)
 
@@ -19,7 +19,18 @@ The latest GitHub release tags were checked on 10 December 2026. The JSON manife
 
 ## Verified results
 
-[Scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829) passed on commit [5e09334](https://github.com/ymmiah/OpenSecGate/commit/5e093347f036d9965f48bc47e749fb92458ba12a). All four pinned releases installed and their executable versions matched. Semgrep detected the synthetic rule, OSV returned public advisory evidence, Gitleaks detected the synthetic marker and zizmor returned an offline audit finding. All four invalid-option tests produced nonzero exits with CLI usage diagnostics (2, 127, 126 and 2 respectively). The upstream release comparison confirmed all four pins were current, and the scanner-readiness artefact uploaded successfully. [Development CI #23](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570767) passed Ruff and 73 tests on each Python version. [Run #4](https://github.com/ymmiah/OpenSecGate/actions/runs/48537228373) had passed smoke checks but encountered an unauthenticated GitHub API rate limit; a step-scoped read-only token was introduced for release comparisons only. No scanner process receives this token from that step. The first actual scheduled execution remains unverified; PR #3 is awaiting review and merge.
+[Scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829) passed on commit [5e09334](https://github.com/ymmiah/OpenSecGate/commit/5e093347f036d9965f48bc47e749fb92458ba12a). All four pinned releases installed and their executable versions matched. Semgrep detected the synthetic rule, OSV returned public advisory evidence, Gitleaks detected the synthetic marker and zizmor returned an offline audit finding. All four invalid-option tests produced nonzero exits with CLI usage diagnostics (2, 127, 126 and 2 respectively). The upstream release comparison confirmed all four pins were current, and the scanner-readiness artefact uploaded successfully. [Development CI #23](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570767) passed Ruff and 73 tests on each Python version. [Run #4](https://github.com/ymmiah/OpenSecGate/actions/runs/48537228373) had passed smoke checks but encountered an unauthenticated GitHub API rate limit; a step-scoped read-only token was introduced for release comparisons only. No scanner process receives this token from that step. PR #3 merged on 10 December 2026. The first actual scheduled execution remains to be confirmed.
+
+## Scanner update review — 23 December 2026
+
+[Run #11](https://github.com/ymmiah/OpenSecGate/actions/runs/51230032641) passed installation, all four scanner smoke checks and the Semgrep adapter check. The upstream comparison detected two newer versions.
+
+- [Semgrep 1.190.0](https://github.com/semgrep/semgrep/releases/tag/v1.190.0): release notes describe parser and analysis changes. The PyPI wheel SHA-256 matched version-specific PyPI metadata, and fresh strict positive/clean scans produced identical normalised adapter outcomes to 1.189.0.
+- [OSV-Scanner 2.8.0](https://github.com/google/osv-scanner/releases/tag/v2.8.0) and [2.8.1](https://github.com/google/osv-scanner/releases/tag/v2.8.1): release notes describe extraction, matching, reporting and malformed-input fixes. The 2.8.1 Linux amd64 binary matched the official release digest; execution on the synthetic requests lockfile returned advisories with exit code 1 as expected.
+- Gitleaks and zizmor pins and digests remain unchanged.
+- The 129-test regression suite and pinned Ruff passed locally. The existing GitHub workflow repeats the verified installation, scanner checks and upstream release comparison on the updated manifest.
+
+No changes were made to the release-monitoring enforcement or the planned research baseline. The existing fixtures generated with Semgrep 1.189.0 are retained for regression testing.
 
 ## Run locally on a supported Linux host
 
@@ -51,3 +62,4 @@ The workflow checks official latest release tags on changes to scanner configura
 - [OSV-Scanner usage](https://google.github.io/osv-scanner/usage/)
 - [Gitleaks](https://github.com/gitleaks/gitleaks)
 - [zizmor usage](https://docs.zizmor.sh/usage/)
+

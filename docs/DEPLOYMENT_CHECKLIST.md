@@ -1,11 +1,11 @@
 # OpenSecGate — Development and Deployment Checklist
 
-**Last verified: 10 December 2026**
+**Last updated: 23 December 2026**
 
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
-> **Current stage:** Stage 2 — Scanner readiness (in progress); common finding schema merged.  
-> **Next task:** Stage 2.1 — review PR #3 and confirm final checks before merge; Semgrep adapter follows.  
+> **Current stage:** Stage 2 — Semgrep adapter implemented in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5); scanner readiness and common finding schema merged.  
+> **Next task:** Stage 2.2 — verify updated scanner pins and final checks in PR #5; OSV-Scanner adapter follows.  
 > **Next milestone:** Complete Stages 1–3 for the proposed halfway demonstration.  
 > **Planned code freeze:** 12 February 2027.
 
@@ -16,7 +16,7 @@ This checklist is the quick reference for the current development sequence. The 
 | Stage | Work | Status |
 | --- | --- | --- |
 | 1 | Setup and common finding format | Schema merged; scheduled Dependabot and required merge checks outstanding |
-| 2 | Scanner installation and integration | Not started |
+| 2 | Scanner installation and integration | Scanner readiness merged; Semgrep adapter implemented in PR #5 |
 | 3 | Context enrichment | Not started |
 | 4 | Decision engine | Not started |
 | 5 | CLI, GitHub Action and deployment | Not started |
@@ -58,9 +58,9 @@ Implemented v1 contract and verified tests: [FINDING_SCHEMA.md](FINDING_SCHEMA.m
 
 ### Stage 2 — Scanner integration
 
-**Stage 2.1 — Scanner readiness (IN PROGRESS)**
+**Stage 2.1 — Scanner readiness (MERGED)**
 
-All four tools passed installation, version checks and positive/negative synthetic tests. The upstream release comparison passed; the weekly scheduled execution remains unverified. Review and merge of PR #3 are pending. See [SCANNERS.md](SCANNERS.md) and [PR #3](https://github.com/ymmiah/OpenSecGate/pull/3).
+All four tools passed installation, version checks and positive/negative synthetic tests. The initial upstream release comparison passed and PR #3 merged. The weekly scheduled trigger remains to be confirmed. PR #5 updates the scanner pins after the 23 December release comparison. See [SCANNERS.md](SCANNERS.md) and [PR #3](https://github.com/ymmiah/OpenSecGate/pull/3).
 
 - [x] 2.1.01 — Recheck official releases and compatibility; pin selected scanner versions.
 - [x] 2.1.02 — Implement shared, verified scanner installation and version-check commands.

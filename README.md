@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 10 December 2026:** Stage 2.1 scanner readiness is in progress. The v1 common finding model is merged in PR #2. PR #3 has passed installation, positive and negative synthetic tests and upstream release comparison for all four scanners; review and merge remain pending.
+> **Project status — 23 December 2026:** Stage 2.2 Semgrep SARIF adapter is implemented in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5). The finding model and scanner readiness are merged in PRs #2 and #3. The adapter passed 129 tests on both Python versions and the pinned scanner smoke checks. The PR also updates the Semgrep and OSV-Scanner pins following release review.
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -210,11 +210,11 @@ The v1 implementation uses a fixed-order canonical JSON array and SHA-256 to der
 
 [Edit diagram in FigJam](https://www.figma.com/board/gpo6Ebm11HVe90kd3UsLsP) · [Scanner setup and verification](docs/SCANNERS.md)
 
-The pinned scanner versions are 1.189.0 (Semgrep), 2.7.1 (OSV-Scanner), 8.30.1 (Gitleaks) and 1.33.1 (zizmor). All four tools installed and passed positive and negative synthetic checks, version checks and upstream release comparison in [scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829). The first weekly scheduled execution and PR merge are pending. The scanner host is Linux x86-64 with Python 3.11.18; application tests still cover both Python versions.
+The pinned scanner versions in PR #5 are 1.190.0 (Semgrep), 2.8.1 (OSV-Scanner), 8.30.1 (Gitleaks) and 1.33.1 (zizmor). Initial scanner readiness passed in [run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829), and PR #3 merged. [Run #11](https://github.com/ymmiah/OpenSecGate/actions/runs/51230032641) passed the adapter smoke check and flagged newer scanner releases. See the [scanner update review](docs/SCANNERS.md#scanner-update-review--23-december-2026). The scanner host is Linux x86-64 with Python 3.11.18; application tests still cover both Python versions.
 
-## Next development tasks: scanner readiness review and Semgrep SARIF adapter
+## Stage 2.2 — Semgrep SARIF adapter
 
-The v1 schema is merged. After scanner readiness review, Stage 2 will continue by reading a saved **Semgrep SARIF 2.1.0** report and converting its results into that format. Starting with stored scanner output will make it possible to test the adapter without running a new scan for every test.
+The v1 schema is merged. The Semgrep adapter in PR #5 reads saved **Semgrep SARIF 2.1.0** output and converts its results into the common format. See [adapter documentation](docs/SEMGREP_ADAPTER.md) for the mapping, outcomes, verification and limitations.
 
 SARIF is a JSON-based format. The fields needed at this stage include `version`, `runs`, `results`, `ruleId`, `message`, `level` and any available file locations or rule metadata. Some details are optional, so missing locations and other optional fields must be handled without inventing information.
 
@@ -355,4 +355,5 @@ Scanner tools and their output formats may change. Their versions and test repor
 
 ---
 
-**Current status:** Stage 2.1 — four scanner installations, positive/negative smoke checks and release comparison verified in PR #3; review and merge pending. The Semgrep SARIF adapter follows.
+**Current status:** Stage 2.2 — Semgrep SARIF adapter implemented and tested in PR #5. Updated scanner pins are included. OSV-Scanner adapter follows.
+

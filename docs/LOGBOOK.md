@@ -276,6 +276,14 @@ Local verification on Python 3.12.16: 129 tests passed, including 56 adapter cas
 
 [Adapter documentation](SEMGREP_ADAPTER.md).
 
+## 23 December 2026 — Scanner release review and compatibility retest
+
+[Run #11](https://github.com/ymmiah/OpenSecGate/actions/runs/51230032641) passed the scanner and adapter checks, but the upstream release comparison detected Semgrep 1.190.0 and OSV-Scanner 2.8.1. Release notes for both were reviewed, including OSV-Scanner 2.8.0. The pin manifest was updated with the published OSV-Scanner Linux amd64 digest. The downloaded binary matched that digest, and the Semgrep wheel matched version-specific PyPI metadata.
+
+Fresh strict Semgrep 1.190.0 smoke tests produced identical normalised outcomes to 1.189.0. OSV-Scanner 2.8.1 returned vulnerability advisories for the synthetic requests lockfile (expected exit code 1). The 129-test suite and Ruff passed locally. The release check remains enabled and the complete GitHub scanner workflow will retest the updated pins. Original benchmark fixtures and the Python research baseline are unchanged.
+
+[Scanner update review](SCANNERS.md#scanner-update-review--23-december-2026).
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.

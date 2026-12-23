@@ -1,6 +1,6 @@
 # Dependency versions
 
-Checked against official project release pages on 10 December 2026.
+Development pins reviewed on 10 December 2026. Scanner pins rechecked against official releases on 23 December 2026.
 
 Python 3.11 remains the research baseline specified in the interim report. The development workflow also checks the current stable Python 3.15 release. Code will remain compatible with Python 3.11. Compatibility is assessed through the CI results, not inferred solely from the package version. Both Python 3.11.18 and 3.15.3 passed installation, dependency consistency, Ruff and the same two smoke tests in [CI run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340).
 
@@ -22,12 +22,12 @@ GitHub Actions are pinned by full commit SHA. The direct Python development depe
 
 ## Planned integrations
 
-The four scanner versions were rechecked and installed in the PR #3 readiness workflow. Positive and negative synthetic tests and upstream release comparison passed in [scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829). The first actual scheduled execution and PR merge remain pending. The remaining candidate dependencies are not installed. See [SCANNERS.md](SCANNERS.md) for installation details.
+The four scanner versions were rechecked and installed in the PR #3 readiness workflow. Positive and negative synthetic tests and upstream release comparison passed in [scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829). PR #3 merged on 10 December 2026. PR #5 updates the Semgrep and OSV-Scanner pins following the release comparison in run #11; see [scanner update review](SCANNERS.md#scanner-update-review--23-december-2026). The first actual scheduled execution remains to be confirmed. The remaining candidate dependencies are not installed. See [SCANNERS.md](SCANNERS.md) for installation details.
 
 | Tool | Version | Source |
 | --- | --- | --- |
-| Semgrep | v1.189.0 | [GitHub](https://github.com/semgrep/semgrep/releases/tag/v1.189.0) |
-| OSV-Scanner | v2.7.1 | [GitHub](https://github.com/google/osv-scanner/releases/tag/v2.7.1) |
+| Semgrep | v1.190.0 | [GitHub](https://github.com/semgrep/semgrep/releases/tag/v1.190.0) |
+| OSV-Scanner | v2.8.1 | [GitHub](https://github.com/google/osv-scanner/releases/tag/v2.8.1) |
 | Gitleaks | v8.30.1 | [GitHub](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) |
 | zizmor | v1.33.1 | [GitHub](https://github.com/zizmorcore/zizmor/releases/tag/v1.33.1) |
 | PyYAML | 6.0.4 | [PyPI](https://pypi.org/project/PyYAML/6.0.4/) |
@@ -48,3 +48,4 @@ Dependabot is configured in `.github/dependabot.yml` to check Python package man
 ## Verified activation — 10 December 2026
 
 [PR #1](https://github.com/ymmiah/OpenSecGate/pull/1) is merged. Four initial Dependabot jobs completed successfully. The grouped [Python package](https://github.com/ymmiah/OpenSecGate/actions/runs/48517488990) and [GitHub Actions](https://github.com/ymmiah/OpenSecGate/actions/runs/48517489365) logs reported no eligible updates for the monitored dependencies. No new dependency PR was needed. The weekly schedule is active in the default-branch configuration, but the first scheduled Monday execution is still to be verified on or after 14 December 2026. This does not imply that planned external scanners have been installed or tested.
+

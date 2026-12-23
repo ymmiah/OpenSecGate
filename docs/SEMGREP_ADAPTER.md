@@ -4,7 +4,7 @@
 
 ## How it works
 
-1. Run Semgrep 1.189.0 from the intended repository root with a known ruleset.
+1. Run the pinned Semgrep version (1.190.0) from the intended repository root with a known ruleset.
 2. Read the SARIF 2.1.0 report and actual process exit code.
 3. Validate the report and normalise each supported result.
 4. Return findings and an explicit scan outcome for future context analysis.
@@ -65,7 +65,7 @@ print(outcome.to_dict())
 
 The synthetic fixture pair in `tests/fixtures/semgrep` was generated on 23 December 2026 using Semgrep 1.189.0 with the local WARNING rule and positive/clean Python examples in the smoke script. Snippet and fingerprint fields were removed before committing the fixtures; the test suite explicitly injects synthetic sensitive-text markers to test exclusion. No real repository code, live credentials or commercial-only fingerprints were used.
 
-Local verification: Python 3.12.16, pinned pytest 9.2.0 and Ruff 0.17.6; 129 tests passed (56 adapter cases and 73 existing cases). Fresh pinned Semgrep positive and clean scans and missing-report handling passed. The GitHub Python matrix and pinned scanner workflow provide separate compatibility evidence. An upstream release-monitoring failure is tracked independently.
+Local verification: Python 3.12.16, pinned pytest 9.2.0 and Ruff 0.17.6; 129 tests passed (56 adapter cases and 73 existing cases). Fresh pinned Semgrep positive and clean scans and missing-report handling passed. [CI run #27](https://github.com/ymmiah/OpenSecGate/actions/runs/51230032664) passed all 129 tests and Ruff on Python 3.11.18 and 3.15.3. [Scanner run #11](https://github.com/ymmiah/OpenSecGate/actions/runs/51230032641) passed the adapter smoke check; its release comparison flagged newer scanner versions. The 1.190.0 upgrade was checked locally and returned identical normalised smoke outcomes to 1.189.0. The original 1.189.0 fixtures remain available for regression testing. See [scanner update review](SCANNERS.md#scanner-update-review--23-december-2026).
 
 ## References
 
