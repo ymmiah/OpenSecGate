@@ -3,10 +3,24 @@ name: Scanner readiness
 on:
   push:
     branches: [main]
-    paths: ['config/scanner-versions.json', 'scripts/*scanner*', 'scripts/check_semgrep_adapter.py', 'scripts/check_osv_adapter.py', 'scripts/check_gitleaks_adapter.py', 'scripts/check_zizmor_adapter.py', 'src/opensecgate/**', 'tests/fixtures/semgrep/**', 'tests/fixtures/osv/**', 'tests/fixtures/gitleaks/**', 'tests/fixtures/zizmor/**', '.github/workflows/scanner-check.yml']
+    paths:
+      - 'config/scanner-versions.json'
+      - 'scripts/*scanner*'
+      - 'scripts/check_*_adapter.py'
+      - 'src/opensecgate/**'
+      - 'tests/fixtures/**'
+      - 'tests/test_integration.py'
+      - '.github/workflows/scanner-check.yml'
   pull_request:
     branches: [main]
-    paths: ['config/scanner-versions.json', 'scripts/*scanner*', 'scripts/check_semgrep_adapter.py', 'scripts/check_osv_adapter.py', 'scripts/check_gitleaks_adapter.py', 'scripts/check_zizmor_adapter.py', 'src/opensecgate/**', 'tests/fixtures/semgrep/**', 'tests/fixtures/osv/**', 'tests/fixtures/gitleaks/**', 'tests/fixtures/zizmor/**', '.github/workflows/scanner-check.yml']
+    paths:
+      - 'config/scanner-versions.json'
+      - 'scripts/*scanner*'
+      - 'scripts/check_*_adapter.py'
+      - 'src/opensecgate/**'
+      - 'tests/fixtures/**'
+      - 'tests/test_integration.py'
+      - '.github/workflows/scanner-check.yml'
   workflow_dispatch:
   schedule:
     - cron: '0 9 * * 1'
@@ -43,6 +57,8 @@ jobs:
       - name: Verify zizmor JSON adapter against pinned scanner
         run: |
           PYTHONPATH=src python scripts/check_zizmor_adapter.py --zizmor .scanner-tools/bin/zizmor --output reports/scanners/zizmor-adapter.json
+      - name: Combine four fresh reports and replay the clean fixtures
+        run: PYTHONPATH=src python scripts/check_combined_scanners.py --live
       - name: Check upstream releases
         env:
           GH_TOKEN: ${{ github.token }}

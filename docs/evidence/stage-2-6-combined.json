@@ -1,0 +1,330 @@
+{
+  "conflicting_ids": [],
+  "duplicate_count": 0,
+  "finding_count": 13,
+  "findings": [
+    {
+      "category": "code",
+      "column_number": 1,
+      "file_path": "example.py",
+      "finding_id": "v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2",
+      "line_number": 1,
+      "message": "Semgrep code finding. Review the rule and source location.",
+      "metadata": {
+        "end_column": 26,
+        "end_line": 1
+      },
+      "occurrence_index": null,
+      "package_ecosystem": null,
+      "package_name": null,
+      "package_version": null,
+      "rule_id": "opensecgate-synthetic-print",
+      "scanner": "semgrep",
+      "severity": "MEDIUM",
+      "vulnerability_ids": []
+    },
+    {
+      "category": "dependency",
+      "column_number": null,
+      "file_path": "package-lock.json",
+      "finding_id": "v1:1195ba7f434903ca0cfb30140b3db248196f3f09d8a840a21ee833da0bab0f28",
+      "line_number": null,
+      "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+      "metadata": {},
+      "occurrence_index": null,
+      "package_ecosystem": "npm",
+      "package_name": "lodash",
+      "package_version": "4.17.20",
+      "rule_id": "GHSA-r5fr-rjxr-66jc",
+      "scanner": "osv-scanner",
+      "severity": "HIGH",
+      "vulnerability_ids": [
+        "CVE-2026-4800",
+        "GHSA-r5fr-rjxr-66jc"
+      ]
+    },
+    {
+      "category": "dependency",
+      "column_number": null,
+      "file_path": "requirements.txt",
+      "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+      "line_number": null,
+      "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+      "metadata": {},
+      "occurrence_index": null,
+      "package_ecosystem": "PyPI",
+      "package_name": "requests",
+      "package_version": "2.19.0",
+      "rule_id": "GHSA-9hjg-9r4m-mvj7",
+      "scanner": "osv-scanner",
+      "severity": "MEDIUM",
+      "vulnerability_ids": [
+        "CVE-2024-47081",
+        "GHSA-9hjg-9r4m-mvj7",
+        "PYSEC-2026-1872"
+      ]
+    },
+    {
+      "category": "dependency",
+      "column_number": null,
+      "file_path": "requirements.txt",
+      "finding_id": "v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de",
+      "line_number": null,
+      "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+      "metadata": {},
+      "occurrence_index": null,
+      "package_ecosystem": "PyPI",
+      "package_name": "requests",
+      "package_version": "2.19.0",
+      "rule_id": "GHSA-j8r2-6x86-q33q",
+      "scanner": "osv-scanner",
+      "severity": "MEDIUM",
+      "vulnerability_ids": [
+        "CVE-2023-32681",
+        "GHSA-j8r2-6x86-q33q",
+        "PYSEC-2023-74"
+      ]
+    },
+    {
+      "category": "dependency",
+      "column_number": null,
+      "file_path": "requirements.txt",
+      "finding_id": "v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684",
+      "line_number": null,
+      "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+      "metadata": {},
+      "occurrence_index": null,
+      "package_ecosystem": "PyPI",
+      "package_name": "requests",
+      "package_version": "2.19.0",
+      "rule_id": "GHSA-x84v-xcm2-53pg",
+      "scanner": "osv-scanner",
+      "severity": "HIGH",
+      "vulnerability_ids": [
+        "CVE-2018-18074",
+        "GHSA-x84v-xcm2-53pg",
+        "PYSEC-2018-28"
+      ]
+    },
+    {
+      "category": "dependency",
+      "column_number": null,
+      "file_path": "package-lock.json",
+      "finding_id": "v1:40860a113d34520008d45f839bd36b73241b9d8b14b2814bf65e49be793be9ac",
+      "line_number": null,
+      "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+      "metadata": {},
+      "occurrence_index": null,
+      "package_ecosystem": "npm",
+      "package_name": "lodash",
+      "package_version": "4.17.20",
+      "rule_id": "GHSA-35jh-r3h4-6jhm",
+      "scanner": "osv-scanner",
+      "severity": "HIGH",
+      "vulnerability_ids": [
+        "CVE-2021-23337",
+        "GHSA-35jh-r3h4-6jhm"
+      ]
+    },
+    {
+      "category": "dependency",
+      "column_number": null,
+      "file_path": "requirements.txt",
+      "finding_id": "v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e",
+      "line_number": null,
+      "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+      "metadata": {},
+      "occurrence_index": null,
+      "package_ecosystem": "PyPI",
+      "package_name": "requests",
+      "package_version": "2.19.0",
+      "rule_id": "GHSA-gc5v-m9x4-r6x2",
+      "scanner": "osv-scanner",
+      "severity": "MEDIUM",
+      "vulnerability_ids": [
+        "CVE-2026-25645",
+        "GHSA-gc5v-m9x4-r6x2",
+        "PYSEC-2026-2275"
+      ]
+    },
+    {
+      "category": "dependency",
+      "column_number": null,
+      "file_path": "package-lock.json",
+      "finding_id": "v1:b761f8158f5bfd1676023e89ad26e312499f8e49ba9641b631218d8fb6bc6483",
+      "line_number": null,
+      "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+      "metadata": {},
+      "occurrence_index": null,
+      "package_ecosystem": "npm",
+      "package_name": "lodash",
+      "package_version": "4.17.20",
+      "rule_id": "GHSA-xxjr-mmjv-4gpg",
+      "scanner": "osv-scanner",
+      "severity": "MEDIUM",
+      "vulnerability_ids": [
+        "CVE-2025-13465",
+        "GHSA-xxjr-mmjv-4gpg"
+      ]
+    },
+    {
+      "category": "dependency",
+      "column_number": null,
+      "file_path": "package-lock.json",
+      "finding_id": "v1:c5541edf7d0a478c9e4946798ab61be14dd1f90b60ef6e9599dcda53590a1471",
+      "line_number": null,
+      "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+      "metadata": {},
+      "occurrence_index": null,
+      "package_ecosystem": "npm",
+      "package_name": "lodash",
+      "package_version": "4.17.20",
+      "rule_id": "GHSA-29mw-wpgm-hmr9",
+      "scanner": "osv-scanner",
+      "severity": "MEDIUM",
+      "vulnerability_ids": [
+        "CVE-2020-28500",
+        "GHSA-29mw-wpgm-hmr9"
+      ]
+    },
+    {
+      "category": "dependency",
+      "column_number": null,
+      "file_path": "requirements.txt",
+      "finding_id": "v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4",
+      "line_number": null,
+      "message": "OSV-Scanner dependency vulnerability. Review the advisory and affected package.",
+      "metadata": {},
+      "occurrence_index": null,
+      "package_ecosystem": "PyPI",
+      "package_name": "requests",
+      "package_version": "2.19.0",
+      "rule_id": "GHSA-9wx4-h78v-vm56",
+      "scanner": "osv-scanner",
+      "severity": "MEDIUM",
+      "vulnerability_ids": [
+        "CVE-2024-35195",
+        "GHSA-9wx4-h78v-vm56",
+        "PYSEC-2026-1873"
+      ]
+    },
+    {
+      "category": "secret",
+      "column_number": 8,
+      "file_path": "example.txt",
+      "finding_id": "v1:c80f88831835d5060714e3eed49221f1809062fee4c4e81b61b372b2813708ab",
+      "line_number": 1,
+      "message": "Potential secret detected.",
+      "metadata": {
+        "end_column": 35,
+        "end_line": 1
+      },
+      "occurrence_index": null,
+      "package_ecosystem": null,
+      "package_name": null,
+      "package_version": null,
+      "rule_id": "opensecgate-synthetic-marker",
+      "scanner": "gitleaks",
+      "severity": "UNKNOWN",
+      "vulnerability_ids": []
+    },
+    {
+      "category": "workflow",
+      "column_number": 9,
+      "file_path": ".github/workflows/positive.yml",
+      "finding_id": "v1:bae9410ea66eb99a6183e1ae366dc3fd0cf0800e188fec146efae0d66954cfd3",
+      "line_number": 8,
+      "message": "GitHub Actions security finding. Review the rule and workflow location.",
+      "metadata": {
+        "end_column": 34,
+        "end_line": 8
+      },
+      "occurrence_index": null,
+      "package_ecosystem": null,
+      "package_name": null,
+      "package_version": null,
+      "rule_id": "artipacked",
+      "scanner": "zizmor",
+      "severity": "MEDIUM",
+      "vulnerability_ids": []
+    },
+    {
+      "category": "workflow",
+      "column_number": 15,
+      "file_path": ".github/workflows/positive.yml",
+      "finding_id": "v1:f5123ed4b4792de235b852b8bfc1a76339847d67768f5befafb9d4da1f07eda1",
+      "line_number": 8,
+      "message": "GitHub Actions security finding. Review the rule and workflow location.",
+      "metadata": {
+        "end_column": 34,
+        "end_line": 8
+      },
+      "occurrence_index": null,
+      "package_ecosystem": null,
+      "package_name": null,
+      "package_version": null,
+      "rule_id": "unpinned-uses",
+      "scanner": "zizmor",
+      "severity": "HIGH",
+      "vulnerability_ids": []
+    }
+  ],
+  "is_clean": false,
+  "scans": [
+    {
+      "diagnostic": null,
+      "exit_code": 0,
+      "finding_count": 1,
+      "finding_indexes": [
+        0
+      ],
+      "scanner": "semgrep",
+      "status": "SUCCESS",
+      "version": "1.190.0"
+    },
+    {
+      "diagnostic": null,
+      "exit_code": 1,
+      "finding_count": 9,
+      "finding_indexes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "scanner": "osv-scanner",
+      "status": "SUCCESS",
+      "version": "2.8.1"
+    },
+    {
+      "diagnostic": null,
+      "exit_code": 23,
+      "finding_count": 1,
+      "finding_indexes": [
+        10
+      ],
+      "scanner": "gitleaks",
+      "status": "SUCCESS",
+      "version": "8.30.1"
+    },
+    {
+      "diagnostic": null,
+      "exit_code": 14,
+      "finding_count": 2,
+      "finding_indexes": [
+        11,
+        12
+      ],
+      "scanner": "zizmor",
+      "status": "SUCCESS",
+      "version": "1.33.1"
+    }
+  ],
+  "schema_version": 1,
+  "status": "SUCCESS"
+}
