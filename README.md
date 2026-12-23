@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 23 December 2026:** Stage 2.4 Gitleaks JSON adapter implemented and locally verified. Semgrep and OSV-Scanner merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5) and [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6). See [Gitleaks adapter documentation](docs/GITLEAKS_ADAPTER.md).
+> **Project status — 23 December 2026:** Stage 2.4 Gitleaks JSON adapter implemented and CI passed in [PR #7](https://github.com/ymmiah/OpenSecGate/pull/7). Semgrep and OSV-Scanner merged in [PR #5](https://github.com/ymmiah/OpenSecGate/pull/5) and [PR #6](https://github.com/ymmiah/OpenSecGate/pull/6). See [Gitleaks adapter documentation](docs/GITLEAKS_ADAPTER.md).
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -31,7 +31,7 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Unit tests | 204 passed per Python version in PR #6; 274 passed locally for Stage 2.4 |
+| Unit tests | 274 passed per Python version in PR #7 (CI #32) |
 | Development CI | Ten successful runs as at the 10 December checklist review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |

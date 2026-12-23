@@ -50,6 +50,6 @@ The positive scan returns exit 23 and one normalised finding at example.txt, lin
 
 ## Verification and remaining scope
 
-70 new test cases cover positive and clean reports, redaction, paths, invalid JSON, process exits, duplicate identities, safe metadata and partial failures. Local Python 3.12.16: 274 tests passed; Ruff passed. GitHub CI is responsible for the two pinned Python environments, and scanner readiness now runs the actual adapter smoke check.
+70 new test cases cover positive and clean reports, redaction, paths, invalid JSON, process exits, duplicate identities, safe metadata and partial failures. Local Python 3.12.16: 274 tests passed; Ruff passed. [CI #32](https://github.com/ymmiah/OpenSecGate/actions/runs/51234027026) passed 274 tests and Ruff on both pinned Python versions; [scanner readiness #16](https://github.com/ymmiah/OpenSecGate/actions/runs/51234026993) passed all scanner checks, adapter smoke checks, upstream release comparison and evidence upload.
 
 The report may include user-controlled rule IDs and filenames. Valid syntax does not prove they contain no sensitive material. No real credentials should be used in tests or published reports. This stage does not validate whether a detected secret is live, scan Git history, make a gate decision or implement the final CLI.

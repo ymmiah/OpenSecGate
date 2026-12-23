@@ -300,9 +300,9 @@ PR #6 merged after [CI #30](https://github.com/ymmiah/OpenSecGate/actions/runs/5
 
 Development exposed Ruff C408 and TRY004, resolved by a dictionary literal and TypeError respectively. The initial missing-directory negative smoke check also failed because the scanner returned exit 0 and an empty JSON report despite a warning. Malformed TOML gave a genuine failure (exit 1), which is now used in the smoke test. The missing-directory observation is preserved, and directory and scope validation remain a requirement for the future scanner runner.
 
-Local Python 3.12.16: 274 tests passed (70 new) and Ruff passed. Actual positive, clean and failed-configuration smoke checks passed. See [Gitleaks specification](GITLEAKS_ADAPTER.md), [sanitised evidence](evidence/stage-2-4-gitleaks.json) and [implementation and troubleshooting record](IMPLEMENTATION_RECORD.md), which consolidates earlier implementation methods, errors and fixes. Remote checks follow.
+Local Python 3.12.16: 274 tests passed (70 new) and Ruff passed. Actual positive, clean and failed-configuration smoke checks passed. See [Gitleaks specification](GITLEAKS_ADAPTER.md), [sanitised evidence](evidence/stage-2-4-gitleaks.json) and [implementation and troubleshooting record](IMPLEMENTATION_RECORD.md), which consolidates earlier implementation methods, errors and fixes. [CI #32](https://github.com/ymmiah/OpenSecGate/actions/runs/51234027026) passed 274 tests in 0.46s (3.11.18) and 0.54s (3.15.3), including Ruff and evidence upload. [scanner readiness #16](https://github.com/ymmiah/OpenSecGate/actions/runs/51234026993) passed all scanner and adapter checks, release comparison and upload. Both runs tested commit 9fe7abcc0db93946567136d2a95c8ba9c243b3b4. PR #7 remains open.
 
-**Next:** Verify the Gitleaks CI checks and proceed to zizmor.
+**Next:** Merge the verified Gitleaks adapter when appropriate, then proceed to zizmor.
 
 ## Logbook update format
 
