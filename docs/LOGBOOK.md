@@ -336,6 +336,12 @@ The three local packages reproduced the same results in npm and pip. The runtime
 
 Ruff reformatted the two edited Python files. The lint check and all 470 tests passed on Python 3.12.16. The next planned signal is **3.03 — imported in source code**.
 
+## 23 December 2026 — Stage 3.03 static import evidence
+
+[PR #11](https://github.com/ymmiah/OpenSecGate/pull/11) merged and both post-merge workflows passed. Added source import classification for Python and npm. Python uses AST import nodes and an explicit distribution mapping. Node parses the supplied module text without loading or executing dependencies. An unreadable source or unavailable parser makes otherwise negative evidence unknown.
+
+Ruff reformatted the two new Python files, then lint and 480 tests passed. The test suite deliberately checked malformed Python, a missing Node executable and a JavaScript module that throws if evaluated. See [the method, supported files and reproduction commands](IMPORT_CONTEXT.md). The next planned signal is **3.04 — known exploitation evidence**.
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.

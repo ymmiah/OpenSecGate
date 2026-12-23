@@ -1,0 +1,172 @@
+"""Find static imports in explicitly supplied source files without running project code."""
+
+import ast
+import json
+import os
+import stat
+import subprocess
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from enum import StrEnum
+from pathlib import Path
+
+from .dependency_context import _NPM_NAME, _PYPI_NAME, _matches, _pypi_name
+from .models import Category, Finding
+
+_MAX_SOURCE_BYTES = 1024 * 1024
+_NODE_PARSE = """
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { isBuiltin } = require('node:module');
+const mod = new vm.SourceTextModule(fs.readFileSync(0, 'utf8'));
+const names = mod.moduleRequests?.map(r => r.specifier) ?? mod.dependencySpecifiers;
+process.stdout.write(JSON.stringify(names.filter(n => !isBuiltin(n))));
+"""
+
+
+class ImportStatus(StrEnum):
+    IMPORTED = "IMPORTED"
+    NO_STATIC_IMPORT = "NO_STATIC_IMPORT"
+    UNKNOWN = "UNKNOWN"
+
+
+@dataclass(frozen=True, slots=True)
+class ImportContext:
+    finding_id: str
+    status: ImportStatus
+    reason: str
+    matched_files: tuple[str, ...] = ()
+    incomplete_files: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict:
+        return {
+            "finding_id": self.finding_id,
+            "status": self.status.value,
+            "reason": self.reason,
+            "matched_files": list(self.matched_files),
+            "incomplete_files": list(self.incomplete_files),
+        }
+
+
+def _python_imports(content):
+    for node in ast.walk(ast.parse(content)):
+        if isinstance(node, ast.Import):
+            yield from (item.name for item in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            yield node.module
+            yield from (f"{node.module}.{item.name}" for item in node.names if item.name != "*")
+
+
+def _npm_imports(content, node_executable):
+    # SourceTextModule only parses here. No linking, resolution or evaluation occurs.
+    content.decode("utf-8")
+    env = {k: v for k, v in os.environ.items() if k not in {"NODE_OPTIONS", "NODE_PATH"}}
+    parsed = subprocess.run(
+        [str(node_executable), "--experimental-vm-modules", "-e", _NODE_PARSE],
+        input=content,
+        capture_output=True,
+        check=True,
+        timeout=5,
+        env=env,
+    )
+    for specifier in json.loads(parsed.stdout):
+        parts = specifier.split("/")
+        package = "/".join(parts[:2]) if specifier.startswith("@") else parts[0]
+        if _matches(package, _NPM_NAME):
+            yield package
+
+
+def _safe_label(label):
+    return (
+        bool(label)
+        and not any(c in label for c in "\\:")
+        and not any(ord(c) < 32 or ord(c) == 127 for c in label)
+        and all(part not in {"", ".", ".."} for part in label.split("/"))
+    )
+
+
+def _read_scope(files, ecosystem, node_executable):
+    imports = {}
+    incomplete = []
+    for label, file in sorted(files.items()):
+        if not _safe_label(label):
+            incomplete.append("[invalid source label]")
+            continue
+        supported = (".py",) if ecosystem == "PyPI" else (".mjs", ".js")
+        try:
+            path = Path(file)
+            if not label.endswith(supported) or not stat.S_ISREG(path.stat().st_mode):
+                raise ValueError("Unsupported source file")
+            with path.open("rb") as stream:
+                content = stream.read(_MAX_SOURCE_BYTES + 1)
+            if len(content) > _MAX_SOURCE_BYTES:
+                raise ValueError("Source file exceeds size limit")
+            parser = (
+                _python_imports(content)
+                if ecosystem == "PyPI"
+                else _npm_imports(content, node_executable)
+            )
+            imports[label] = set(parser)
+        except (OSError, ValueError, SyntaxError, RecursionError, subprocess.SubprocessError):
+            incomplete.append(label)
+    return imports, tuple(incomplete)
+
+
+def classify_imports(
+    findings: Iterable[Finding],
+    *,
+    source_groups: Mapping[tuple[str, str], Mapping[str, str | Path]],
+    pypi_modules: Mapping[str, tuple[str, ...]] | None = None,
+    node_executable: str | Path = "node",
+) -> tuple[ImportContext, ...]:
+    """Match source imports for each OSV scope to npm packages or mapped PyPI names.
+
+    Map (ecosystem, OSV source path) to repository-relative labels and trusted
+    local paths from the same revision. Supply canonical PyPI distribution names
+    and their verified import names. A negative is scoped to the supplied files.
+    """
+    scope_cache = {}
+    contexts = []
+    for finding in findings:
+        if finding.category != Category.DEPENDENCY:
+            continue
+        identifier = finding.finding_id
+        ecosystem = finding.package_ecosystem
+        name = finding.package_name
+        scope_key = ecosystem, finding.file_path
+        files = source_groups.get(scope_key)
+        if not files:
+            contexts.append(ImportContext(identifier, ImportStatus.UNKNOWN, "NO_SOURCE_SCOPE"))
+            continue
+        if ecosystem == "PyPI" and _matches(name, _PYPI_NAME):
+            modules = (pypi_modules or {}).get(_pypi_name(name), ())
+            if not modules or not all(all(p.isidentifier() for p in m.split(".")) for m in modules):
+                contexts.append(
+                    ImportContext(identifier, ImportStatus.UNKNOWN, "NO_IMPORT_MAPPING")
+                )
+                continue
+        elif ecosystem == "npm" and _matches(name, _NPM_NAME):
+            modules = (name,)
+        else:
+            contexts.append(ImportContext(identifier, ImportStatus.UNKNOWN, "UNSUPPORTED_PACKAGE"))
+            continue
+        if scope_key not in scope_cache:
+            scope_cache[scope_key] = _read_scope(files, ecosystem, node_executable)
+        imports, incomplete = scope_cache[scope_key]
+        matched = tuple(
+            label
+            for label, names in imports.items()
+            if any(
+                target == imported or (ecosystem == "PyPI" and imported.startswith(target + "."))
+                for target in modules
+                for imported in names
+            )
+        )
+        if matched:
+            status, reason = ImportStatus.IMPORTED, "STATIC_IMPORT_FOUND"
+        elif incomplete:
+            status, reason = ImportStatus.UNKNOWN, "INCOMPLETE_SOURCE_SCOPE"
+        else:
+            status, reason = ImportStatus.NO_STATIC_IMPORT, "NO_MATCH_IN_SUPPLIED_FILES"
+        contexts.append(ImportContext(identifier, status, reason, matched, incomplete))
+    return tuple(contexts)
