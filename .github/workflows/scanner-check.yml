@@ -3,10 +3,10 @@ name: Scanner readiness
 on:
   push:
     branches: [main]
-    paths: ['config/scanner-versions.json', 'scripts/*scanner*', '.github/workflows/scanner-check.yml']
+    paths: ['config/scanner-versions.json', 'scripts/*scanner*', 'scripts/check_semgrep_adapter.py', 'src/opensecgate/**', 'tests/fixtures/semgrep/**', '.github/workflows/scanner-check.yml']
   pull_request:
     branches: [main]
-    paths: ['config/scanner-versions.json', 'scripts/*scanner*', '.github/workflows/scanner-check.yml']
+    paths: ['config/scanner-versions.json', 'scripts/*scanner*', 'scripts/check_semgrep_adapter.py', 'src/opensecgate/**', 'tests/fixtures/semgrep/**', '.github/workflows/scanner-check.yml']
   workflow_dispatch:
   schedule:
     - cron: '0 9 * * 1'
@@ -31,6 +31,9 @@ jobs:
         run: bash scripts/install-scanners.sh
       - name: Verify versions and synthetic inputs
         run: bash scripts/check-scanners.sh
+      - name: Verify Semgrep SARIF adapter against pinned scanner
+        run: |
+          PYTHONPATH=src python scripts/check_semgrep_adapter.py --semgrep .scanner-tools/semgrep-venv/bin/semgrep --output reports/scanners/semgrep-adapter.json
       - name: Check upstream releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,3 +46,4 @@ jobs:
           path: reports/scanners/
           if-no-files-found: warn
           retention-days: 14
+

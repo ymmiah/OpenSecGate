@@ -1,0 +1,44 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "results": [],
+      "tool": {
+        "driver": {
+          "name": "Semgrep OSS",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Synthetic finding for the adapter."
+              },
+              "help": {
+                "markdown": "Synthetic finding for the adapter.",
+                "text": "Synthetic finding for the adapter."
+              },
+              "id": "opensecgate-synthetic-print",
+              "name": "opensecgate-synthetic-print",
+              "properties": {
+                "precision": "very-high",
+                "tags": []
+              },
+              "shortDescription": {
+                "text": "Semgrep Finding: opensecgate-synthetic-print"
+              }
+            }
+          ],
+          "semanticVersion": "1.189.0"
+        }
+      }
+    }
+  ],
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json"
+}
