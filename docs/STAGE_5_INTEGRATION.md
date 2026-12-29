@@ -273,3 +273,7 @@ External-repository installation against a reviewed published ref, a usable
 offline advisory database, optional SARIF upload, explicit licence decision
 and the assessed code-freeze tag are still outstanding. No universal scanner
 coverage or research performance is inferred.
+
+## Labelled visual evidence
+
+See the [six genuine screenshot captures](evidence/stage-5-screenshots/README.md), each with its evidence mode, exit code and source revision.

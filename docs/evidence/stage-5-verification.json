@@ -24,7 +24,17 @@
     "source_app_id": 15368,
     "up_to_date": true
   },
-  "hosted_stage5_acceptance": "pending PR; no new external OSV query performed",
+  "hosted_stage5_acceptance": {
+    "complete_live_pass_verified": false,
+    "composite_action_acceptance": 52448581376,
+    "exact_head": "3213b8684f3c52c7f5bd723fe0d4164adf522014",
+    "jobs_passed": 4,
+    "live_offline_partial_block_verified": true,
+    "python_ci": 52448581381,
+    "scanner_readiness": 52448581256,
+    "synthetic_artifact_uploaded": true,
+    "tests_each": 1123
+  },
   "local_consumer": {
     "action_entrypoint": "executed from separate consumer with installed package",
     "git_status_after_demo": "clean",
@@ -201,6 +211,7 @@
     "validated_outputs": 5,
     "validator": "jsonschema Draft7Validator 4.25.1"
   },
+  "screenshot_manifest": "stage-5-screenshots/manifest.json",
   "stage4_test_baseline": 1000,
   "verified_utc": "2026-12-29",
   "workflow_audit": {

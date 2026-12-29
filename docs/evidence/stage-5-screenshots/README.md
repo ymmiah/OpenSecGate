@@ -1,0 +1,68 @@
+# Stage 5 screenshot evidence — 29 December 2026
+
+These are genuine captures of generated OpenSecGate output, not design
+mock-ups. The reports and console results came from the locally installed
+Stage 5 wheel on the exact candidate tree
+`781213a6f28d8aa3b7a247eaf23ee9ca98f4cf21`
+([PR #20](https://github.com/ymmiah/OpenSecGate/pull/20), initial head
+`3213b8684f3c52c7f5bd723fe0d4164adf522014`).
+The six HTML pages were rendered in isolated Microsoft Edge 159.0.4402.78
+on a Windows computer; all PNGs are 1600 × 1200. No browser account profile,
+real project data or live external target was used. Large reports are initial
+viewport captures, not full-scroll images.
+
+Each caption identifies the evidence mode explicitly. The first four
+reports are **saved report replays**; screenshot 05 is the actual **offline
+static scan**. Screenshot 06 renders directly captured command output.
+The screenshot evidence does not imply complete live scanner coverage.
+
+## 01 — PASS (saved-report replay)
+
+All four stored scanner sources report success; zero findings, exit 0. This is not proof of a new live scan.
+
+![01 — PASS (saved-report replay)](01-saved-replay-PASS.png)
+
+## 02 — WARN (saved-report replay)
+
+One normalised code finding requires review; exit 1.
+
+![02 — WARN (saved-report replay)](02-saved-replay-WARN.png)
+
+## 03 — BLOCK (saved-report replay)
+
+Thirteen evaluated findings from four stored reports; policy BLOCK, exit 2. Initial report viewport.
+
+![03 — BLOCK (saved-report replay)](03-saved-replay-BLOCK.png)
+
+## 04 — Invalid evidence (saved-report replay)
+
+The deliberately invalid report hash fails closed; operational BLOCK, exit 3.
+
+![04 — Invalid evidence (saved-report replay)](04-saved-replay-invalid-evidence.png)
+
+## 05 — Actual offline static scan: incomplete evidence
+
+Semgrep, Gitleaks and zizmor succeeded; OSV failed because no reviewed local database was available. Five findings preserved, PARTIAL/BLOCK, exit 3. Initial report viewport.
+
+![05 — Actual offline static scan: incomplete evidence](05-actual-offline-incomplete-BLOCK.png)
+
+## 06 — Executed CLI output transcript
+
+Actual console results from the installed wheel, rendered as an HTML transcript. Local private path arguments omitted. This is not a native terminal screenshot.
+
+![06 — Executed CLI output transcript](06-executed-CLI-transcript-render.png)
+
+## Hosted CI and branch-protection evidence
+
+The original Stage 5 code candidate passed all four hosted jobs:
+[Python CI](https://github.com/ymmiah/OpenSecGate/actions/runs/52448581381),
+[scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/52448581256),
+[consumer Action acceptance](https://github.com/ymmiah/OpenSecGate/actions/runs/52448581376).
+The disposable [negative control PR #19](https://github.com/ymmiah/OpenSecGate/pull/19)
+had both failed Python checks labelled Required; the signed-in GitHub merge
+button was disabled before it was closed without merging.
+[Negative workflow](https://github.com/ymmiah/OpenSecGate/actions/runs/52447847086).
+
+The live GitHub pages and saved branch rule were inspected visually, but
+durable GitHub-page image export was unavailable. The links above are
+the real hosted evidence; no substitute screenshot was fabricated.

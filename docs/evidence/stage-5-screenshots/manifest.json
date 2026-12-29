@@ -1,0 +1,62 @@
+{
+  "browser": "Microsoft Edge 159.0.4402.78",
+  "capture_date_utc": "2026-12-29",
+  "candidate_head": "3213b8684f3c52c7f5bd723fe0d4164adf522014",
+  "candidate_tree": "781213a6f28d8aa3b7a247eaf23ee9ca98f4cf21",
+  "files": [
+    {
+      "file": "01-saved-replay-PASS.png",
+      "label": "01 — PASS (saved-report replay)",
+      "description": "All four stored scanner sources report success; zero findings, exit 0. This is not proof of a new live scan.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "a5f768a9e11f4dec18af54bd7b91f9d836754f4cb1a7c2a4c0033bf597db25a3",
+      "bytes": 60281
+    },
+    {
+      "file": "02-saved-replay-WARN.png",
+      "label": "02 — WARN (saved-report replay)",
+      "description": "One normalised code finding requires review; exit 1.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "0bb4bf52258da980d3f6fa46cb5a172ce723d7261c6660a9ef6a09a008c09020",
+      "bytes": 76949
+    },
+    {
+      "file": "03-saved-replay-BLOCK.png",
+      "label": "03 — BLOCK (saved-report replay)",
+      "description": "Thirteen evaluated findings from four stored reports; policy BLOCK, exit 2. Initial report viewport.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "124534110e5be8a4cbc59ee6a30475341beff324e49e94e648c49dc545e41693",
+      "bytes": 83380
+    },
+    {
+      "file": "04-saved-replay-invalid-evidence.png",
+      "label": "04 — Invalid evidence (saved-report replay)",
+      "description": "The deliberately invalid report hash fails closed; operational BLOCK, exit 3.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "4af61d234bfbe9d522da3ad736f4ba6d69a5caf30e74c0a7ed9c1a7273e326a1",
+      "bytes": 48550
+    },
+    {
+      "file": "05-actual-offline-incomplete-BLOCK.png",
+      "label": "05 — Actual offline static scan: incomplete evidence",
+      "description": "Semgrep, Gitleaks and zizmor succeeded; OSV failed because no reviewed local database was available. Five findings preserved, PARTIAL/BLOCK, exit 3. Initial report viewport.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "527266eba58d0a564840f3644938c2ba93a03c4376d9813f2261796c04bc120e",
+      "bytes": 83939
+    },
+    {
+      "file": "06-executed-CLI-transcript-render.png",
+      "label": "06 — Executed CLI output transcript",
+      "description": "Actual console results from the installed wheel, rendered as an HTML transcript. Local private path arguments omitted. This is not a native terminal screenshot.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "286eafbbe4a6a98f9725cc4ae2a41354ad82d022a0787202ad277da29cf85a57",
+      "bytes": 71609
+    }
+  ]
+}
