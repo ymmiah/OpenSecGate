@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .cli_inputs import InputError, _as_of, load_bundle, load_context, safe_path
+from .context_cache import load_context_cache
 from .decision import Decision, DecisionReason, DecisionReport, evaluate_policy_file
 from .enrichment import enrich_report
 from .integration import combine_reports
@@ -37,6 +38,10 @@ def parser():
         cmd = sub.add_parser(name, help=help_text)
         cmd.add_argument("--policy", type=Path, required=True, help="Trusted local policy YAML")
         cmd.add_argument("--context", type=Path, help="Explicitly paired local context JSON")
+        cmd.add_argument(
+            "--context-cache", type=Path,
+            help="Trusted offline KEV/EPSS cache directory; native default: tools/context-cache",
+        )
         cmd.add_argument("--output", type=Path, required=True, help="New report directory")
         if name == "evaluate":
             cmd.add_argument(
@@ -71,15 +76,16 @@ def _blocked(code, message):
     )
 
 
-def _write_reports(path, result, scan, provenance):
+def _write_reports(path, result, scan, provenance, anchors=None):
     # Render everything before creating anything; no partial output is reported
     # as success. The new directory is private and cannot overwrite prior work.
+    databases = provenance.get("execution", {}).get("osv_databases")
     rendered = {
-        "decision.json": render_json(result, scan),
-        "report.txt": render_text(result, scan),
-        "report.html": render_html(result, scan),
-        "report.sarif": render_sarif(result, scan),
-        "summary.md": render_summary(result, scan),
+        "decision.json": render_json(result, scan, anchors=anchors),
+        "report.txt": render_text(result, scan, anchors=anchors, databases=databases),
+        "report.html": render_html(result, scan, anchors=anchors, databases=databases),
+        "report.sarif": render_sarif(result, scan, anchors=anchors),
+        "summary.md": render_summary(result, scan, anchors=anchors),
         "provenance.json": json.dumps(provenance, sort_keys=True, indent=2, allow_nan=False) + "\n",
     }
     root = safe_path(path.parent, kind="directory") / path.name
@@ -118,41 +124,61 @@ def _destination(args):
 
 
 def _compute(args):
-    if args.command == "evaluate":
-        with tempfile.TemporaryDirectory(prefix="opensecgate-replay-") as directory:
-            as_of, reports, provenance = load_bundle(args.bundle, Path(directory))
-            scan = combine_reports(reports)
-    else:
-        from .runner import run_scanners
-
-        if not args.authorised:
-            raise InputError("Local scan authorisation is required")
-        project = safe_path(args.project, kind="directory")
-        if args.context is not None and safe_path(args.context).is_relative_to(project):
-            raise InputError("Trusted context manifest must be outside scan project")
-        as_of = _as_of(args.as_of) if args.as_of is not None else datetime.now(UTC).date()
-        run = run_scanners(
-            project,
-            tools_root=args.tools,
-            pin_manifest=args.pins,
-            semgrep_rules=args.semgrep_rules,
-            gitleaks_config=args.gitleaks_config,
-            authorized=args.authorised,
-            allow_osv_network=args.allow_osv_network,
-            timeout_seconds=args.timeout,
-        )
-        scan = run.report
-        provenance = {"mode": "local_static_scan", "execution": run.to_dict()}
+    anchors = None
     with tempfile.TemporaryDirectory(prefix="opensecgate-context-") as directory:
-        context, context_provenance = load_context(
-            args.context, as_of=as_of, staging=Path(directory)
-        )
-        enriched = enrich_report(scan, inputs=context)
-    provenance["context"] = context_provenance
-    result = evaluate_policy_file(enriched, safe_path(args.policy, missing=True))
+        if args.command == "evaluate":
+            with tempfile.TemporaryDirectory(prefix="opensecgate-replay-") as reports_dir:
+                as_of, reports, provenance = load_bundle(args.bundle, Path(reports_dir))
+                scan = combine_reports(reports)
+            context, context_provenance = load_context(
+                args.context, as_of=as_of, staging=Path(directory)
+            )
+            if args.context_cache is not None:
+                context, cached = load_context_cache(context, args.context_cache, Path(directory))
+                context_provenance["offline_cache"] = cached
+            enriched = enrich_report(scan, inputs=context)
+        else:
+            from .runner import run_scanners
+
+            if not args.authorised:
+                raise InputError("Local scan authorisation is required")
+            project = safe_path(args.project, kind="directory")
+            if args.context is not None and safe_path(args.context).is_relative_to(project):
+                raise InputError("Trusted context manifest must be outside scan project")
+            as_of = _as_of(args.as_of) if args.as_of is not None else datetime.now(UTC).date()
+            context, context_provenance = load_context(
+                args.context, as_of=as_of, staging=Path(directory)
+            )
+            cache = args.context_cache if args.context_cache is not None else (
+                safe_path(args.tools, kind="directory", missing=True) / "context-cache"
+            )
+            cache = safe_path(cache, kind="directory", missing=True)
+            if cache.is_relative_to(project):
+                raise InputError("Intelligence cache must be outside scan project")
+            context, cached = load_context_cache(context, cache, Path(directory))
+            context_provenance["offline_cache"] = cached
+            run = run_scanners(
+                project,
+                tools_root=args.tools,
+                pin_manifest=args.pins,
+                semgrep_rules=args.semgrep_rules,
+                gitleaks_config=args.gitleaks_config,
+                authorized=args.authorised,
+                allow_osv_network=args.allow_osv_network,
+                timeout_seconds=args.timeout,
+                context_inputs=context,
+            )
+            scan = run.report
+            anchors = run.anchors
+            enriched = run.enriched
+            if enriched is None:
+                raise InputError("Native context was not evaluated")
+            provenance = {"mode": "local_static_scan", "execution": run.to_dict()}
+        provenance["context"] = context_provenance
+        result = evaluate_policy_file(enriched, safe_path(args.policy, missing=True))
     # Invalid policy/evidence results have no per-finding decision records.
-    # Reporters must not mistakenly pair incomplete decision rows with scanner data.
-    return result, scan if result.input_valid else None, provenance
+    return (result, scan if result.input_valid else None, provenance,
+            anchors if result.input_valid else None)
 
 
 def main(argv=None):
@@ -163,15 +189,16 @@ def main(argv=None):
         print("BLOCK: invalid or unsafe report destination.", file=sys.stderr)
         return EXIT_ERROR
     try:
-        result, scan, provenance = _compute(args)
+        result, scan, provenance, anchors = _compute(args)
     except Exception:  # noqa: BLE001 - CLI must not expose raw scanner/manifest data.
         result = _blocked(
             "INPUT_INVALID", "Input evidence could not be validated; the gate is blocked."
         )
         scan = None
+        anchors = None
         provenance = {"mode": "invalid_input", "source_execution_verified": False}
     try:
-        _write_reports(output, result, scan, provenance)
+        _write_reports(output, result, scan, provenance, anchors)
     except Exception:  # noqa: BLE001 - output errors must never become PASS.
         print("BLOCK: report output failed; no usable gate result was published.", file=sys.stderr)
         return EXIT_ERROR

@@ -55,6 +55,7 @@ class WorkflowEvidence:
     write_permissions: Evidence
     risky_triggers: Evidence
     unpinned_actions: Evidence
+    job_start_line: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,9 +67,15 @@ class FindingContext:
     exploitation: ExploitationEvidence
     secret_location: Evidence
     workflow_privilege: WorkflowEvidence
+    source_import_files: tuple[str, ...] = ()
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        data = asdict(self)
+        if data['workflow_privilege']['job_start_line'] is None:
+            del data['workflow_privilege']['job_start_line']
+        if not data['source_import_files']:
+            del data['source_import_files']
+        return data
 
 
 _NA = Evidence(EvidenceState.NOT_APPLICABLE, None, "CATEGORY_NOT_APPLICABLE")
@@ -144,6 +151,7 @@ def _workflow(context):
         _evidence(privilege.write_permissions, "DECLARED_WRITE_PERMISSIONS", privilege.status),
         _evidence(privilege.risky_triggers, "DECLARED_RISKY_TRIGGERS", privilege.status),
         _evidence(privilege.unpinned_actions, "DECLARED_ACTION_REFERENCES", privilege.status),
+        privilege.job_start_line,
     )
 
 
@@ -156,6 +164,7 @@ def build_finding_context(
     exploitation: ExploitationContext | None = None,
     secret_location: SecretContext | None = None,
     workflow_privilege: WorkflowContext | None = None,
+    include_import_locations: bool = False,
 ) -> FindingContext:
     """Normalise observations for one finding before policy evaluation."""
     supplied = (
@@ -182,4 +191,7 @@ def build_finding_context(
         workflow_privilege=_workflow(workflow_privilege)
         if finding.category == Category.WORKFLOW
         else WorkflowEvidence(_NA, _NA, _NA),
+        source_import_files=source_import.matched_files
+        if include_import_locations and dependency and source_import is not None
+        and source_import.status == ImportStatus.IMPORTED else (),
     )

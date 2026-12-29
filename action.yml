@@ -16,6 +16,9 @@ inputs:
   context:
     description: Trusted, explicitly paired context-evidence JSON (optional)
     default: ''
+  context-cache:
+    description: Trusted offline KEV/EPSS cache outside target (optional)
+    default: ''
   semgrep-rules:
     description: Trusted local Semgrep rule file (scan mode)
     default: ''
@@ -78,6 +81,7 @@ runs:
         OSG_AUTHORISED: ${{ inputs.authorised }}
         OSG_BUNDLE: ${{ inputs.bundle }}
         OSG_CONTEXT: ${{ inputs.context }}
+        OSG_CONTEXT_CACHE: ${{ inputs.context-cache }}
         OSG_SEMGREP_RULES: ${{ inputs.semgrep-rules }}
         OSG_GITLEAKS_CONFIG: ${{ inputs.gitleaks-config }}
         OSG_ALLOW_OSV_NETWORK: ${{ inputs.allow-osv-network }}

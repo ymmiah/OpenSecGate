@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import sys
+import zipfile
 from datetime import date
 from pathlib import Path
 
@@ -41,6 +42,17 @@ def controlled(tmp_path):
     (target / "app.py").write_text("value = 1\n")
     (target / "requirements.txt").write_text("requests==2.19.0\n")
     (workflows / "sample.yml").write_text(WORKFLOW)
+    cache = tmp_path / "tools/osv-db-cache"
+    records = {}
+    for ecosystem in ("PyPI", "npm"):
+        archive = cache / "osv-scalibr" / ecosystem / "all.zip"
+        archive.parent.mkdir(parents=True)
+        with zipfile.ZipFile(archive, "w") as z:
+            z.writestr("synthetic.json", "{}")
+        data = archive.read_bytes()
+        records[ecosystem] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                              "source_date": "2026-12-29"}
+    (cache / "manifest.json").write_text(json.dumps({"schema_version": 1, "databases": records}))
     rules, config = tmp_path / "rules.yml", tmp_path / "gitleaks.toml"
     rules.write_text(RULES)
     config.write_text(CONFIG)
@@ -602,3 +614,94 @@ def test_unsupported_proxy_cannot_be_passed_to_osv(controlled, monkeypatch, prox
     assert result.report.status == ScanStatus.PARTIAL
     assert _gate(result.report).decision == Decision.BLOCK
     assert proxy not in json.dumps(result.to_dict())
+
+
+def test_native_report_line_outside_snapshot_blocks(controlled, monkeypatch, tmp_path):
+    target, options = controlled
+    _fake_scans(monkeypatch)
+    fake_scan = runner._scan
+    fixture = json.loads((FIXTURES / "semgrep/positive.sarif").read_text(encoding="utf-8"))
+    location = fixture["runs"][0]["results"][0]["locations"][0]["physicalLocation"]
+    location["artifactLocation"]["uri"] = "app.py"
+    location["region"] = {"startLine": 99, "endLine": 99}
+    bad_report = tmp_path / "bad-location.sarif"
+    bad_report.write_text(json.dumps(fixture), encoding="utf-8")
+
+    def scan(scanner, executable, **kwargs):
+        if scanner == Scanner.SEMGREP:
+            return 0, bad_report, True
+        return fake_scan(scanner, executable, **kwargs)
+
+    monkeypatch.setattr(runner, "_scan", scan)
+    result = run_scanners(target, **options)
+    assert result.records[0].reason == "INVALID_LOCATION_REPORT"
+    assert result.report.status is ScanStatus.PARTIAL
+    assert not result.report.findings
+    assert _gate(result.report).decision is Decision.BLOCK
+
+
+def test_native_context_from_actual_same_snapshot(controlled, monkeypatch, tmp_path):
+    from opensecgate.context import EvidenceState
+    from opensecgate.issue_evidence import AnchorState
+
+    target, options = controlled
+    workflow = target / ".github/workflows/sample.yml"
+    workflow.write_text(
+        "name: Synthetic\non: pull_request_target\npermissions: write-all\njobs:\n"
+        "  test:\n    runs-on: ubuntu-24.04\n    steps:\n"
+        "      - uses: actions/checkout@v4\n"
+    )
+    _fake_scans(monkeypatch)
+    fake_scan = runner._scan
+    rows = json.loads((FIXTURES / "zizmor/positive.json").read_text(encoding="utf-8"))
+    for row in rows:
+        for loc in row["locations"]:
+            loc["symbolic"]["key"]["Local"]["verbatim_path"] = ".github/workflows/sample.yml"
+    report = tmp_path / "actual-workflow.json"
+    report.write_text(json.dumps(rows), encoding="utf-8")
+
+    def scan(scanner, executable, **kwargs):
+        if scanner == Scanner.ZIZMOR:
+            return 14, report, True
+        return fake_scan(scanner, executable, **kwargs)
+
+    # A separately supplied contradictory file cannot overwrite actual snapshot context.
+    substitute = tmp_path / "substitute.yml"
+    substitute.write_text(WORKFLOW)
+    inputs = ContextInputs(as_of=date(2026, 12, 29),
+                           workflow_files={".github/workflows/sample.yml": substitute})
+    monkeypatch.setattr(runner, "_scan", scan)
+    result = run_scanners(target, **options, context_inputs=inputs)
+    assert result.enriched is not None
+    for context in result.enriched.contexts:
+        privilege = context.workflow_privilege
+        assert privilege.write_permissions.state == EvidenceState.KNOWN
+        assert privilege.write_permissions.value is True
+        assert privilege.risky_triggers.value == ("pull_request_target",)
+        assert privilege.unpinned_actions.value is True
+    assert any(anchor.state == AnchorState.MUTABLE_REF for anchor in result.anchors)
+    decision = evaluate_report(result.enriched, load_policy(ROOT / "policy.yml"))
+    baseline = _gate(result.report)
+    assert max(row.score for row in decision.findings) > max(row.score for row in baseline.findings)
+    assert decision.decision == Decision.BLOCK
+
+
+def test_exact_pypi_pin_anchor_and_unknown_version(controlled, tmp_path):
+    from opensecgate.issue_evidence import AnchorState
+    from opensecgate.models import Category, Finding, Severity
+
+    target, _ = controlled
+    (target / "requirements.txt").write_text("# comment\nRequests==2.19.0\n")
+    root = tmp_path / "snapshot"
+    snapshot = runner._snapshot(target, root)
+    finding = Finding(scanner=Scanner.OSV, category=Category.DEPENDENCY,
+                      severity=Severity.HIGH, rule_id="CVE-2020-0000", message="Scanner match",
+                      file_path="requirements.txt", package_ecosystem="PyPI",
+                      package_name="requests", package_version="2.19.0")
+    anchor = runner._native_anchor(finding, root, snapshot, {})
+    assert anchor.state == AnchorState.PIN and anchor.line_number == 2
+    from dataclasses import replace
+
+    wrong = replace(finding, package_version="2.19.1")
+    result = runner._native_anchor(wrong, root, snapshot, {})
+    assert result.state == AnchorState.FILE and result.line_number is None

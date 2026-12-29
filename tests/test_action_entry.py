@@ -160,3 +160,25 @@ def test_hash_consistent_minimal_fake_pass_is_rejected(tmp_path):
     data["files"]["decision.json"] = hashlib.sha256(decision.read_bytes()).hexdigest()
     marker.write_text(json.dumps(data))
     assert verified_report(output, 0, "evaluate") == ("BLOCK", 3, False)
+
+
+def test_forged_context_completeness_is_rejected_even_with_rehashed_marker(tmp_path):
+    import hashlib
+    import runpy
+
+    from test_cli import command
+
+    bundle(tmp_path)
+    assert command(tmp_path).returncode == 0
+    output = tmp_path / "output"
+    verified = runpy.run_path(str(ROOT / "scripts" / "action_entry.py"))["verified_report"]
+    assert verified(output, 0) == ("PASS", 0, True)
+    report_file = output / "decision.json"
+    data = json.loads(report_file.read_text())
+    data["context_coverage"]["exploitation"]["KNOWN"] = 99
+    report_file.write_text(json.dumps(data))
+    marker = output / "complete.json"
+    marker_data = json.loads(marker.read_text())
+    marker_data["files"]["decision.json"] = hashlib.sha256(report_file.read_bytes()).hexdigest()
+    marker.write_text(json.dumps(marker_data))
+    assert verified(output, 0) == ("BLOCK", 3, False)

@@ -10,6 +10,7 @@ pipeline {
     parameters {
         choice(name: 'OSG_MODE', choices: ['evaluate', 'scan'], description: 'Saved replay or authorised local static scan')
         string(name: 'OSG_CONTEXT', defaultValue: '', description: 'Trusted explicit local context JSON (optional)')
+        string(name: 'OSG_CONTEXT_CACHE', defaultValue: '', description: 'Trusted offline KEV/EPSS cache (optional)')
         string(name: 'OSG_AS_OF', defaultValue: '', description: 'Scan-only UTC evidence date YYYY-MM-DD (optional)')
         string(name: 'OSG_TIMEOUT', defaultValue: '120', description: 'Per-scanner timeout, 1–300 seconds')
         string(name: 'OSG_BUNDLE', defaultValue: '', description: 'Local saved-report manifest (evaluate)')
@@ -32,6 +33,7 @@ pipeline {
                     withEnv([
                         "OSG_MODE=${params.OSG_MODE}",
                         "OSG_CONTEXT=${params.OSG_CONTEXT}",
+                        "OSG_CONTEXT_CACHE=${params.OSG_CONTEXT_CACHE}",
                         "OSG_AS_OF=${params.OSG_AS_OF}",
                         "OSG_TIMEOUT=${params.OSG_TIMEOUT}",
                         "OSG_BUNDLE=${params.OSG_BUNDLE}",

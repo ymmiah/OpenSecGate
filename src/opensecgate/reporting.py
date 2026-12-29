@@ -14,13 +14,18 @@ from html import escape
 from unicodedata import category as unicode_category
 from urllib.parse import quote
 
+from .advisory_evidence import _version
 from .context import EvidenceState
+from .context_metrics import context_coverage, dimensions
 from .decision import Contribution, Decision, DecisionReason, DecisionReport, FindingDecision
 from .decision_validation import validate_report_context
 from .enrichment import EnrichedReport
 from .exploitation_context import Snapshot
 from .integration import CombinedReport, ScanSummary, validate_scan
+from .issue_evidence import AnchorState, assess_issue, validate_anchor
 from .models import Category, Diagnostic, Scanner, ScanStatus, Severity
+from .secret_source_evidence import SecretSourceState
+from .source_context import describe_source_context
 
 _ID = re.compile(r"v1:[0-9a-f]{64}", re.ASCII)
 _DIGEST = re.compile(r"[0-9a-f]{64}", re.ASCII)
@@ -122,7 +127,7 @@ def _reason(reason, row=None):
             "Fixed safety and uncertainty rules can override the weighted result."
         )
     elif reason.code == "SCORE_CLAMPED" and row is not None:
-        text = f"Raw score {row.raw_score} was limited to the 0–100 scale."
+        text = f"Raw score {row.raw_score} was limited to the 0â€“100 scale."
     else:
         _require(reason.code in _REASONS)
         text = _REASONS[reason.code]
@@ -133,7 +138,7 @@ def _snapshot(value, as_of):
     if value is None:
         return None
     _require(type(value) is Snapshot and type(value.status) is str)
-    if value.status in ("AVAILABLE", "FUTURE"):
+    if value.status in ("AVAILABLE", "FUTURE", "STALE"):
         _require(type(as_of) is date and type(value.date) is str)
         day = date.fromisoformat(value.date)
         _require(day.isoformat() == value.date and (day > as_of) == (value.status == "FUTURE"))
@@ -277,7 +282,7 @@ def _fixed_decision_requirements(row, reasons, *, paired):
     _require(tuple(missing) == row.unknown_evidence)
 
 
-def _finding(row, position, source=None):
+def _finding(row, position, source=None, anchor=None):
     _require(
         type(row) is FindingDecision and type(row.position) is int and row.position == position
     )
@@ -311,7 +316,9 @@ def _finding(row, position, source=None):
     _require(row.raw_score == row.base_score + sum(item["points"] for item in contributions))
     reasons = [_reason(reason, row) for reason in row.reasons]
     _fixed_decision_requirements(row, reasons, paired=source is not None)
-    return {
+    if anchor is not None:
+        validate_anchor(anchor, source)
+    record = {
         "position": row.position,
         "finding_id": row.finding_id,
         "category": row.category.value,
@@ -327,10 +334,71 @@ def _finding(row, position, source=None):
         # with normalized findings; do not copy arbitrary unpaired context strings.
         "context": row.context.to_dict() if source is not None else None,
         "source": _source(source) if source is not None else None,
+        "issue_evidence": assess_issue(source).to_dict() if source is not None else None,
+        "native_anchor": anchor.to_dict() if anchor is not None else None,
+        "context_dimensions": dimensions(row.context) if source is not None else None,
     }
+    record["plain_english"] = _plain_questions(record)
+    if anchor is not None and anchor.source_context is not None:
+        record["plain_english"]["certainty"] += " " + describe_source_context(anchor.source_context)
+    if anchor is not None and anchor.secret_source is not None:
+        state = anchor.secret_source.state
+        labels = {
+            SecretSourceState.UNVERIFIED: "The exact secret match span could not be verified.",
+            SecretSourceState.CANDIDATE: "A redacted candidate span was observed; authenticity is unknown.",
+            SecretSourceState.PUBLIC_EXAMPLE: "The span exactly matches a documented public AWS example.",
+            SecretSourceState.SYNTHETIC_MARKER: "The span matches the configured inert test marker rule.",
+            SecretSourceState.SECRET_REFERENCE: "The span matches literal GitHub secret-reference syntax.",
+        }
+        plain = record["plain_english"]
+        plain["certainty"] += (
+            " " + labels[state] + " No credential was tested, and this does not lift safety gates."
+        )
+        if state == SecretSourceState.SYNTHETIC_MARKER:
+            plain["what"] = "A configured synthetic, non-credential test marker matched."
+            plain["why"] = ("This proves the configured scanner rule ran. The existing gate remains "
+                            "conservative; this is not evidence of an exposed live credential.")
+            plain["correction"] = ("Remove the test marker from the control fixture when testing "
+                                   "the clean case. Do not rotate a credential solely for this marker.")
+        elif state == SecretSourceState.PUBLIC_EXAMPLE:
+            plain["what"] = "A redacted match is identical to an exact documented public AWS example."
+            plain["correction"] = ("Review why the public example is present. Rotate only a genuine "
+                                   "credential; preserve the existing gate until reviewed.")
+        elif state == SecretSourceState.SECRET_REFERENCE:
+            plain["what"] = "A redacted match is literal GitHub secret-reference syntax, not its value."
+            plain["correction"] = ("Check the workflow's secret usage and permissions locally. "
+                                   "Do not expose or test the actual secret.")
+    if anchor is not None and source.scanner == Scanner.ZIZMOR:
+        fact = anchor.workflow_location
+        if fact is None:
+            record["plain_english"]["certainty"] += (
+                " Exact workflow job or step could not be established from the reported span."
+                " Workflow-wide signals are not proof of this step's permissions."
+            )
+        else:
+            details = []
+            if fact.job_line is not None:
+                details.append(f"Workflow job starts on line {fact.job_line}.")
+            if fact.step_index is not None:
+                details.append(f"Step {fact.step_index} starts on line {fact.step_line}.")
+            if fact.uses_line is not None:
+                relation = ("Reported action reference" if fact.reference_association == "DIRECT"
+                            else "Enclosing action reference, not necessarily the vulnerable item")
+                details.append(f"{relation} on line {fact.uses_line}: {fact.pin_state.lower()}.")
+            if fact.permission_line is None:
+                details.append("No explicit token permissions were established in this scope.")
+            else:
+                mode = fact.permission_mode.lower().replace("_", " ")
+                details.append(f"{fact.permission_source.title()} permission declaration on line "
+                               f"{fact.permission_line}: {mode}.")
+                if fact.write_scopes:
+                    details.append("Declared write scopes: " + ", ".join(fact.write_scopes) + ".")
+            details.append("YAML declarations do not prove effective rights on a deployed runner.")
+            record["plain_english"]["certainty"] += " " + " ".join(details)
+    return record
 
 
-def _validated_view(report, scan):
+def _validated_view(report, scan, anchors=None):
     _require(type(report) is DecisionReport and isinstance(report.decision, Decision))
     _require(type(report.input_valid) is bool and type(report.scan_is_clean) is bool)
     _require(report.scan_status is None or isinstance(report.scan_status, ScanStatus))
@@ -391,8 +459,12 @@ def _validated_view(report, scan):
                     report.epss,
                 )
             )
+    if anchors is not None:
+        _require(scan is not None and type(anchors) is tuple
+                 and len(anchors) == len(report.findings))
     rows = [
-        _finding(row, position, scan.findings[position] if scan is not None else None)
+        _finding(row, position, scan.findings[position] if scan is not None else None,
+                 anchors[position] if anchors is not None else None)
         for position, row in enumerate(report.findings)
     ]
     summaries = [
@@ -437,6 +509,8 @@ def _validated_view(report, scan):
         elif complete:
             expected_reasons.append("SCAN_CLEAN")
         _require([reason["code"] for reason in map(_reason, report.reasons)] == expected_reasons)
+    if scan is not None and report.input_valid:
+        _apply_package_plans(rows, summaries)
     return {
         "schema_version": 1,
         "decision": report.decision.value,
@@ -451,6 +525,8 @@ def _validated_view(report, scan):
             "epss": _snapshot(report.epss, report.as_of),
         },
         "source_details_included": scan is not None and report.input_valid,
+        "context_coverage": context_coverage(row.context for row in report.findings)
+        if scan is not None and report.input_valid else None,
         "findings": rows,
         "reasons": [_reason(reason) for reason in report.reasons],
         "scans": summaries,
@@ -458,9 +534,9 @@ def _validated_view(report, scan):
     }
 
 
-def _view(report, scan):
+def _view(report, scan, anchors=None):
     try:
-        return _validated_view(report, scan)
+        return _validated_view(report, scan, anchors)
     except Exception:  # noqa: BLE001 - never leak malformed input via errors.
         raise ReportValidationError("Report evidence is invalid or inconsistent.") from None
 
@@ -469,9 +545,10 @@ def _json(data):
     return json.dumps(data, indent=2, sort_keys=True, ensure_ascii=True, allow_nan=False) + "\n"
 
 
-def render_json(report: DecisionReport, scan: CombinedReport | None = None) -> str:
+def render_json(report: DecisionReport, scan: CombinedReport | None = None,
+                  *, anchors=None) -> str:
     """Return structured, normalised decision and optional source evidence."""
-    return _json(_view(report, scan))
+    return _json(_view(report, scan, anchors))
 
 
 def _counts(view):
@@ -503,6 +580,10 @@ def _scanner_lines(view):
     for item in view["scans"]:
         status = item["status"]
         detail = item["diagnostic"] or "No reported diagnostic"
+        if item["exit_code"] is not None:
+            detail += f" (exit {item['exit_code']})"
+        if status != "SUCCESS":
+            detail += "; coverage incomplete, not a clean result"
         yield item["scanner"], item["version"] or "Not available", status, detail
 
 
@@ -520,7 +601,198 @@ def _location(source):
         value += f":{source['line_number']}"
     if source["column_number"] is not None:
         value += f":{source['column_number']}"
+    if source["metadata"].get("end_line") is not None:
+        value += f" to {source['metadata']['end_line']}"
+        if source["metadata"].get("end_column") is not None:
+            value += f":{source['metadata']['end_column']}"
     return value
+
+
+def _osv_database_lines(databases):
+    """Render only fixed validated database state and source date."""
+    if databases is None:
+        return []
+    result = []
+    for row in databases:
+        _require(type(row) is dict and row.get("ecosystem") in {"PyPI", "npm"})
+        state = row.get("status")
+        labels = {
+            "VERIFIED": "archive integrity checked; local advisory source available",
+            "STALE": "out of date; positive findings retained, clean coverage not established",
+            "FUTURE": "newer than the requested evidence date; not used",
+            "MISSING": "archive or manifest not available",
+            "INVALID": "archive or manifest could not be validated",
+            "DIGEST_MISMATCH": "archive bytes do not match the reviewed manifest",
+            "CHANGED": "archive changed during scanner execution; report rejected",
+        }
+        _require(type(state) is str and state in labels)
+        day = row.get("source_date")
+        if day is not None:
+            _require(type(day) is str and date.fromisoformat(day).isoformat() == day)
+        result.append(f"OSV {row['ecosystem']}: {labels[state]}"
+                      + (f" (source date {day})." if day is not None else "."))
+    return result
+
+
+def _snapshot_rows(view):
+    for name, snapshot in view["snapshots"].items():
+        if snapshot is not None:
+            yield name.upper(), snapshot["status"], snapshot["date"] or "Unknown"
+
+
+def _context_rows(view):
+    counts = view["context_coverage"]
+    if counts is None:
+        return []
+    return [
+        (key.replace("_", " ").title(), row["KNOWN"], row["PARTIAL"], row["UNKNOWN"],
+         row["NOT_APPLICABLE"])
+        for key, row in counts.items()
+    ]
+
+
+def _priority_rows(view):
+    return sorted(view["findings"], key=lambda row: (
+        -_RANK[Decision(row["decision"])], -row["score"], row["position"]
+    ))
+
+
+def _exact_location(row):
+    source = row["source"]
+    anchor = row["native_anchor"]
+    if source is not None and anchor is not None and anchor["state"] == AnchorState.PIN:
+        return f"{_location(source)}:{anchor['line_number']} (verified declaration)"
+    return _location(source)
+
+
+def _apply_package_plans(rows, scans):
+    """Summarise all reported fixes for a package without assuming compatibility."""
+    osv_complete = any(item["scanner"] == "osv-scanner" and item["status"] == "SUCCESS"
+                       for item in scans)
+    groups = {}
+    for row in rows:
+        source = row["source"]
+        if source is None or source["package_name"] is None:
+            continue
+        key = tuple(source[field] for field in (
+            "file_path", "package_ecosystem", "package_name", "package_version"
+        ))
+        groups.setdefault(key, []).append(row)
+    for (_, ecosystem, _, _), items in groups.items():
+        advisories = [(item["native_anchor"] or {}).get("advisory") for item in items]
+        if not osv_complete or any(not fact or not fact["fixed_boundary"] for fact in advisories):
+            continue
+        try:
+            candidate = max((fact["fixed_boundary"] for fact in advisories),
+                            key=lambda value: _version(value, ecosystem))
+        except (ValueError, TypeError):
+            continue
+        for item in items:
+            item["plain_english"]["correction"] += (
+                f" Across the {len(items)} reported " + ("advisory" if len(items) == 1 else "advisories")
+                + " for this package "
+                f"at this location, the highest verified fixed boundary is {candidate}. "
+                "It is a candidate for evaluation, not proof of a compatible or safe update."
+            )
+
+
+def _plain_questions(row):
+    """Six readable answers from validated evidence, without changing policy."""
+    source, evidence = row["source"], row["issue_evidence"]
+    if source is None:
+        return {
+            "what": "Paired scanner evidence was not supplied.",
+            "where": "Unknown",
+            "why": "The gate cannot establish the particular issue from this report.",
+            "certainty": "Insufficient source evidence.",
+            "correction": "Obtain and validate the original scanner evidence.",
+            "retest": "Repeat the same authorised scan.",
+        }
+    anchor = row["native_anchor"]
+    advisory = anchor.get("advisory") if anchor is not None else None
+    details = []
+    context = row["context"]
+    correction = evidence["review"]
+    what = evidence["mechanism"]
+    if source["package_name"] is not None:
+        what = (f"{source['package_name']} {source['package_version'] or '(version unknown)'}: "
+                + (advisory["title"] if advisory and advisory["title"] else evidence["mechanism"]))
+        if advisory:
+            details.append("The exact advisory and affected package match the local OSV database.")
+            if advisory["fixed_boundary"]:
+                correction = (
+                    f"This advisory lists {advisory['fixed_boundary']} as the first fixed "
+                    "version for the matched affected range. Select a compatible release "
+                    "addressing every applicable advisory, update the lockfile and retest."
+                )
+            else:
+                correction = ("No single fixed version was established for this affected "
+                              "range. Review the official advisory before choosing an update.")
+        path = anchor.get("dependency_path") if anchor else None
+        if path:
+            chain = " -> ".join(f"{part['name']} {part['version']}" for part in path["steps"])
+            details.append(f"Declared dependency path: project -> {chain}.")
+            details.append("This is lockfile or project-declaration evidence, not runtime reachability.")
+        else:
+            details.append("No verified dependency path is available for this package.")
+        role = context["dependency_role"]
+        scope = context["dependency_scope"]
+        if role["state"] == "KNOWN":
+            details.append(
+                "This package is explicitly declared in pyproject.toml and matches the pinned lockfile."
+                if role["reason"] == "PIP_PROJECT_DECLARATION"
+                else f"Dependency relationship: {role['value'].lower()}."
+            )
+        if scope["state"] == "KNOWN":
+            details.append(
+                "The project declares this as a runtime dependency, not just a development tool."
+                if scope["reason"] == "PIP_PROJECT_RUNTIME_DECLARATION"
+                else f"Declared dependency environment: {scope['value'].lower()}."
+            )
+        if context["source_import"]["value"] is True:
+            details.append("A static source import was observed; runtime reachability is not proven.")
+        kev = context["exploitation"]["kev_listed"]
+        if kev["value"] is True:
+            details.append("CISA lists a related CVE as known exploited; the fixed safety rule blocks.")
+        elif kev["value"] is False:
+            details.append("The CVE was not listed in the supplied KEV snapshot; this is not proof of safety.")
+        scores = [item["epss_probability"]["value"] for item in context["exploitation"]["cves"]
+                  if item["epss_probability"]["state"] == "KNOWN"]
+        if scores:
+            details.append(
+                f"Highest available EPSS estimate: {max(scores):.2%} chance of observed "
+                "exploitation in the next 30 days; not the probability this application will be attacked."
+            )
+    elif row["category"] == Category.WORKFLOW.value:
+        workflow = context["workflow_privilege"]
+        if workflow.get("job_start_line") is not None:
+            details.append(f"Evidence concerns the job starting on line {workflow['job_start_line']}.")
+        if workflow["write_permissions"]["value"] is True:
+            details.append("The workflow or scoped job declares write permissions, increasing impact.")
+        elif workflow["write_permissions"]["value"] is False:
+            details.append("No write permissions were observed in the scoped declarations.")
+        if workflow["unpinned_actions"]["value"] is True:
+            details.append("The action references are mutable.")
+        if workflow["risky_triggers"]["value"]:
+            details.append("Selected risky workflow triggers were observed.")
+    if row["unknown_evidence"]:
+        details.append("Still unknown: " + ", ".join(_SIGNAL_LABELS[key]
+                                                      for key in row["unknown_evidence"]) + ".")
+    certainty = (
+        "Source and advisory evidence are corroborated; exploitability is not established."
+        if advisory else
+        "The reported source location was checked; exploitability is not established."
+        if anchor is not None and anchor["state"] != AnchorState.UNKNOWN
+        else "Scanner-reported evidence only; source or exploitability has not been established."
+    )
+    return {
+        "what": what,
+        "where": _exact_location(row),
+        "why": " ".join([evidence["possible_impact"], *details]),
+        "certainty": certainty,
+        "correction": correction,
+        "retest": evidence["retest"],
+    }
 
 
 def _finding_text(row):
@@ -529,6 +801,13 @@ def _finding_text(row):
         f"Finding {row['position'] + 1}: {row['decision']} ({row['severity']} scanner severity)",
         f"Category: {row['category']} | Score: {row['score']}/100 | ID: {row['finding_id']}",
     ]
+    plain = row["plain_english"]
+    for key, label in (
+        ("what", "What is wrong?"), ("where", "Where is it?"),
+        ("why", "Why does it matter here?"), ("certainty", "How certain are we?"),
+        ("correction", "What should be corrected?"), ("retest", "How can we check the fix?"),
+    ):
+        lines.append(f"{label} {plain[key]}")
     if source is None:
         lines.append("Paired scanner source details not supplied.")
     else:
@@ -536,7 +815,7 @@ def _finding_text(row):
             [
                 f"Scanner: {source['scanner']} | Rule: {source['rule_id']}",
                 source["message"],
-                f"Location: {_location(source)}",
+                f"Location: {_exact_location(row)}",
             ]
         )
         if source["package_name"] is not None:
@@ -547,7 +826,63 @@ def _finding_text(row):
             )
         if source["vulnerability_ids"]:
             lines.append("Advisories: " + ", ".join(source["vulnerability_ids"]))
+        anchor = row["native_anchor"]
+        if anchor is not None:
+            labels = {
+                AnchorState.UNKNOWN: "No source location available.",
+                AnchorState.FILE: "Reported file exists in the scanned snapshot.",
+                AnchorState.LINE: "Reported line bounds exist in the scanned snapshot.",
+                AnchorState.PIN: "Exact package and version declaration found in the snapshot.",
+                AnchorState.PACKAGE: "Exact package and version found in the lockfile.",
+                AnchorState.MUTABLE_REF: "Mutable action reference observed at the reported line.",
+            }
+            lines.append(f"Source check: {labels[anchor['state']]}")
+            if anchor["state"] == AnchorState.PIN:
+                lines.append(f"Exact declaration: {source['file_path']}:{anchor['line_number']}")
+        else:
+            lines.append("Source check: saved evidence only; snapshot not inspected in this run.")
+        evidence = row["issue_evidence"]
+        lines.extend([
+            f"Scanner location precision: {evidence['location_precision']}",
+            f"Reported mechanism: {evidence['mechanism']}",
+            f"Possible impact: {evidence['possible_impact']}",
+            f"Review / correction: {evidence['review']}",
+            f"Retest: {evidence['retest']}",
+            "Verification: " + row["plain_english"]["certainty"],
+        ])
     lines.extend(f"- {item['message']}" for item in row["reasons"])
+    if row["context"] is not None:
+        context = row["context"]
+        job_line = context["workflow_privilege"].get("job_start_line")
+        if job_line is not None:
+            lines.append(f"Context scope: workflow job starting at line {job_line}.")
+        labels = context.get("source_import_files", [])
+        if labels:
+            safe_labels = [
+                "".join(f"\\u{ord(c):04x}" if unicode_category(c) == "Cf" else c for c in label)
+                for label in labels
+            ]
+            lines.append("Static import observed in: " + ", ".join(safe_labels))
+        if row["context_dimensions"]:
+            lines.append("Context availability: " + ", ".join(
+                f"{key.replace('_', ' ')}={state}"
+                for key, state in row["context_dimensions"].items()
+                if state != "NOT_APPLICABLE"
+            ))
+        unknown_sources = {
+            "dependency_role": context["dependency_role"],
+            "dependency_scope": context["dependency_scope"],
+            "source_import": context["source_import"],
+            "secret_location": context["secret_location"],
+            "kev_listed": context["exploitation"]["kev_listed"],
+            "workflow_write_permissions": context["workflow_privilege"]["write_permissions"],
+            "workflow_risky_triggers": context["workflow_privilege"]["risky_triggers"],
+            "workflow_unpinned_actions": context["workflow_privilege"]["unpinned_actions"],
+        }
+        unknown = [f"{_SIGNAL_LABELS[key]}: {record['reason']}"
+                   for key, record in unknown_sources.items() if record["state"] == "UNKNOWN"]
+        if unknown:
+            lines.append("Missing evidence reasons: " + "; ".join(unknown))
     if row["contributions"]:
         lines.append("Context adjustments:")
         for item in row["contributions"]:
@@ -562,12 +897,15 @@ def _finding_text(row):
     return lines
 
 
-def render_text(report: DecisionReport, scan: CombinedReport | None = None) -> str:
+def render_text(report: DecisionReport, scan: CombinedReport | None = None,
+                  *, anchors=None, databases=None) -> str:
     """A plain British-English report suitable for a terminal or local file."""
-    view = _view(report, scan)
+    view = _view(report, scan, anchors)
     counts = _counts(view)
     lines = [
         "OpenSecGate security gate report",
+        ("Evidence mode: native static scan of a checked source snapshot." if anchors is not None
+         else "Evidence mode: saved or unpaired scanner evidence; no new live scan established."),
         f"Decision: {view['decision']}",
         _status_text(view),
         f"Scan status: {view['scan_status'] or 'Not available'}",
@@ -589,7 +927,26 @@ def render_text(report: DecisionReport, scan: CombinedReport | None = None) -> s
     ]
     if not view["scans"]:
         lines.append("No validated scanner summaries available.")
-    for row in view["findings"]:
+    database_lines = _osv_database_lines(databases)
+    if database_lines:
+        lines.extend(["", "Offline advisory database", *database_lines])
+    if list(_snapshot_rows(view)):
+        lines.extend(["", "Threat intelligence evidence"])
+        for name, status, day in _snapshot_rows(view):
+            lines.append(f"- {name}: {status}, source date {day}")
+        lines.append("Stale KEV matches remain safety blockers; stale absence and EPSS are unknown.")
+    if _context_rows(view):
+        lines.extend(["", "Context completeness (not scanner coverage)"])
+        for label, known, partial, unknown, na in _context_rows(view):
+            lines.append(f"- {label}: known {known}, partial {partial}, unknown {unknown}, "
+                         f"not applicable {na}")
+    if view["findings"]:
+        lines.extend(["", "Issues in priority order"])
+        for row in _priority_rows(view):
+            rule = row["source"]["rule_id"] if row["source"] is not None else "Unknown rule"
+            lines.append(f"- {row['decision']} {row['score']}/100 | "
+                         f"{_exact_location(row)} | {rule}")
+    for row in _priority_rows(view):
         lines.extend(["", *_finding_text(row)])
     if not view["source_details_included"] and view["findings"]:
         lines.append("Full structured context and source details require paired scanner evidence.")
@@ -597,9 +954,10 @@ def render_text(report: DecisionReport, scan: CombinedReport | None = None) -> s
     return "\n".join(lines) + "\n"
 
 
-def render_summary(report: DecisionReport, scan: CombinedReport | None = None) -> str:
+def render_summary(report: DecisionReport, scan: CombinedReport | None = None,
+                  *, anchors=None) -> str:
     """Safe Markdown summary for GitHub; deliberately omits all source-controlled prose."""
-    view = _view(report, scan)
+    view = _view(report, scan, anchors)
     counts = _counts(view)
     lines = [
         "## OpenSecGate security gate",
@@ -621,7 +979,7 @@ def render_summary(report: DecisionReport, scan: CombinedReport | None = None) -
         ),
     ]
     if not view["scans"]:
-        lines.append("| Not available | — | Unknown | No validated scanner summary |")
+        lines.append("| Not available | â€” | Unknown | No validated scanner summary |")
     lines.extend(
         [
             "",
@@ -629,17 +987,25 @@ def render_summary(report: DecisionReport, scan: CombinedReport | None = None) -
             "",
             *(f"- {item['message']}" for item in view["reasons"]),
             "",
+            ("For exact file/line, rule, context and verification status, open report.html "
+             "or report.sarif from the evidence artifacts."),
+            "",
             _LIMITATION,
         ]
     )
     return "\n".join(lines) + "\n"
 
 
-def render_html(report: DecisionReport, scan: CombinedReport | None = None) -> str:
+def render_html(report: DecisionReport, scan: CombinedReport | None = None,
+                  *, anchors=None, databases=None) -> str:
     """Self-contained accessible HTML with no scripts, external resources or active links."""
-    view = _view(report, scan)
+    view = _view(report, scan, anchors)
     counts = _counts(view)
     status = view["decision"]
+    evidence_mode = (
+        "Evidence mode: native static scan." if anchors is not None
+        else "Evidence mode: saved or unpaired evidence; no new live scan established."
+    )
     # All report-derived text is escaped, including filenames and rule names.
     esc = lambda value: escape(str(value), quote=True)
     scanner_rows = (
@@ -651,8 +1017,42 @@ def render_html(report: DecisionReport, scan: CombinedReport | None = None) -> s
         or '<tr><td colspan="4">No validated scanner summaries available.</td></tr>'
     )
     reasons = "".join(f"<li>{esc(item['message'])}</li>" for item in view["reasons"])
+    database_rows = "".join(f"<li>{esc(line)}</li>" for line in _osv_database_lines(databases))
+    database_html = (
+        f"<h2>Offline advisory database</h2><ul>{database_rows}</ul>" if database_rows else ""
+    )
+    snapshot_rows = "".join(
+        f"<li>{esc(name)}: {esc(state)}, source date {esc(day)}</li>"
+        for name, state, day in _snapshot_rows(view)
+    )
+    intelligence_html = (
+        f"<h2>Threat intelligence evidence</h2><ul>{snapshot_rows}</ul>"
+        "<p>Stale KEV matches remain safety blockers; stale absence and EPSS are unknown.</p>"
+        if snapshot_rows else ""
+    )
+    context_rows = "".join(
+        f"<tr><td>{esc(label)}</td><td>{known}</td><td>{partial}</td><td>{unknown}</td>"
+        f"<td>{na}</td></tr>" for label, known, partial, unknown, na in _context_rows(view)
+    )
+    context_html = (
+        "<h2>Context completeness</h2><p>Not a measure of scanner coverage or security.</p>"
+        "<table><thead><tr><th>Dimension</th><th>Known</th><th>Partial</th>"
+        "<th>Unknown</th><th>Not applicable</th></tr></thead>"
+        f"<tbody>{context_rows}</tbody></table>" if context_rows else ""
+    )
+    priority = "".join(
+        f"<tr><td class='{esc(row['decision'].lower())}'>{esc(row['decision'])} "
+        f"{row['score']}/100</td><td>{esc(_exact_location(row))}</td>"
+        f"<td>{esc(row['source']['rule_id'] if row['source'] else 'Unknown rule')}</td></tr>"
+        for row in _priority_rows(view)
+    )
+    priority_html = (
+        "<h2>Issues in priority order</h2><table><thead><tr><th>Gate / score</th>"
+        "<th>Exact reported location</th><th>Scanner rule / advisory</th></tr></thead>"
+        f"<tbody>{priority}</tbody></table>" if priority else ""
+    )
     findings = []
-    for row in view["findings"]:
+    for row in _priority_rows(view):
         heading, *body = _finding_text(row)
         content = "".join(f"<p>{esc(line)}</p>" for line in body)
         findings.append(
@@ -678,6 +1078,7 @@ def render_html(report: DecisionReport, scan: CombinedReport | None = None) -> s
         "@media print{body{margin:0;padding:0}article{break-inside:avoid}}</style>"
         "</head><body><main><h1>OpenSecGate security gate report</h1>"
         f'<h2 class="{esc(status.lower())}">Decision: {esc(status)}</h2>'
+        f"<p>{esc(evidence_mode)}</p>"
         f"<p>{esc(_status_text(view))}</p>"
         f"<p>Scan status: {esc(view['scan_status'] or 'Not available')}</p>"
         f"<p>Evaluated findings: {len(view['findings'])} "
@@ -688,18 +1089,19 @@ def render_html(report: DecisionReport, scan: CombinedReport | None = None) -> s
         '<h2>Scanner status</h2><table><thead><tr><th scope="col">Scanner</th>'
         '<th scope="col">Version</th><th scope="col">Status</th>'
         '<th scope="col">Diagnostic</th></tr></thead>'
-        f"<tbody>{scanner_rows}</tbody></table><h2>Findings</h2>{findings_html}"
+        f"<tbody>{scanner_rows}</tbody></table>{database_html}{priority_html}{intelligence_html}{context_html}<h2>Findings</h2>{findings_html}"
         f"</main><footer><p>{esc(_LIMITATION)}</p></footer></body></html>\n"
     )
 
 
-def render_sarif(report: DecisionReport, scan: CombinedReport | None = None) -> str:
+def render_sarif(report: DecisionReport, scan: CombinedReport | None = None,
+                  *, anchors=None) -> str:
     """SARIF 2.1.0; omit missing locations rather than fabricate file/line data.
 
     SARIF levels reflect gate decisions. Scanner severity and policy decision
     are retained separately in properties. The document alone is not an upload.
     """
-    view = _view(report, scan)
+    view = _view(report, scan, anchors)
     levels = {"PASS": "note", "WARN": "warning", "BLOCK": "error"}
     rules = {}
     results = []
@@ -724,7 +1126,9 @@ def render_sarif(report: DecisionReport, scan: CombinedReport | None = None) -> 
         result = {
             "ruleId": rule_id,
             "level": levels[row["decision"]],
-            "message": {"text": " ".join(item["message"] for item in row["reasons"])},
+            "message": {"text": (
+                row["issue_evidence"]["mechanism"] + " " if source is not None else ""
+            ) + " ".join(item["message"] for item in row["reasons"])},
             "properties": {
                 "findingId": row["finding_id"],
                 "position": row["position"],
@@ -736,6 +1140,9 @@ def render_sarif(report: DecisionReport, scan: CombinedReport | None = None) -> 
         }
         if source is not None:
             result["properties"]["scanner"] = source["scanner"]
+            result["properties"]["issueEvidence"] = row["issue_evidence"]
+            if row["native_anchor"] is not None:
+                result["properties"]["nativeAnchor"] = row["native_anchor"]
             if source["package_name"] is not None:
                 result["properties"]["package"] = source["package_name"]
                 result["properties"]["packageVersion"] = source["package_version"]
@@ -756,6 +1163,9 @@ def render_sarif(report: DecisionReport, scan: CombinedReport | None = None) -> 
                         }
                     )
                     physical["region"] = region
+                elif (row["native_anchor"] is not None
+                      and row["native_anchor"]["state"] == AnchorState.PIN):
+                    physical["region"] = {"startLine": row["native_anchor"]["line_number"]}
                 result["locations"] = [{"physicalLocation": physical}]
         results.append(result)
     order = sorted(rules)

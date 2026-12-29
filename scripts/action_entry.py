@@ -61,6 +61,7 @@ _RANK = {"PASS": 0, "WARN": 1, "BLOCK": 2}
 _REPORT_FIELDS = {
     "as_of",
     "conflicting_ids",
+    "context_coverage",
     "decision",
     "findings",
     "input_valid",
@@ -85,6 +86,68 @@ def _check(condition):
         raise ValueError("Contradictory decision artifact")
 
 
+_CONTEXT_DIMENSIONS = {
+    "dependency_role", "dependency_scope", "source_import", "exploitation",
+    "secret_location", "workflow_privilege",
+}
+_CONTEXT_STATES = {"KNOWN", "PARTIAL", "UNKNOWN", "NOT_APPLICABLE"}
+
+
+def _validate_context_counts(report):
+    """Check the new report-wide context totals against per-finding evidence."""
+    coverage = report["context_coverage"]
+    if not report["source_details_included"]:
+        _check(coverage is None)
+        _check(all(type(row) is dict and row.get("context_dimensions") is None
+                   for row in report["findings"]))
+        return
+    _check(type(coverage) is dict and set(coverage) == _CONTEXT_DIMENSIONS)
+    calculated = {key: dict.fromkeys(_CONTEXT_STATES, 0) for key in _CONTEXT_DIMENSIONS}
+    for row in report["findings"]:
+        _check(type(row) is dict)
+        states = row.get("context_dimensions")
+        _check(type(states) is dict and set(states) == _CONTEXT_DIMENSIONS)
+        applicable = {
+            "code": set(), "dependency": {"dependency_role", "dependency_scope",
+                                         "source_import", "exploitation"},
+            "secret": {"secret_location"}, "workflow": {"workflow_privilege"},
+        }.get(row.get("category"))
+        _check(applicable is not None)
+        evidence = row.get("context")
+        _check(type(evidence) is dict)
+
+        def combine(parts):
+            _check(all(state in {"KNOWN", "UNKNOWN", "NOT_APPLICABLE"} for state in parts))
+            if all(state == "NOT_APPLICABLE" for state in parts):
+                return "NOT_APPLICABLE"
+            if all(state == "KNOWN" for state in parts):
+                return "KNOWN"
+            return "PARTIAL" if "KNOWN" in parts else "UNKNOWN"
+
+        expected = {key: evidence[key]["state"] for key in (
+            "dependency_role", "dependency_scope", "source_import", "secret_location"
+        )}
+        exploit = evidence["exploitation"]
+        epss = [cve["epss_probability"]["state"] for cve in exploit["cves"]]
+        expected["exploitation"] = combine(
+            [exploit["kev_listed"]["state"], *(epss or [exploit["epss_state"]])]
+        )
+        workflow = evidence["workflow_privilege"]
+        expected["workflow_privilege"] = combine([
+            workflow[key]["state"] for key in ("write_permissions", "risky_triggers",
+                                              "unpinned_actions")
+        ])
+        _check(states == expected)
+        for key, state in states.items():
+            _check(type(state) is str and state in _CONTEXT_STATES)
+            _check((key in applicable) == (state != "NOT_APPLICABLE"))
+            calculated[key][state] += 1
+    for key, counts in coverage.items():
+        _check(type(counts) is dict and set(counts) == _CONTEXT_STATES)
+        _check(all(type(value) is int and value >= 0 for value in counts.values()))
+        _check(counts == calculated[key])
+
+
 def _validate_decision(report, provenance, sarif, code, expected_mode):
     """Check the serialized wire boundary independently of the core renderer."""
     expected = {0: "PASS", 1: "WARN", 2: "BLOCK", 3: "BLOCK"}[code]
@@ -96,6 +159,7 @@ def _validate_decision(report, provenance, sarif, code, expected_mode):
     for field in ("findings", "reasons", "scans", "conflicting_ids"):
         _check(type(report[field]) is list)
     _check(bool(report["reasons"]))
+    _validate_context_counts(report)
     _check(type(report["snapshots"]) is dict and set(report["snapshots"]) == {"kev", "epss"})
     _check(type(provenance) is dict)
     mode = provenance.get("mode")
@@ -270,6 +334,8 @@ def run():
         ]
         if env.get("OSG_CONTEXT"):
             args.extend(["--context", env["OSG_CONTEXT"]])
+        if env.get("OSG_CONTEXT_CACHE"):
+            args.extend(["--context-cache", env["OSG_CONTEXT_CACHE"]])
         if mode == "evaluate" and env.get("OSG_BUNDLE"):
             args.extend(["--bundle", env["OSG_BUNDLE"]])
         elif mode == "scan" and env.get("OSG_AUTHORISED") == "true":

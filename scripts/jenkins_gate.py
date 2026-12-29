@@ -73,6 +73,8 @@ def run(env=None):
                 context = Path(_required(env, "OSG_CONTEXT")) if env.get("OSG_CONTEXT") else None
                 if context is not None:
                     args += ["--context", str(context)]
+                if env.get("OSG_CONTEXT_CACHE"):
+                    args += ["--context-cache", _required(env, "OSG_CONTEXT_CACHE")]
                 if mode == "evaluate":
                     args += ["--bundle", _required(env, "OSG_BUNDLE")]
                 elif mode == "scan" and env.get("OSG_AUTHORISED") == "true":

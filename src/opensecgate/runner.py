@@ -20,15 +20,29 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+import zipfile
 from dataclasses import dataclass, replace
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import yaml
+from packaging.requirements import InvalidRequirement, Requirement
+from packaging.version import InvalidVersion, Version
 
 from ._bounded_io import read_bounded_bytes
+from .advisory_evidence import read_advisory
+from .dependency_path import observe_dependency_path
+from .enrichment import ContextInputs, EnrichedReport, enrich_report
 from .integration import CombinedReport, ReportInput, combine_reports, validate_scan
+from .issue_evidence import AnchorState, NativeAnchor
 from .models import Diagnostic, Scanner, ScanStatus
+from .osv_cache import DatabaseEvidence, stage_databases, unchanged_databases
+from .secret_source_evidence import observe_secret_source
+from .source_context import observe_source_context
+from .wheel_evidence import verified_wheel_modules
+from .workflow_context import mutable_action_lines
+from .workflow_location import read_workflow_locator
 
 MAX_FILE_BYTES = 1_000_000
 MAX_TOTAL_BYTES = 16_000_000
@@ -76,7 +90,6 @@ _BLOCKED = {
     "npm-shrinkwrap.json",
     "requirements.in",
     "pylock.toml",
-    "pyproject.toml",
     "setup.py",
     "setup.cfg",
     "action.yml",
@@ -127,6 +140,11 @@ class ScanRun:
     osv_network: bool
     rules_sha256: str
     gitleaks_config_sha256: str
+    anchors: tuple[NativeAnchor, ...] = ()
+    enriched: EnrichedReport | None = None
+    snapshot_context_counts: tuple[int, int, int] = (0, 0, 0)
+    osv_databases: tuple[DatabaseEvidence, ...] = ()
+    wheel_evidence: tuple[dict, ...] = ()
 
     def to_dict(self) -> dict:
         """Fixed safe metadata only; no raw logs, report contents or absolute paths."""
@@ -140,6 +158,14 @@ class ScanRun:
             "rules_sha256": self.rules_sha256,
             "gitleaks_config_sha256": self.gitleaks_config_sha256,
             "scanners": [item.to_dict() for item in self.records],
+            "source_anchors": [item.to_dict() for item in self.anchors],
+            "osv_databases": [item.to_dict() for item in self.osv_databases],
+            "wheel_evidence": list(self.wheel_evidence),
+            "snapshot_context": {
+                "workflow_files": self.snapshot_context_counts[0],
+                "npm_lockfiles": self.snapshot_context_counts[1],
+                "source_groups": self.snapshot_context_counts[2],
+            },
         }
 
 
@@ -153,6 +179,7 @@ class _Snapshot:
     size: int
     digest: str
     excluded: bool
+    python_runtime: dict[str, frozenset[tuple[str, str]]]
 
 
 class _ExecutionError(RuntimeError):
@@ -363,6 +390,49 @@ def _validate_paired_npm_manifests(root: Path, rows):
             raise RunnerInputError("Missing or inconsistent paired npm manifest") from None
 
 
+def _python_runtime_declarations(root, rows, packages):
+    """Corroborate PEP 621 literal runtime requirements against exact local pins.
+
+    Static declarations establish direct/runtime intent, not deployed reachability.
+    No build backend, lock resolver, environment marker or source code is executed.
+    """
+    result = {}
+    for label, _ in rows:
+        path = Path(label)
+        if path.name != "pyproject.toml":
+            continue
+        lock = path.with_name("requirements.txt").as_posix()
+        try:
+            doc = tomllib.loads((root / path).read_text(encoding="utf-8"))
+            project = doc["project"]
+            dependencies = project["dependencies"]
+            if (type(project) is not dict or type(dependencies) is not list
+                    or "dependencies" in project.get("dynamic", ())
+                    or lock not in packages):
+                raise ValueError
+            pins = {name: version for eco, name, version in packages[lock] if eco == "PyPI"}
+            declared = set()
+            for raw in dependencies:
+                if type(raw) is not str or len(raw) > 512:
+                    raise ValueError
+                req = Requirement(raw)
+                if req.marker is not None or req.url is not None or req.extras:
+                    raise ValueError
+                name = _pypi_name(req.name)
+                if name not in pins or not req.specifier.contains(Version(pins[name])):
+                    raise ValueError
+                if (name, pins[name]) in declared:
+                    raise ValueError
+                declared.add((name, pins[name]))
+            result[lock] = frozenset(declared)
+        except (OSError, ValueError, TypeError, KeyError, InvalidRequirement,
+                InvalidVersion, RecursionError):
+            raise RunnerInputError(
+                "Unsupported or inconsistent static Python project declaration"
+            ) from None
+    return result
+
+
 def _snapshot(root: Path, destination: Path) -> _Snapshot:
     destination.mkdir(mode=0o700)
     rows, code, lockfiles, workflows = [], [], [], []
@@ -473,6 +543,7 @@ def _snapshot(root: Path, destination: Path) -> _Snapshot:
         if expected_dirs != seen_dirs:
             raise RunnerInputError("Directory scope changed during snapshot")
         _validate_paired_npm_manifests(destination, rows)
+        python_runtime = _python_runtime_declarations(destination, rows, packages)
         if not rows or not code or not lockfiles or not workflows:
             raise RunnerInputError(
                 "Scope must contain source, pinned lockfile and workflow evidence"
@@ -488,6 +559,7 @@ def _snapshot(root: Path, destination: Path) -> _Snapshot:
             size,
             digest,
             excluded,
+            python_runtime,
         )
     except OSError:
         raise RunnerInputError("Unreadable or changing source scope") from None
@@ -976,6 +1048,149 @@ def _scan(scanner, executable, *, root, work, env, snapshot, timeout, allow_netw
     return code, report, covered
 
 
+def _valid_reported_lines(finding, root, line_cache):
+    """Check line bounds in the validated snapshot without retaining source text.
+
+    End coordinates may point just past a final newline. Column semantics differ
+    across scanners, so this validates line bounds, not column or rule semantics.
+    """
+    if finding.file_path is None or finding.line_number is None:
+        return True
+    try:
+        if finding.file_path not in line_cache:
+            data = read_bounded_bytes(root / finding.file_path, MAX_FILE_BYTES)
+            if not data or len(data) > MAX_FILE_BYTES:
+                return False
+            # Physical LF/CRLF lines. Some scanners use an exclusive EOF end point.
+            lines = data.count(b"\n") + (not data.endswith(b"\n"))
+            line_cache[finding.file_path] = (lines, lines + int(data.endswith(b"\n")))
+        lines, end_limit = line_cache[finding.file_path]
+        return (
+            1 <= finding.line_number <= lines
+            and finding.metadata.get("end_line", finding.line_number) <= end_limit
+        )
+    except (OSError, ValueError):
+        return False
+
+
+def _native_anchor(finding, root, snapshot, cache, *, config_data=None):
+    """Derive minimal actual source observations, never copy source text."""
+    if finding.file_path is None:
+        source_context = (observe_source_context(finding, b'')
+                          if finding.scanner == Scanner.SEMGREP else None)
+        secret_source = (observe_secret_source(finding, None, configuration=config_data)
+                         if finding.scanner == Scanner.GITLEAKS else None)
+        return NativeAnchor(finding.finding_id, AnchorState.UNKNOWN, source_context=source_context,
+                            secret_source=secret_source)
+    state = AnchorState.FILE
+    line = finding.line_number
+    if line is not None:
+        state = AnchorState.LINE
+    if finding.scanner == Scanner.OSV and finding.package_name is not None:
+        name = finding.package_name
+        if finding.package_ecosystem == "PyPI":
+            name = _pypi_name(name)
+        if (finding.package_ecosystem, name, finding.package_version) in snapshot.packages.get(
+            finding.file_path, set()
+        ):
+            state = AnchorState.PACKAGE
+    needs_pin = (
+        state == AnchorState.PACKAGE and finding.package_ecosystem == "PyPI"
+        and finding.line_number is None and Path(finding.file_path).name == "requirements.txt"
+    )
+    needs_ref = (
+        state == AnchorState.LINE and finding.scanner == Scanner.ZIZMOR
+        and finding.rule_id == "unpinned-uses"
+    )
+    if needs_pin:
+        if finding.file_path not in cache:
+            cache[finding.file_path] = read_bounded_bytes(
+                root / finding.file_path, MAX_FILE_BYTES
+            ).decode("utf-8").split("\n")
+        lines = cache[finding.file_path]
+        matches = []
+        for number, value in enumerate(lines, 1):
+            match = _PYPI_SPEC.fullmatch(value.strip())
+            if match and _pypi_name(match[1]) == name and match[2] == finding.package_version:
+                matches.append(number)
+        if len(matches) == 1:
+            state, line = AnchorState.PIN, matches[0]
+    if needs_ref:
+        key = (finding.file_path, "mutable-lines")
+        if key not in cache:
+            cache[key] = mutable_action_lines(root / finding.file_path)
+        if line in cache[key]:
+            state = AnchorState.MUTABLE_REF
+    dependency_path = (observe_dependency_path(finding, root, snapshot)
+                       if state in {AnchorState.PIN, AnchorState.PACKAGE} else None)
+    source_context = None
+    if finding.scanner == Scanner.SEMGREP:
+        key = (finding.file_path, 'source-bytes')
+        if key not in cache:
+            cache[key] = read_bounded_bytes(root / finding.file_path, MAX_FILE_BYTES)
+        source_context = observe_source_context(finding, cache[key])
+    workflow_fact = None
+    if finding.scanner == Scanner.ZIZMOR:
+        key = (finding.file_path, "workflow-locator")
+        if key not in cache:
+            cache[key] = read_workflow_locator(root / finding.file_path)
+        locator = cache[key]
+        if locator is not None:
+            workflow_fact = locator.locate(finding)
+    secret_source = None
+    if finding.scanner == Scanner.GITLEAKS:
+        key = (finding.file_path, "source-bytes")
+        if key not in cache:
+            cache[key] = read_bounded_bytes(root / finding.file_path, MAX_FILE_BYTES)
+        secret_source = observe_secret_source(finding, cache[key], configuration=config_data)
+    return NativeAnchor(finding.finding_id, state, line, dependency_path=dependency_path,
+                        source_context=source_context, workflow_location=workflow_fact,
+                        secret_source=secret_source)
+
+
+def _snapshot_context(inputs, root, snapshot):
+    """Derive only same-snapshot context whose scope can be established.
+
+    Native workflow and npm topology evidence is authoritative for scanned files.
+    Do not guess Python import names, production role, credential validity,
+    deployed permissions, or exploitation intelligence. Source groups are
+    confined to the closest matching manifest; shared imports are not assumed.
+    """
+    workflows = {label: root / label for label in snapshot.workflows}
+    npm = {label: root / label for label in snapshot.lockfiles
+           if Path(label).name == "package-lock.json"}
+    groups = dict(inputs.source_groups)
+    native_groups = 0
+    for ecosystem, basename, suffixes in (
+        ("npm", "package-lock.json", {".js", ".jsx", ".ts", ".tsx"}),
+        ("PyPI", "requirements.txt", {".py"}),
+    ):
+        manifests = {Path(label).parent: label for label in snapshot.lockfiles
+                     if Path(label).name == basename}
+        owned = {label: {} for label in manifests.values()}
+        for label in snapshot.code:
+            path = Path(label)
+            if path.suffix not in suffixes:
+                continue
+            # Nearest enclosing manifest owns the local source group. Sibling
+            # and nested project boundaries cannot inflate another scope.
+            owner = next((manifests[parent] for parent in path.parents if parent in manifests),
+                         None)
+            if owner is not None:
+                owned[owner][label] = root / label
+        for label, files in owned.items():
+            # A native finding should not get unverified external file content.
+            groups.pop((ecosystem, label), None)
+            if files:
+                groups[(ecosystem, label)] = files
+                native_groups += 1
+    return replace(inputs, workflow_files=workflows, npm_lockfiles=npm,
+                   source_groups=groups, native_workflow_scoping=True, native_import_locations=True,
+                   python_runtime_declarations=getattr(snapshot, "python_runtime", {})), (
+                       len(workflows), len(npm), native_groups
+                   )
+
+
 def run_scanners(
     project_root: Path,
     *,
@@ -986,6 +1201,7 @@ def run_scanners(
     authorized: bool,
     allow_osv_network: bool = False,
     timeout_seconds: int = 120,
+    context_inputs: ContextInputs | None = None,
 ) -> ScanRun:
     """Scan a local, supported and explicitly authorised read-only source snapshot.
 
@@ -1041,13 +1257,21 @@ def run_scanners(
         env = _isolated_environment(temp)
         # An optional, separately reviewed local database cache is allowed
         # only outside the source scope; we never download or update it.
-        db_cache = tool_dir / "osv-db-cache"
-        if not allow_osv_network and db_cache.exists():
-            db_cache = _path(db_cache)
-            if not db_cache.is_dir():
-                raise RunnerInputError("Invalid offline OSV database directory")
-            env["OSV_SCALIBR_LOCAL_DB_CACHE_DIRECTORY"] = str(db_cache)
-            env["OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY"] = str(db_cache)
+        databases = ()
+        db_ready = True
+        db_stale = False
+        staged_databases = temp / "verified-osv-db"
+        if not allow_osv_network:
+            ecosystems = {row[0] for rows in snapshot.packages.values() for row in rows}
+            databases = stage_databases(
+                tool_dir / "osv-db-cache", staged_databases, ecosystems,
+                context_inputs.as_of if context_inputs is not None else date.today(),
+            )
+            db_ready = all(row.status in {"VERIFIED", "STALE"} for row in databases)
+            db_stale = any(row.status == "STALE" for row in databases)
+            if db_ready:
+                env["OSV_SCALIBR_LOCAL_DB_CACHE_DIRECTORY"] = str(staged_databases)
+                env["OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY"] = str(staged_databases)
         inputs, records, incomplete = [], [], set()
         counts = dict(
             zip(
@@ -1071,6 +1295,8 @@ def run_scanners(
                     scanner, executable, pin, env=env, work=work, timeout=min(30, timeout_seconds)
                 )
                 verified = True
+                if scanner == Scanner.OSV and not db_ready:
+                    raise _ExecutionError("OFFLINE_OSV_CACHE_UNVERIFIED")
                 scan_env = (
                     _osv_network_environment(env, target)
                     if scanner == Scanner.OSV and allow_osv_network
@@ -1093,9 +1319,12 @@ def run_scanners(
                         scanner=scanner, path=report, version=pin["version"], exit_code=code
                     )
                 )
-                if not covered:
+                if not covered or (scanner == Scanner.OSV and db_stale):
                     incomplete.add(scanner)
-                reason = "SCAN_REPORTED" if covered else "COVERAGE_UNVERIFIED"
+                reason = (
+                    "OFFLINE_OSV_CACHE_STALE" if scanner == Scanner.OSV and db_stale
+                    else "SCAN_REPORTED" if covered else "COVERAGE_UNVERIFIED"
+                )
             except _ExecutionError as exc:
                 reason = str(exc)
             records.append(
@@ -1105,6 +1334,13 @@ def run_scanners(
             )
         if not _same_snapshot(scan_root, snapshot):
             raise RunnerInputError("Scanner altered the read-only source snapshot")
+        db_changed = bool(databases and db_ready and not unchanged_databases(
+            staged_databases, databases
+        ))
+        if db_changed:
+            inputs = [item for item in inputs if item.scanner != Scanner.OSV]
+            db_ready = False
+            databases = tuple(DatabaseEvidence(row.ecosystem, "CHANGED") for row in databases)
         combined = combine_reports(inputs, repository_root=scan_root)
         allowed = {
             Scanner.SEMGREP: set(snapshot.code),
@@ -1119,9 +1355,18 @@ def run_scanners(
             for finding in combined.findings
             if finding.file_path is not None and finding.file_path not in allowed[finding.scanner]
         }
-        if outside:
+        line_cache = {}
+        invalid_lines = {
+            finding.scanner
+            for finding in combined.findings
+            if finding.scanner not in outside
+            and not _valid_reported_lines(finding, scan_root, line_cache)
+        }
+        rejected = outside | invalid_lines
+        if rejected:
             combined = combine_reports(
-                [item for item in inputs if item.scanner not in outside], repository_root=scan_root
+                [item for item in inputs if item.scanner not in rejected],
+                repository_root=scan_root,
             )
         scans = tuple(
             replace(
@@ -1140,8 +1385,12 @@ def run_scanners(
             replace(
                 item,
                 status=summaries[item.scanner].status.value,
-                reason="OUT_OF_SCOPE_REPORT"
+                reason="OFFLINE_OSV_CACHE_CHANGED"
+                if item.scanner == Scanner.OSV and db_changed
+                else "OUT_OF_SCOPE_REPORT"
                 if item.scanner in outside
+                else "INVALID_LOCATION_REPORT"
+                if item.scanner in invalid_lines
                 else (
                     summaries[item.scanner].diagnostic.value
                     if item.reason == "SCAN_REPORTED" and summaries[item.scanner].diagnostic
@@ -1150,6 +1399,45 @@ def run_scanners(
             )
             for item in records
         )
+        anchor_cache = {}
+        anchors = [
+            _native_anchor(finding, scan_root, snapshot, anchor_cache, config_data=config_data)
+            for finding in combined.findings
+        ]
+        for database in databases:
+            if database.status not in {"VERIFIED", "STALE"} or not db_ready:
+                continue
+            archive_path = staged_databases / "osv-scalibr" / database.ecosystem / "all.zip"
+            try:
+                with zipfile.ZipFile(archive_path) as archive:
+                    for index, finding in enumerate(combined.findings):
+                        if finding.package_ecosystem == database.ecosystem:
+                            advisory = read_advisory(archive, database.sha256, finding)
+                            if advisory is not None:
+                                anchors[index] = replace(anchors[index], advisory=advisory)
+            except (OSError, ValueError, zipfile.BadZipFile):
+                continue
+        anchors = tuple(anchors)
+        enriched = None
+        context_counts = (0, 0, 0)
+        wheel_facts = ()
+        if context_inputs is not None:
+            native_inputs, context_counts = _snapshot_context(context_inputs, scan_root, snapshot)
+            python_pins = {(name, version) for rows in snapshot.packages.values()
+                           for eco, name, version in rows if eco == "PyPI"}
+            module_map, wheel_facts = verified_wheel_modules(
+                tool_dir / "wheel-evidence", python_pins
+            )
+            mappings = dict(native_inputs.pypi_modules)
+            for name, modules in module_map.items():
+                if name in mappings and tuple(sorted(mappings[name])) != modules:
+                    del mappings[name]  # Contradictory mappings cannot establish a match.
+                else:
+                    mappings[name] = modules
+            native_inputs = replace(native_inputs, pypi_modules=mappings)
+            enriched = enrich_report(combined, inputs=native_inputs)
+        if not _same_snapshot(scan_root, snapshot):
+            raise RunnerInputError("Source snapshot changed while checking locations or context")
         return ScanRun(
             combined,
             records,
@@ -1160,4 +1448,9 @@ def run_scanners(
             allow_osv_network,
             hashlib.sha256(rules_data).hexdigest(),
             hashlib.sha256(config_data).hexdigest(),
+            anchors,
+            enriched,
+            context_counts,
+            databases,
+            wheel_facts,
         )
