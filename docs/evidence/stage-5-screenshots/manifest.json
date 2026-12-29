@@ -57,6 +57,26 @@
       "height": 1200,
       "sha256": "286eafbbe4a6a98f9725cc4ae2a41354ad82d022a0787202ad277da29cf85a57",
       "bytes": 71609
+    },
+    {
+      "file": "07-actual-live-clean-PASS.png",
+      "label": "07 — Actual live clean static scan: PASS",
+      "description": "All four scanners succeeded, zero findings; exit 0, packaging==26.4 synthetic manifest.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "d9e22151769250f8ecdc3f70fcb2e1dbf5a79b3e9f652ce26590f868ad716c71",
+      "bytes": 60303,
+      "runner_sha256": "0fd3bde100217c78669474f3574371b01e426c5d027f6f9a1241560fdbdd4f26"
+    },
+    {
+      "file": "08-actual-live-positive-BLOCK.png",
+      "label": "08 — Actual live positive static scan: BLOCK",
+      "description": "All four scanners succeeded; 10 findings, with 2 BLOCK and 8 WARN; exit 2, requests==2.19.0 synthetic manifest.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "b03ddc1e0e9957455b90818c3ef571ac59da1d8c6ed192544310142b31eb0bb4",
+      "bytes": 83796,
+      "runner_sha256": "0fd3bde100217c78669474f3574371b01e426c5d027f6f9a1241560fdbdd4f26"
     }
   ]
 }

@@ -1,0 +1,1296 @@
+{
+  "as_of": "2026-12-29",
+  "conflicting_ids": [],
+  "decision": "BLOCK",
+  "findings": [
+    {
+      "base_score": 40,
+      "category": "code",
+      "context": {
+        "dependency_role": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "dependency_scope": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "exploitation": {
+          "cves": [],
+          "epss_state": "NOT_APPLICABLE",
+          "kev_listed": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        },
+        "finding_id": "v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2",
+        "secret_location": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "source_import": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "unpinned_actions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "write_permissions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        }
+      },
+      "contributions": [],
+      "decision": "WARN",
+      "finding_id": "v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2",
+      "position": 0,
+      "raw_score": 40,
+      "reasons": [
+        {
+          "code": "WEIGHTED_SCORE",
+          "message": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result."
+        }
+      ],
+      "score": 40,
+      "severity": "MEDIUM",
+      "source": {
+        "column_number": 1,
+        "file_path": "example.py",
+        "line_number": 1,
+        "message": "Code finding. Review the rule and reported source location.",
+        "metadata": {
+          "end_column": 24,
+          "end_line": 1
+        },
+        "occurrence_index": null,
+        "package_ecosystem": null,
+        "package_name": null,
+        "package_version": null,
+        "rule_id": "opensecgate-synthetic-print",
+        "scanner": "semgrep",
+        "vulnerability_ids": []
+      },
+      "unknown_evidence": []
+    },
+    {
+      "base_score": 40,
+      "category": "dependency",
+      "context": {
+        "dependency_role": {
+          "reason": "MISSING_EVIDENCE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "dependency_scope": {
+          "reason": "MISSING_EVIDENCE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "exploitation": {
+          "cves": [
+            {
+              "cve": "CVE-2024-47081",
+              "epss_percentile": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "epss_probability": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "kev_listed": {
+                "reason": "NO_KEV_EVIDENCE",
+                "state": "UNKNOWN",
+                "value": null
+              }
+            }
+          ],
+          "epss_state": "UNKNOWN",
+          "kev_listed": {
+            "reason": "NO_KEV_EVIDENCE",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        },
+        "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+        "secret_location": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "source_import": {
+          "reason": "NO_SOURCE_SCOPE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "unpinned_actions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "write_permissions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        }
+      },
+      "contributions": [
+        {
+          "points": 0,
+          "reason": "Dependency relationship is unknown; no adjustment.",
+          "signal": "dependency_role"
+        },
+        {
+          "points": 0,
+          "reason": "Dependency scope is unknown; no discount.",
+          "signal": "dependency_scope"
+        },
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "source_import"
+        },
+        {
+          "points": 0,
+          "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+          "signal": "kev_listed"
+        },
+        {
+          "points": 0,
+          "reason": "EPSS probability is unknown; no adjustment.",
+          "signal": "epss_probability"
+        }
+      ],
+      "decision": "WARN",
+      "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+      "position": 1,
+      "raw_score": 40,
+      "reasons": [
+        {
+          "code": "WEIGHTED_SCORE",
+          "message": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result."
+        },
+        {
+          "code": "UNKNOWN_CONTEXT",
+          "message": "Applicable context is incomplete; at least WARN is required."
+        }
+      ],
+      "score": 40,
+      "severity": "MEDIUM",
+      "source": {
+        "column_number": null,
+        "file_path": "requirements.txt",
+        "line_number": null,
+        "message": "Dependency finding. Review the advisory and affected package.",
+        "metadata": {},
+        "occurrence_index": null,
+        "package_ecosystem": "PyPI",
+        "package_name": "requests",
+        "package_version": "2.19.0",
+        "rule_id": "GHSA-9hjg-9r4m-mvj7",
+        "scanner": "osv-scanner",
+        "vulnerability_ids": [
+          "CVE-2024-47081",
+          "GHSA-9hjg-9r4m-mvj7",
+          "PYSEC-2026-1872"
+        ]
+      },
+      "unknown_evidence": [
+        "dependency_role",
+        "dependency_scope",
+        "source_import",
+        "kev_listed",
+        "epss_probability"
+      ]
+    },
+    {
+      "base_score": 40,
+      "category": "dependency",
+      "context": {
+        "dependency_role": {
+          "reason": "MISSING_EVIDENCE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "dependency_scope": {
+          "reason": "MISSING_EVIDENCE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "exploitation": {
+          "cves": [
+            {
+              "cve": "CVE-2023-32681",
+              "epss_percentile": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "epss_probability": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "kev_listed": {
+                "reason": "NO_KEV_EVIDENCE",
+                "state": "UNKNOWN",
+                "value": null
+              }
+            }
+          ],
+          "epss_state": "UNKNOWN",
+          "kev_listed": {
+            "reason": "NO_KEV_EVIDENCE",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        },
+        "finding_id": "v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de",
+        "secret_location": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "source_import": {
+          "reason": "NO_SOURCE_SCOPE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "unpinned_actions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "write_permissions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        }
+      },
+      "contributions": [
+        {
+          "points": 0,
+          "reason": "Dependency relationship is unknown; no adjustment.",
+          "signal": "dependency_role"
+        },
+        {
+          "points": 0,
+          "reason": "Dependency scope is unknown; no discount.",
+          "signal": "dependency_scope"
+        },
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "source_import"
+        },
+        {
+          "points": 0,
+          "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+          "signal": "kev_listed"
+        },
+        {
+          "points": 0,
+          "reason": "EPSS probability is unknown; no adjustment.",
+          "signal": "epss_probability"
+        }
+      ],
+      "decision": "WARN",
+      "finding_id": "v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de",
+      "position": 2,
+      "raw_score": 40,
+      "reasons": [
+        {
+          "code": "WEIGHTED_SCORE",
+          "message": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result."
+        },
+        {
+          "code": "UNKNOWN_CONTEXT",
+          "message": "Applicable context is incomplete; at least WARN is required."
+        }
+      ],
+      "score": 40,
+      "severity": "MEDIUM",
+      "source": {
+        "column_number": null,
+        "file_path": "requirements.txt",
+        "line_number": null,
+        "message": "Dependency finding. Review the advisory and affected package.",
+        "metadata": {},
+        "occurrence_index": null,
+        "package_ecosystem": "PyPI",
+        "package_name": "requests",
+        "package_version": "2.19.0",
+        "rule_id": "GHSA-j8r2-6x86-q33q",
+        "scanner": "osv-scanner",
+        "vulnerability_ids": [
+          "CVE-2023-32681",
+          "GHSA-j8r2-6x86-q33q",
+          "PYSEC-2023-74"
+        ]
+      },
+      "unknown_evidence": [
+        "dependency_role",
+        "dependency_scope",
+        "source_import",
+        "kev_listed",
+        "epss_probability"
+      ]
+    },
+    {
+      "base_score": 70,
+      "category": "dependency",
+      "context": {
+        "dependency_role": {
+          "reason": "MISSING_EVIDENCE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "dependency_scope": {
+          "reason": "MISSING_EVIDENCE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "exploitation": {
+          "cves": [
+            {
+              "cve": "CVE-2018-18074",
+              "epss_percentile": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "epss_probability": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "kev_listed": {
+                "reason": "NO_KEV_EVIDENCE",
+                "state": "UNKNOWN",
+                "value": null
+              }
+            }
+          ],
+          "epss_state": "UNKNOWN",
+          "kev_listed": {
+            "reason": "NO_KEV_EVIDENCE",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        },
+        "finding_id": "v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684",
+        "secret_location": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "source_import": {
+          "reason": "NO_SOURCE_SCOPE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "unpinned_actions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "write_permissions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        }
+      },
+      "contributions": [
+        {
+          "points": 0,
+          "reason": "Dependency relationship is unknown; no adjustment.",
+          "signal": "dependency_role"
+        },
+        {
+          "points": 0,
+          "reason": "Dependency scope is unknown; no discount.",
+          "signal": "dependency_scope"
+        },
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "source_import"
+        },
+        {
+          "points": 0,
+          "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+          "signal": "kev_listed"
+        },
+        {
+          "points": 0,
+          "reason": "EPSS probability is unknown; no adjustment.",
+          "signal": "epss_probability"
+        }
+      ],
+      "decision": "BLOCK",
+      "finding_id": "v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684",
+      "position": 3,
+      "raw_score": 70,
+      "reasons": [
+        {
+          "code": "WEIGHTED_SCORE",
+          "message": "Weighted score 70 from base 70 and context adjustments. Fixed safety and uncertainty rules can override the weighted result."
+        },
+        {
+          "code": "UNKNOWN_CONTEXT",
+          "message": "Applicable context is incomplete; at least WARN is required."
+        }
+      ],
+      "score": 70,
+      "severity": "HIGH",
+      "source": {
+        "column_number": null,
+        "file_path": "requirements.txt",
+        "line_number": null,
+        "message": "Dependency finding. Review the advisory and affected package.",
+        "metadata": {},
+        "occurrence_index": null,
+        "package_ecosystem": "PyPI",
+        "package_name": "requests",
+        "package_version": "2.19.0",
+        "rule_id": "GHSA-x84v-xcm2-53pg",
+        "scanner": "osv-scanner",
+        "vulnerability_ids": [
+          "CVE-2018-18074",
+          "GHSA-x84v-xcm2-53pg",
+          "PYSEC-2018-28"
+        ]
+      },
+      "unknown_evidence": [
+        "dependency_role",
+        "dependency_scope",
+        "source_import",
+        "kev_listed",
+        "epss_probability"
+      ]
+    },
+    {
+      "base_score": 40,
+      "category": "dependency",
+      "context": {
+        "dependency_role": {
+          "reason": "MISSING_EVIDENCE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "dependency_scope": {
+          "reason": "MISSING_EVIDENCE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "exploitation": {
+          "cves": [
+            {
+              "cve": "CVE-2026-25645",
+              "epss_percentile": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "epss_probability": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "kev_listed": {
+                "reason": "NO_KEV_EVIDENCE",
+                "state": "UNKNOWN",
+                "value": null
+              }
+            }
+          ],
+          "epss_state": "UNKNOWN",
+          "kev_listed": {
+            "reason": "NO_KEV_EVIDENCE",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        },
+        "finding_id": "v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e",
+        "secret_location": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "source_import": {
+          "reason": "NO_SOURCE_SCOPE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "unpinned_actions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "write_permissions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        }
+      },
+      "contributions": [
+        {
+          "points": 0,
+          "reason": "Dependency relationship is unknown; no adjustment.",
+          "signal": "dependency_role"
+        },
+        {
+          "points": 0,
+          "reason": "Dependency scope is unknown; no discount.",
+          "signal": "dependency_scope"
+        },
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "source_import"
+        },
+        {
+          "points": 0,
+          "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+          "signal": "kev_listed"
+        },
+        {
+          "points": 0,
+          "reason": "EPSS probability is unknown; no adjustment.",
+          "signal": "epss_probability"
+        }
+      ],
+      "decision": "WARN",
+      "finding_id": "v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e",
+      "position": 4,
+      "raw_score": 40,
+      "reasons": [
+        {
+          "code": "WEIGHTED_SCORE",
+          "message": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result."
+        },
+        {
+          "code": "UNKNOWN_CONTEXT",
+          "message": "Applicable context is incomplete; at least WARN is required."
+        }
+      ],
+      "score": 40,
+      "severity": "MEDIUM",
+      "source": {
+        "column_number": null,
+        "file_path": "requirements.txt",
+        "line_number": null,
+        "message": "Dependency finding. Review the advisory and affected package.",
+        "metadata": {},
+        "occurrence_index": null,
+        "package_ecosystem": "PyPI",
+        "package_name": "requests",
+        "package_version": "2.19.0",
+        "rule_id": "GHSA-gc5v-m9x4-r6x2",
+        "scanner": "osv-scanner",
+        "vulnerability_ids": [
+          "CVE-2026-25645",
+          "GHSA-gc5v-m9x4-r6x2",
+          "PYSEC-2026-2275"
+        ]
+      },
+      "unknown_evidence": [
+        "dependency_role",
+        "dependency_scope",
+        "source_import",
+        "kev_listed",
+        "epss_probability"
+      ]
+    },
+    {
+      "base_score": 40,
+      "category": "dependency",
+      "context": {
+        "dependency_role": {
+          "reason": "MISSING_EVIDENCE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "dependency_scope": {
+          "reason": "MISSING_EVIDENCE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "exploitation": {
+          "cves": [
+            {
+              "cve": "CVE-2024-35195",
+              "epss_percentile": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "epss_probability": {
+                "reason": "NO_EPSS_SCORE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "kev_listed": {
+                "reason": "NO_KEV_EVIDENCE",
+                "state": "UNKNOWN",
+                "value": null
+              }
+            }
+          ],
+          "epss_state": "UNKNOWN",
+          "kev_listed": {
+            "reason": "NO_KEV_EVIDENCE",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        },
+        "finding_id": "v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4",
+        "secret_location": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "source_import": {
+          "reason": "NO_SOURCE_SCOPE",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "unpinned_actions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "write_permissions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        }
+      },
+      "contributions": [
+        {
+          "points": 0,
+          "reason": "Dependency relationship is unknown; no adjustment.",
+          "signal": "dependency_role"
+        },
+        {
+          "points": 0,
+          "reason": "Dependency scope is unknown; no discount.",
+          "signal": "dependency_scope"
+        },
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "source_import"
+        },
+        {
+          "points": 0,
+          "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+          "signal": "kev_listed"
+        },
+        {
+          "points": 0,
+          "reason": "EPSS probability is unknown; no adjustment.",
+          "signal": "epss_probability"
+        }
+      ],
+      "decision": "WARN",
+      "finding_id": "v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4",
+      "position": 5,
+      "raw_score": 40,
+      "reasons": [
+        {
+          "code": "WEIGHTED_SCORE",
+          "message": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result."
+        },
+        {
+          "code": "UNKNOWN_CONTEXT",
+          "message": "Applicable context is incomplete; at least WARN is required."
+        }
+      ],
+      "score": 40,
+      "severity": "MEDIUM",
+      "source": {
+        "column_number": null,
+        "file_path": "requirements.txt",
+        "line_number": null,
+        "message": "Dependency finding. Review the advisory and affected package.",
+        "metadata": {},
+        "occurrence_index": null,
+        "package_ecosystem": "PyPI",
+        "package_name": "requests",
+        "package_version": "2.19.0",
+        "rule_id": "GHSA-9wx4-h78v-vm56",
+        "scanner": "osv-scanner",
+        "vulnerability_ids": [
+          "CVE-2024-35195",
+          "GHSA-9wx4-h78v-vm56",
+          "PYSEC-2026-1873"
+        ]
+      },
+      "unknown_evidence": [
+        "dependency_role",
+        "dependency_scope",
+        "source_import",
+        "kev_listed",
+        "epss_probability"
+      ]
+    },
+    {
+      "base_score": 40,
+      "category": "secret",
+      "context": {
+        "dependency_role": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "dependency_scope": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "exploitation": {
+          "cves": [],
+          "epss_state": "NOT_APPLICABLE",
+          "kev_listed": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        },
+        "finding_id": "v1:d437e9ad6cf3edc3e53b43d8069450782e4dc610e12f6cee53554bda733a5286",
+        "secret_location": {
+          "reason": "UNCLASSIFIED_PATH",
+          "state": "UNKNOWN",
+          "value": null
+        },
+        "source_import": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "unpinned_actions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          },
+          "write_permissions": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        }
+      },
+      "contributions": [
+        {
+          "points": 0,
+          "reason": "Secret location is unknown; no exemption.",
+          "signal": "secret_location"
+        }
+      ],
+      "decision": "WARN",
+      "finding_id": "v1:d437e9ad6cf3edc3e53b43d8069450782e4dc610e12f6cee53554bda733a5286",
+      "position": 6,
+      "raw_score": 40,
+      "reasons": [
+        {
+          "code": "WEIGHTED_SCORE",
+          "message": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result."
+        },
+        {
+          "code": "SECRET_REVIEW",
+          "message": "A reported secret needs review even outside known application paths."
+        },
+        {
+          "code": "UNKNOWN_SEVERITY",
+          "message": "Unknown scanner severity requires at least WARN."
+        },
+        {
+          "code": "UNKNOWN_CONTEXT",
+          "message": "Applicable context is incomplete; at least WARN is required."
+        }
+      ],
+      "score": 40,
+      "severity": "UNKNOWN",
+      "source": {
+        "column_number": 1,
+        "file_path": "example.txt",
+        "line_number": 1,
+        "message": "Potential secret detected; the credential itself is not retained.",
+        "metadata": {
+          "end_column": 28,
+          "end_line": 1
+        },
+        "occurrence_index": null,
+        "package_ecosystem": null,
+        "package_name": null,
+        "package_version": null,
+        "rule_id": "opensecgate-synthetic-marker",
+        "scanner": "gitleaks",
+        "vulnerability_ids": []
+      },
+      "unknown_evidence": [
+        "secret_location"
+      ]
+    },
+    {
+      "base_score": 40,
+      "category": "workflow",
+      "context": {
+        "dependency_role": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "dependency_scope": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "exploitation": {
+          "cves": [],
+          "epss_state": "NOT_APPLICABLE",
+          "kev_listed": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        },
+        "finding_id": "v1:7cc8c687f7efd3f52efbc7ebbac2adeaa905161fedb3a0df23a0ab63915b0d29",
+        "secret_location": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "source_import": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          },
+          "unpinned_actions": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          },
+          "write_permissions": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        }
+      },
+      "contributions": [
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "workflow_write_permissions"
+        },
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "workflow_risky_triggers"
+        },
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "workflow_unpinned_actions"
+        }
+      ],
+      "decision": "WARN",
+      "finding_id": "v1:7cc8c687f7efd3f52efbc7ebbac2adeaa905161fedb3a0df23a0ab63915b0d29",
+      "position": 7,
+      "raw_score": 40,
+      "reasons": [
+        {
+          "code": "WEIGHTED_SCORE",
+          "message": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result."
+        },
+        {
+          "code": "UNKNOWN_CONTEXT",
+          "message": "Applicable context is incomplete; at least WARN is required."
+        }
+      ],
+      "score": 40,
+      "severity": "MEDIUM",
+      "source": {
+        "column_number": 3,
+        "file_path": ".github/workflows/synthetic.yml",
+        "line_number": 4,
+        "message": "Workflow finding. Review the rule and reported workflow location.",
+        "metadata": {
+          "end_column": 1,
+          "end_line": 8
+        },
+        "occurrence_index": null,
+        "package_ecosystem": null,
+        "package_name": null,
+        "package_version": null,
+        "rule_id": "excessive-permissions",
+        "scanner": "zizmor",
+        "vulnerability_ids": []
+      },
+      "unknown_evidence": [
+        "workflow_write_permissions",
+        "workflow_risky_triggers",
+        "workflow_unpinned_actions"
+      ]
+    },
+    {
+      "base_score": 70,
+      "category": "workflow",
+      "context": {
+        "dependency_role": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "dependency_scope": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "exploitation": {
+          "cves": [],
+          "epss_state": "NOT_APPLICABLE",
+          "kev_listed": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        },
+        "finding_id": "v1:8bbd46b976b05ee752a003b57aefedbaac3e08d5517a0ff63685daa492d796df",
+        "secret_location": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "source_import": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          },
+          "unpinned_actions": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          },
+          "write_permissions": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        }
+      },
+      "contributions": [
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "workflow_write_permissions"
+        },
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "workflow_risky_triggers"
+        },
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "workflow_unpinned_actions"
+        }
+      ],
+      "decision": "BLOCK",
+      "finding_id": "v1:8bbd46b976b05ee752a003b57aefedbaac3e08d5517a0ff63685daa492d796df",
+      "position": 8,
+      "raw_score": 70,
+      "reasons": [
+        {
+          "code": "WEIGHTED_SCORE",
+          "message": "Weighted score 70 from base 70 and context adjustments. Fixed safety and uncertainty rules can override the weighted result."
+        },
+        {
+          "code": "UNKNOWN_CONTEXT",
+          "message": "Applicable context is incomplete; at least WARN is required."
+        }
+      ],
+      "score": 70,
+      "severity": "HIGH",
+      "source": {
+        "column_number": 15,
+        "file_path": ".github/workflows/synthetic.yml",
+        "line_number": 7,
+        "message": "Workflow finding. Review the rule and reported workflow location.",
+        "metadata": {
+          "end_column": 34,
+          "end_line": 7
+        },
+        "occurrence_index": null,
+        "package_ecosystem": null,
+        "package_name": null,
+        "package_version": null,
+        "rule_id": "unpinned-uses",
+        "scanner": "zizmor",
+        "vulnerability_ids": []
+      },
+      "unknown_evidence": [
+        "workflow_write_permissions",
+        "workflow_risky_triggers",
+        "workflow_unpinned_actions"
+      ]
+    },
+    {
+      "base_score": 40,
+      "category": "workflow",
+      "context": {
+        "dependency_role": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "dependency_scope": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "exploitation": {
+          "cves": [],
+          "epss_state": "NOT_APPLICABLE",
+          "kev_listed": {
+            "reason": "CATEGORY_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE",
+            "value": null
+          }
+        },
+        "finding_id": "v1:e2bd66055e99cba9e89ad989ec30d09660b4b3f6f83ff1c00bdcf51e62f55904",
+        "secret_location": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "source_import": {
+          "reason": "CATEGORY_NOT_APPLICABLE",
+          "state": "NOT_APPLICABLE",
+          "value": null
+        },
+        "workflow_privilege": {
+          "risky_triggers": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          },
+          "unpinned_actions": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          },
+          "write_permissions": {
+            "reason": "MISSING_SOURCE",
+            "state": "UNKNOWN",
+            "value": null
+          }
+        }
+      },
+      "contributions": [
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "workflow_write_permissions"
+        },
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "workflow_risky_triggers"
+        },
+        {
+          "points": 0,
+          "reason": "Applicable evidence is unknown; no adjustment.",
+          "signal": "workflow_unpinned_actions"
+        }
+      ],
+      "decision": "WARN",
+      "finding_id": "v1:e2bd66055e99cba9e89ad989ec30d09660b4b3f6f83ff1c00bdcf51e62f55904",
+      "position": 9,
+      "raw_score": 40,
+      "reasons": [
+        {
+          "code": "WEIGHTED_SCORE",
+          "message": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result."
+        },
+        {
+          "code": "UNKNOWN_CONTEXT",
+          "message": "Applicable context is incomplete; at least WARN is required."
+        }
+      ],
+      "score": 40,
+      "severity": "MEDIUM",
+      "source": {
+        "column_number": 9,
+        "file_path": ".github/workflows/synthetic.yml",
+        "line_number": 7,
+        "message": "Workflow finding. Review the rule and reported workflow location.",
+        "metadata": {
+          "end_column": 1,
+          "end_line": 8
+        },
+        "occurrence_index": null,
+        "package_ecosystem": null,
+        "package_name": null,
+        "package_version": null,
+        "rule_id": "artipacked",
+        "scanner": "zizmor",
+        "vulnerability_ids": []
+      },
+      "unknown_evidence": [
+        "workflow_write_permissions",
+        "workflow_risky_triggers",
+        "workflow_unpinned_actions"
+      ]
+    }
+  ],
+  "input_valid": true,
+  "is_clean": false,
+  "policy_digest": "42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338",
+  "reasons": [
+    {
+      "code": "FINDING_BLOCK",
+      "message": "Highest finding decision is BLOCK."
+    }
+  ],
+  "scan_is_clean": false,
+  "scan_status": "SUCCESS",
+  "scans": [
+    {
+      "diagnostic": null,
+      "exit_code": 0,
+      "finding_count": 1,
+      "finding_indexes": [
+        0
+      ],
+      "scanner": "semgrep",
+      "status": "SUCCESS",
+      "version": "1.190.0"
+    },
+    {
+      "diagnostic": null,
+      "exit_code": 1,
+      "finding_count": 5,
+      "finding_indexes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "scanner": "osv-scanner",
+      "status": "SUCCESS",
+      "version": "2.8.1"
+    },
+    {
+      "diagnostic": null,
+      "exit_code": 23,
+      "finding_count": 1,
+      "finding_indexes": [
+        6
+      ],
+      "scanner": "gitleaks",
+      "status": "SUCCESS",
+      "version": "8.30.1"
+    },
+    {
+      "diagnostic": null,
+      "exit_code": 14,
+      "finding_count": 3,
+      "finding_indexes": [
+        7,
+        8,
+        9
+      ],
+      "scanner": "zizmor",
+      "status": "SUCCESS",
+      "version": "1.33.1"
+    }
+  ],
+  "schema_version": 1,
+  "snapshots": {
+    "epss": {
+      "date": null,
+      "status": "MISSING",
+      "version": null
+    },
+    "kev": {
+      "date": null,
+      "status": "MISSING",
+      "version": null
+    }
+  },
+  "source_details_included": true
+}

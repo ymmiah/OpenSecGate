@@ -1,0 +1,18 @@
+OpenSecGate security gate report
+Decision: PASS
+All four scanner sources reported no findings in the supplied scope.
+Scan status: SUCCESS
+Evaluated findings: 0 (PASS 0, WARN 0, BLOCK 0)
+Policy SHA-256: 42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338
+Evidence date: 2026-12-29
+
+Decision reasons
+- All four scanner sources reported successful runs with no findings.
+
+Scanner status
+- semgrep 1.190.0: SUCCESS. No reported diagnostic.
+- osv-scanner 2.8.1: SUCCESS. No reported diagnostic.
+- gitleaks 8.30.1: SUCCESS. No reported diagnostic.
+- zizmor 1.33.1: SUCCESS. No reported diagnostic.
+
+A result applies to the supplied scanner evidence and stated context. It is not proof that code is secure or a finding is exploitable.

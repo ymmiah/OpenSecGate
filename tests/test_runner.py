@@ -541,3 +541,64 @@ def test_semgrep_install_provenance_and_record_integrity(tmp_path):
     core.write_bytes(b"tampered core")
     with pytest.raises(runner._ExecutionError, match="INTEGRITY_UNVERIFIED"):
         _verify_semgrep_install(launcher, pin)
+
+
+@pytest.mark.parametrize("online", [False, True])
+def test_online_proxy_transport_is_osv_only_and_does_not_inherit_keys(
+    controlled, tmp_path, monkeypatch, online
+):
+    target, options = controlled
+    _fake_scans(monkeypatch)
+    proxy = "http://approved-proxy.example.invalid:8080"
+    ca = tmp_path / "trusted-ca.pem"
+    ca.write_text("synthetic local CA path")
+    monkeypatch.setenv("HTTP_PROXY", proxy)
+    monkeypatch.setenv("HTTPS_PROXY", proxy)
+    monkeypatch.setenv("NO_PROXY", "localhost,127.0.0.1")
+    monkeypatch.setenv("SSL_CERT_FILE", str(ca))
+    monkeypatch.delenv("SSL_CERT_DIR", raising=False)
+    monkeypatch.setenv("GITHUB_TOKEN", "synthetic-never-inherit")
+    monkeypatch.setenv("OSV_API_KEY", "synthetic-never-inherit")
+    observed = {}
+    fake_scan = runner._scan
+
+    def scan(scanner, executable, **kwargs):
+        observed[scanner] = dict(kwargs["env"])
+        return fake_scan(scanner, executable, **kwargs)
+
+    monkeypatch.setattr(runner, "_scan", scan)
+    result = run_scanners(target, **options, allow_osv_network=online)
+    assert result.report.status is ScanStatus.SUCCESS
+    for scanner, env in observed.items():
+        assert "GITHUB_TOKEN" not in env and "OSV_API_KEY" not in env
+        if scanner == Scanner.OSV and online:
+            assert env["HTTP_PROXY"] == env["HTTPS_PROXY"] == proxy
+            assert env["SSL_CERT_FILE"] == str(ca)
+            assert env["NO_PROXY"] == "localhost,127.0.0.1"
+        else:
+            assert not {"HTTP_PROXY", "HTTPS_PROXY", "SSL_CERT_FILE", "NO_PROXY"} & set(env)
+    assert proxy not in json.dumps(result.to_dict())
+
+
+@pytest.mark.parametrize(
+    "proxy",
+    [
+        "http://name:password@proxy.example.invalid:8080",
+        "http://proxy.example.invalid/?credential=x",
+        "http://proxy.example.invalid/#secret",
+        "file:///private",
+        "http://proxy.example.invalid:99999",
+        "http://proxy.example.invalid:8080\nextra",
+    ],
+)
+def test_unsupported_proxy_cannot_be_passed_to_osv(controlled, monkeypatch, proxy):
+    target, options = controlled
+    _fake_scans(monkeypatch)
+    monkeypatch.setenv("HTTPS_PROXY", proxy)
+    result = run_scanners(target, **options, allow_osv_network=True)
+    row = next(x for x in result.records if x.scanner == Scanner.OSV)
+    assert row.status == "FAILED"
+    assert row.reason == "NETWORK_CONFIGURATION_INVALID"
+    assert result.report.status == ScanStatus.PARTIAL
+    assert _gate(result.report).decision == Decision.BLOCK
+    assert proxy not in json.dumps(result.to_dict())

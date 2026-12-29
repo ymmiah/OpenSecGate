@@ -22,6 +22,7 @@ import tempfile
 import tomllib
 from dataclasses import dataclass, replace
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -642,6 +643,54 @@ def _isolated_environment(root):
     return env
 
 
+def _osv_network_environment(env, target):
+    """Use the operator's existing standard HTTP/TLS transport only for online OSV.
+
+    No credential-bearing proxy URL, arbitrary inherited API key, or target
+    configuration is accepted. Do not change a configured proxy or bypass it.
+    """
+    result = dict(env)
+    try:
+        for name in ("HTTP_PROXY", "HTTPS_PROXY"):
+            value = os.environ.get(name) or os.environ.get(name.lower())
+            if not value:
+                continue
+            if len(value) > 2048 or any(ord(c) < 33 or ord(c) == 127 for c in value):
+                raise ValueError
+            parsed = urlsplit(value)
+            if (
+                parsed.scheme not in ("http", "https")
+                or not parsed.hostname
+                or parsed.username is not None
+                or parsed.password is not None
+                or parsed.query
+                or parsed.fragment
+                or parsed.path not in ("", "/")
+                or (parsed.port is not None and not 1 <= parsed.port <= 65535)
+            ):
+                raise ValueError
+            result[name] = value
+        no_proxy = os.environ.get("NO_PROXY") or os.environ.get("no_proxy")
+        if no_proxy:
+            if len(no_proxy) > 4096 or re.fullmatch(r"[A-Za-z0-9.,:*_/%\[\] -]+", no_proxy) is None:
+                raise ValueError
+            result["NO_PROXY"] = no_proxy
+        for name in ("SSL_CERT_FILE", "SSL_CERT_DIR"):
+            value = os.environ.get(name)
+            if value:
+                path = _path(value)
+                if (
+                    not Path(value).is_absolute()
+                    or path.is_relative_to(target)
+                    or (not path.is_file() if name == "SSL_CERT_FILE" else not path.is_dir())
+                ):
+                    raise ValueError
+                result[name] = str(path)
+    except (OSError, ValueError, TypeError):
+        raise _ExecutionError("NETWORK_CONFIGURATION_INVALID") from None
+    return result
+
+
 # A small fixed trusted launcher applies resource limits before exec. It avoids
 # preexec_fn (unsafe in threaded Python callers), shell parsing and target code.
 _LIMIT_LAUNCHER = (
@@ -1022,12 +1071,17 @@ def run_scanners(
                     scanner, executable, pin, env=env, work=work, timeout=min(30, timeout_seconds)
                 )
                 verified = True
+                scan_env = (
+                    _osv_network_environment(env, target)
+                    if scanner == Scanner.OSV and allow_osv_network
+                    else env
+                )
                 code, report, covered = _scan(
                     scanner,
                     executable,
                     root=scan_root,
                     work=work,
-                    env=env,
+                    env=scan_env,
                     snapshot=snapshot,
                     timeout=timeout_seconds,
                     allow_network=allow_osv_network,

@@ -12,6 +12,8 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 > **Project status — 29 December 2026.** The four scanners and six context signals are merged. Stage 4 decision engine merged in [PR #18](https://github.com/ymmiah/OpenSecGate/pull/18), with [1,000 tests per Python version](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712695) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712631) passing on main. Required merge checks verified through [negative control PR #19](https://github.com/ymmiah/OpenSecGate/pull/19). Stage 5 adds the CLI, report formats and composite Action; [integration documentation](docs/STAGE_5_INTEGRATION.md) distinguishes stored replay and live scan limitations. Stage 6 is still untouched.
 
+**[New user guide](docs/USER_GUIDE.md)** — installation, first demonstration, reports and CI/CD usage.
+
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
 ## Development progress at a glance
@@ -31,7 +33,7 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Tests | 544 passed on the prior Stage 3 baseline. Stage 4 merged: 1,000 passed per Python version. Stage 5 candidate: 1,123 passed locally on each Python 3.11.18 and 3.15.3. [Stage 5 verification record](docs/evidence/stage-5-verification.json) · [Labelled screenshot evidence](docs/evidence/stage-5-screenshots/README.md) |
+| Tests | 544 passed on the prior Stage 3 baseline. Stage 4 merged: 1,000 passed per Python version. Stage 5 initial candidate: 1,123 passed each. Following authorised synthetic live OSV validation and transport correction: 1,131 passed locally on each Python 3.11.18 and 3.15.3. [Live verification](docs/evidence/stage-5-live-advisory/verification.json). [Stage 5 verification record](docs/evidence/stage-5-verification.json) · [Labelled screenshot evidence](docs/evidence/stage-5-screenshots/README.md) |
 | Development CI | [Initial PR #18 hosted run](https://github.com/ymmiah/OpenSecGate/actions/runs/52414574984): both Python jobs passed; see the acceptance review for final-head status |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; weekly runs verified from 14–28 December 2026 |

@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "gateDecision": "BLOCK",
+        "inputValid": true,
+        "isClean": false,
+        "policyDigest": "42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338",
+        "scanStatus": "SUCCESS"
+      },
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "example.py"
+                },
+                "region": {
+                  "endColumn": 24,
+                  "endLine": 1,
+                  "startColumn": 1,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result."
+          },
+          "properties": {
+            "category": "code",
+            "findingId": "v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2",
+            "gateDecision": "WARN",
+            "policyScore": 40,
+            "position": 0,
+            "scanner": "semgrep",
+            "scannerSeverity": "MEDIUM"
+          },
+          "ruleId": "semgrep:opensecgate-synthetic-print",
+          "ruleIndex": 6
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result. Applicable context is incomplete; at least WARN is required."
+          },
+          "properties": {
+            "category": "dependency",
+            "findingId": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+            "gateDecision": "WARN",
+            "package": "requests",
+            "packageVersion": "2.19.0",
+            "policyScore": 40,
+            "position": 1,
+            "scanner": "osv-scanner",
+            "scannerSeverity": "MEDIUM"
+          },
+          "ruleId": "osv-scanner:GHSA-9hjg-9r4m-mvj7",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result. Applicable context is incomplete; at least WARN is required."
+          },
+          "properties": {
+            "category": "dependency",
+            "findingId": "v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de",
+            "gateDecision": "WARN",
+            "package": "requests",
+            "packageVersion": "2.19.0",
+            "policyScore": 40,
+            "position": 2,
+            "scanner": "osv-scanner",
+            "scannerSeverity": "MEDIUM"
+          },
+          "ruleId": "osv-scanner:GHSA-j8r2-6x86-q33q",
+          "ruleIndex": 4
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Weighted score 70 from base 70 and context adjustments. Fixed safety and uncertainty rules can override the weighted result. Applicable context is incomplete; at least WARN is required."
+          },
+          "properties": {
+            "category": "dependency",
+            "findingId": "v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684",
+            "gateDecision": "BLOCK",
+            "package": "requests",
+            "packageVersion": "2.19.0",
+            "policyScore": 70,
+            "position": 3,
+            "scanner": "osv-scanner",
+            "scannerSeverity": "HIGH"
+          },
+          "ruleId": "osv-scanner:GHSA-x84v-xcm2-53pg",
+          "ruleIndex": 5
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result. Applicable context is incomplete; at least WARN is required."
+          },
+          "properties": {
+            "category": "dependency",
+            "findingId": "v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e",
+            "gateDecision": "WARN",
+            "package": "requests",
+            "packageVersion": "2.19.0",
+            "policyScore": 40,
+            "position": 4,
+            "scanner": "osv-scanner",
+            "scannerSeverity": "MEDIUM"
+          },
+          "ruleId": "osv-scanner:GHSA-gc5v-m9x4-r6x2",
+          "ruleIndex": 3
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result. Applicable context is incomplete; at least WARN is required."
+          },
+          "properties": {
+            "category": "dependency",
+            "findingId": "v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4",
+            "gateDecision": "WARN",
+            "package": "requests",
+            "packageVersion": "2.19.0",
+            "policyScore": 40,
+            "position": 5,
+            "scanner": "osv-scanner",
+            "scannerSeverity": "MEDIUM"
+          },
+          "ruleId": "osv-scanner:GHSA-9wx4-h78v-vm56",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "example.txt"
+                },
+                "region": {
+                  "endColumn": 28,
+                  "endLine": 1,
+                  "startColumn": 1,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result. A reported secret needs review even outside known application paths. Unknown scanner severity requires at least WARN. Applicable context is incomplete; at least WARN is required."
+          },
+          "properties": {
+            "category": "secret",
+            "findingId": "v1:d437e9ad6cf3edc3e53b43d8069450782e4dc610e12f6cee53554bda733a5286",
+            "gateDecision": "WARN",
+            "policyScore": 40,
+            "position": 6,
+            "scanner": "gitleaks",
+            "scannerSeverity": "UNKNOWN"
+          },
+          "ruleId": "gitleaks:opensecgate-synthetic-marker",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/synthetic.yml"
+                },
+                "region": {
+                  "endColumn": 1,
+                  "endLine": 8,
+                  "startColumn": 3,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result. Applicable context is incomplete; at least WARN is required."
+          },
+          "properties": {
+            "category": "workflow",
+            "findingId": "v1:7cc8c687f7efd3f52efbc7ebbac2adeaa905161fedb3a0df23a0ab63915b0d29",
+            "gateDecision": "WARN",
+            "policyScore": 40,
+            "position": 7,
+            "scanner": "zizmor",
+            "scannerSeverity": "MEDIUM"
+          },
+          "ruleId": "zizmor:excessive-permissions",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/synthetic.yml"
+                },
+                "region": {
+                  "endColumn": 34,
+                  "endLine": 7,
+                  "startColumn": 15,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Weighted score 70 from base 70 and context adjustments. Fixed safety and uncertainty rules can override the weighted result. Applicable context is incomplete; at least WARN is required."
+          },
+          "properties": {
+            "category": "workflow",
+            "findingId": "v1:8bbd46b976b05ee752a003b57aefedbaac3e08d5517a0ff63685daa492d796df",
+            "gateDecision": "BLOCK",
+            "policyScore": 70,
+            "position": 8,
+            "scanner": "zizmor",
+            "scannerSeverity": "HIGH"
+          },
+          "ruleId": "zizmor:unpinned-uses",
+          "ruleIndex": 9
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/synthetic.yml"
+                },
+                "region": {
+                  "endColumn": 1,
+                  "endLine": 8,
+                  "startColumn": 9,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result. Applicable context is incomplete; at least WARN is required."
+          },
+          "properties": {
+            "category": "workflow",
+            "findingId": "v1:e2bd66055e99cba9e89ad989ec30d09660b4b3f6f83ff1c00bdcf51e62f55904",
+            "gateDecision": "WARN",
+            "policyScore": 40,
+            "position": 9,
+            "scanner": "zizmor",
+            "scannerSeverity": "MEDIUM"
+          },
+          "ruleId": "zizmor:artipacked",
+          "ruleIndex": 7
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "OpenSecGate",
+          "rules": [
+            {
+              "id": "gitleaks:opensecgate-synthetic-marker",
+              "shortDescription": {
+                "text": "Normalised scanner finding"
+              }
+            },
+            {
+              "id": "osv-scanner:GHSA-9hjg-9r4m-mvj7",
+              "shortDescription": {
+                "text": "Normalised scanner finding"
+              }
+            },
+            {
+              "id": "osv-scanner:GHSA-9wx4-h78v-vm56",
+              "shortDescription": {
+                "text": "Normalised scanner finding"
+              }
+            },
+            {
+              "id": "osv-scanner:GHSA-gc5v-m9x4-r6x2",
+              "shortDescription": {
+                "text": "Normalised scanner finding"
+              }
+            },
+            {
+              "id": "osv-scanner:GHSA-j8r2-6x86-q33q",
+              "shortDescription": {
+                "text": "Normalised scanner finding"
+              }
+            },
+            {
+              "id": "osv-scanner:GHSA-x84v-xcm2-53pg",
+              "shortDescription": {
+                "text": "Normalised scanner finding"
+              }
+            },
+            {
+              "id": "semgrep:opensecgate-synthetic-print",
+              "shortDescription": {
+                "text": "Normalised scanner finding"
+              }
+            },
+            {
+              "id": "zizmor:artipacked",
+              "shortDescription": {
+                "text": "Normalised scanner finding"
+              }
+            },
+            {
+              "id": "zizmor:excessive-permissions",
+              "shortDescription": {
+                "text": "Normalised scanner finding"
+              }
+            },
+            {
+              "id": "zizmor:unpinned-uses",
+              "shortDescription": {
+                "text": "Normalised scanner finding"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

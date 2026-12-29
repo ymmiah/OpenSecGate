@@ -1,0 +1,56 @@
+{
+  "context": {
+    "files": [],
+    "source_revision_verified": false,
+    "supplied": false
+  },
+  "execution": {
+    "file_count": 4,
+    "git_metadata_excluded": true,
+    "gitleaks_config_sha256": "891073c3e37cf5bfb911b2868f7092abb1499476780483a9885c3d4019ed9d8f",
+    "osv_network": true,
+    "rules_sha256": "50f9cd9a8b6c7bda4478de7e5468dbbecf57c0475057817f5aaed39fbede49c9",
+    "scanners": [
+      {
+        "exit_code": 0,
+        "expected_version": "1.190.0",
+        "reason": "SCAN_REPORTED",
+        "scanner": "semgrep",
+        "status": "SUCCESS",
+        "target_count": 1,
+        "version_verified": true
+      },
+      {
+        "exit_code": 1,
+        "expected_version": "2.8.1",
+        "reason": "SCAN_REPORTED",
+        "scanner": "osv-scanner",
+        "status": "SUCCESS",
+        "target_count": 1,
+        "version_verified": true
+      },
+      {
+        "exit_code": 23,
+        "expected_version": "8.30.1",
+        "reason": "SCAN_REPORTED",
+        "scanner": "gitleaks",
+        "status": "SUCCESS",
+        "target_count": 4,
+        "version_verified": true
+      },
+      {
+        "exit_code": 14,
+        "expected_version": "1.33.1",
+        "reason": "SCAN_REPORTED",
+        "scanner": "zizmor",
+        "status": "SUCCESS",
+        "target_count": 1,
+        "version_verified": true
+      }
+    ],
+    "schema_version": 1,
+    "snapshot_sha256": "a0b3d15cb149e9ae557382dffe05b5c1a3bf236c36611613abcf237cd9da4510",
+    "total_bytes": 207
+  },
+  "mode": "local_static_scan"
+}

@@ -6,7 +6,7 @@ Stage 5 wheel on the exact candidate tree
 `781213a6f28d8aa3b7a247eaf23ee9ca98f4cf21`
 ([PR #20](https://github.com/ymmiah/OpenSecGate/pull/20), initial head
 `3213b8684f3c52c7f5bd723fe0d4164adf522014`).
-The six HTML pages were rendered in isolated Microsoft Edge 159.0.4402.78
+The first six HTML pages were rendered in isolated Microsoft Edge 159.0.4402.78
 on a Windows computer; all PNGs are 1600 × 1200. No browser account profile,
 real project data or live external target was used. Large reports are initial
 viewport captures, not full-scroll images.
@@ -14,7 +14,7 @@ viewport captures, not full-scroll images.
 Each caption identifies the evidence mode explicitly. The first four
 reports are **saved report replays**; screenshot 05 is the actual **offline
 static scan**. Screenshot 06 renders directly captured command output.
-The screenshot evidence does not imply complete live scanner coverage.
+The two subsequent screenshots (07–08) demonstrate complete scans within the supported synthetic fixture scope, not universal scanner coverage.
 
 ## 01 — PASS (saved-report replay)
 
@@ -51,6 +51,28 @@ Semgrep, Gitleaks and zizmor succeeded; OSV failed because no reviewed local dat
 Actual console results from the installed wheel, rendered as an HTML transcript. Local private path arguments omitted. This is not a native terminal screenshot.
 
 ![06 — Executed CLI output transcript](06-executed-CLI-transcript-render.png)
+
+## 07 — Actual live clean static scan: PASS
+
+After explicit user approval and the narrowly scoped OSV transport correction,
+the separate `packaging==26.4` synthetic test produced zero findings, all four
+scanner statuses SUCCESS and exit 0. This actual live result is distinct from
+screenshot 01, which uses saved reports.
+
+![07 — Actual live clean scan, PASS](07-actual-live-clean-PASS.png)
+
+## 08 — Actual live positive static scan: BLOCK
+
+The `requests==2.19.0` synthetic project produced ten findings (two BLOCK,
+eight WARN), all four scanner statuses SUCCESS and exit 2. This is a
+successful scan with a blocked policy outcome, not a failed scan. Initial
+viewport.
+
+![08 — Actual live positive scan, BLOCK](08-actual-live-positive-BLOCK.png)
+
+These two additional captures were produced in the same isolated Edge setup;
+see [the full live verification and result files](../stage-5-live-advisory/verification.json).
+No package was installed or target code executed. Advisory data is time-dependent.
 
 ## Hosted CI and branch-protection evidence
 

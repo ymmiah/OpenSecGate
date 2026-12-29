@@ -1,0 +1,12 @@
+{
+  "decision": "PASS",
+  "files": {
+    "decision.json": "33f9e5631d2de8c8a24e3c014d4e87275b007f5b87f63de3b05a55f9c53bb2f1",
+    "provenance.json": "1b81159fec4f9be15ef4e37234772a37af31e7a83779fb1c2282a4e08f4a82be",
+    "report.html": "759f7d0b3947da0860d5ec6998b418d2dfe2e3a070c9c7623f93a938e38e6353",
+    "report.sarif": "bd3c1cd2f4452d0b97bd461493c8f89e5ba33a35dca5a55d46c3540e17e114e6",
+    "report.txt": "f866de8144f133972c46bc9910e44d9590a27e88c40cf4db33a0c9acfb0b0fd4",
+    "summary.md": "20de0314bf00b936c77fcb3e59b3ce5085e0d63815c748ee7cc2f5b37bfb1d8b"
+  },
+  "schema_version": 1
+}

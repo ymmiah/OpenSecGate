@@ -129,9 +129,10 @@ zizmor report actual results, but OSV failure means the scan is incomplete.
 No dependency metadata is sent by the new Stage 5 offline demonstration.
 The optional `--allow-osv-network` flag is explicit permission for OSV's
 public advisory query; use only approved non-sensitive dependency information.
-It does not permit resolving or building dependencies. Actual online
-execution via the new Stage 5 runner has not been verified; the earlier
-separate scanner-readiness workflow is not evidence of this runner's coverage.
+It does not permit resolving or building dependencies. Actual online Stage 5 runner execution was separately verified on 29 December
+using only the explicitly approved synthetic package identifiers; see the
+[live advisory verification](evidence/stage-5-live-advisory/verification.json).
+Offline remains the default and no private repository metadata was used.
 
 ### Context evidence
 
@@ -244,9 +245,10 @@ The 29 December demonstration used a disposable separate local Git consumer,
 not a published third-party consumer repository. Saved manifests demonstrate
 PASS, WARN and policy BLOCK; malformed evidence demonstrates error BLOCK.
 Actual local offline execution demonstrates honest failure when OSV's
-database is unavailable even if no other findings are returned. A complete
-live PASS with a reviewed OSV database or explicitly authorised online
-advisory lookup remains unverified in Stage 5.
+database is unavailable even if no other findings are returned. A complete live PASS and policy BLOCK were subsequently verified in the
+local Stage 5 runner using user-approved synthetic public package identifiers.
+The separate hosted consumer Action deliberately remains offline; no recurring
+online query was authorised.
 
 Branch protection requirement 1.1.12 was separately verified on GitHub:
 both Python checks are required with no administrator bypass and up-to-date
@@ -270,10 +272,29 @@ intentional local composite action acceptance), no MEDIUM or HIGH. See
 The new Stage 5 action acceptance workflow runs the saved evidence and actual
 offline synthetic scan in a separate local consumer on the hosted runner.
 External-repository installation against a reviewed published ref, a usable
-offline advisory database, optional SARIF upload, explicit licence decision
+offline advisory database (separate from the verified online test), optional SARIF upload, explicit licence decision
 and the assessed code-freeze tag are still outstanding. No universal scanner
 coverage or research performance is inferred.
 
 ## Labelled visual evidence
 
-See the [six genuine screenshot captures](evidence/stage-5-screenshots/README.md), each with its evidence mode, exit code and source revision.
+See the [eight genuine screenshot captures](evidence/stage-5-screenshots/README.md), each with its evidence mode, exit code and source revision.
+
+## Subsequent actual online scanner acceptance (29 December)
+
+With explicit permission for only synthetic public dependencies, the first
+online attempts failed OSV exit 127 because the runner omitted the operator's
+standard proxy/TLS transport. The gate blocked both scans. Transport settings
+are now validated and passed to OSV only on explicit online opt-in; credential-
+bearing proxy URLs and arbitrary keys are not inherited. The same two
+fixtures then completed all four scanners: `packaging==26.4` PASS (0 findings,
+exit 0), `requests==2.19.0` BLOCK (10 findings, exit 2). The Action's independent
+completion verifier accepted both actual live result sets in scan mode. See
+[full verification and normalised reports](evidence/stage-5-live-advisory/verification.json).
+No package was installed, no target code or workflow executed, no benchmark
+labels used and no external hosted consumer or live online hosted run claimed.
+Both normalised SARIF outputs passed the official schema. The full regression
+suite passed 1,131 tests on each exact Python version; prior replay digests
+remained byte-identical.
+
+For a first-time user, see the separate [new user guide](USER_GUIDE.md).

@@ -1,0 +1,162 @@
+OpenSecGate security gate report
+Decision: BLOCK
+The policy blocks the pipeline. Review the reasons and reported findings.
+Scan status: SUCCESS
+Evaluated findings: 10 (PASS 0, WARN 8, BLOCK 2)
+Policy SHA-256: 42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338
+Evidence date: 2026-12-29
+
+Decision reasons
+- Highest finding decision is BLOCK.
+
+Scanner status
+- semgrep 1.190.0: SUCCESS. No reported diagnostic.
+- osv-scanner 2.8.1: SUCCESS. No reported diagnostic.
+- gitleaks 8.30.1: SUCCESS. No reported diagnostic.
+- zizmor 1.33.1: SUCCESS. No reported diagnostic.
+
+Finding 1: WARN (MEDIUM scanner severity)
+Category: code | Score: 40/100 | ID: v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2
+Scanner: semgrep | Rule: opensecgate-synthetic-print
+Code finding. Review the rule and reported source location.
+Location: example.py:1:1
+- Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result.
+
+Finding 2: WARN (MEDIUM scanner severity)
+Category: dependency | Score: 40/100 | ID: v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7
+Scanner: osv-scanner | Rule: GHSA-9hjg-9r4m-mvj7
+Dependency finding. Review the advisory and affected package.
+Location: requirements.txt
+Package: requests (PyPI, 2.19.0)
+Advisories: CVE-2024-47081, GHSA-9hjg-9r4m-mvj7, PYSEC-2026-1872
+- Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result.
+- Applicable context is incomplete; at least WARN is required.
+Context adjustments:
+  Dependency relationship: +0. Dependency relationship is unknown; no adjustment.
+  Dependency environment: +0. Dependency scope is unknown; no discount.
+  Static import: +0. Applicable evidence is unknown; no adjustment.
+  Known exploitation (KEV): +0. KEV is a fixed safety rule, not a weighted adjustment.
+  EPSS probability: +0. EPSS probability is unknown; no adjustment.
+Unknown evidence: Dependency relationship, Dependency environment, Static import, Known exploitation (KEV), EPSS probability
+
+Finding 3: WARN (MEDIUM scanner severity)
+Category: dependency | Score: 40/100 | ID: v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de
+Scanner: osv-scanner | Rule: GHSA-j8r2-6x86-q33q
+Dependency finding. Review the advisory and affected package.
+Location: requirements.txt
+Package: requests (PyPI, 2.19.0)
+Advisories: CVE-2023-32681, GHSA-j8r2-6x86-q33q, PYSEC-2023-74
+- Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result.
+- Applicable context is incomplete; at least WARN is required.
+Context adjustments:
+  Dependency relationship: +0. Dependency relationship is unknown; no adjustment.
+  Dependency environment: +0. Dependency scope is unknown; no discount.
+  Static import: +0. Applicable evidence is unknown; no adjustment.
+  Known exploitation (KEV): +0. KEV is a fixed safety rule, not a weighted adjustment.
+  EPSS probability: +0. EPSS probability is unknown; no adjustment.
+Unknown evidence: Dependency relationship, Dependency environment, Static import, Known exploitation (KEV), EPSS probability
+
+Finding 4: BLOCK (HIGH scanner severity)
+Category: dependency | Score: 70/100 | ID: v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684
+Scanner: osv-scanner | Rule: GHSA-x84v-xcm2-53pg
+Dependency finding. Review the advisory and affected package.
+Location: requirements.txt
+Package: requests (PyPI, 2.19.0)
+Advisories: CVE-2018-18074, GHSA-x84v-xcm2-53pg, PYSEC-2018-28
+- Weighted score 70 from base 70 and context adjustments. Fixed safety and uncertainty rules can override the weighted result.
+- Applicable context is incomplete; at least WARN is required.
+Context adjustments:
+  Dependency relationship: +0. Dependency relationship is unknown; no adjustment.
+  Dependency environment: +0. Dependency scope is unknown; no discount.
+  Static import: +0. Applicable evidence is unknown; no adjustment.
+  Known exploitation (KEV): +0. KEV is a fixed safety rule, not a weighted adjustment.
+  EPSS probability: +0. EPSS probability is unknown; no adjustment.
+Unknown evidence: Dependency relationship, Dependency environment, Static import, Known exploitation (KEV), EPSS probability
+
+Finding 5: WARN (MEDIUM scanner severity)
+Category: dependency | Score: 40/100 | ID: v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e
+Scanner: osv-scanner | Rule: GHSA-gc5v-m9x4-r6x2
+Dependency finding. Review the advisory and affected package.
+Location: requirements.txt
+Package: requests (PyPI, 2.19.0)
+Advisories: CVE-2026-25645, GHSA-gc5v-m9x4-r6x2, PYSEC-2026-2275
+- Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result.
+- Applicable context is incomplete; at least WARN is required.
+Context adjustments:
+  Dependency relationship: +0. Dependency relationship is unknown; no adjustment.
+  Dependency environment: +0. Dependency scope is unknown; no discount.
+  Static import: +0. Applicable evidence is unknown; no adjustment.
+  Known exploitation (KEV): +0. KEV is a fixed safety rule, not a weighted adjustment.
+  EPSS probability: +0. EPSS probability is unknown; no adjustment.
+Unknown evidence: Dependency relationship, Dependency environment, Static import, Known exploitation (KEV), EPSS probability
+
+Finding 6: WARN (MEDIUM scanner severity)
+Category: dependency | Score: 40/100 | ID: v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4
+Scanner: osv-scanner | Rule: GHSA-9wx4-h78v-vm56
+Dependency finding. Review the advisory and affected package.
+Location: requirements.txt
+Package: requests (PyPI, 2.19.0)
+Advisories: CVE-2024-35195, GHSA-9wx4-h78v-vm56, PYSEC-2026-1873
+- Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result.
+- Applicable context is incomplete; at least WARN is required.
+Context adjustments:
+  Dependency relationship: +0. Dependency relationship is unknown; no adjustment.
+  Dependency environment: +0. Dependency scope is unknown; no discount.
+  Static import: +0. Applicable evidence is unknown; no adjustment.
+  Known exploitation (KEV): +0. KEV is a fixed safety rule, not a weighted adjustment.
+  EPSS probability: +0. EPSS probability is unknown; no adjustment.
+Unknown evidence: Dependency relationship, Dependency environment, Static import, Known exploitation (KEV), EPSS probability
+
+Finding 7: WARN (UNKNOWN scanner severity)
+Category: secret | Score: 40/100 | ID: v1:d437e9ad6cf3edc3e53b43d8069450782e4dc610e12f6cee53554bda733a5286
+Scanner: gitleaks | Rule: opensecgate-synthetic-marker
+Potential secret detected; the credential itself is not retained.
+Location: example.txt:1:1
+- Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result.
+- A reported secret needs review even outside known application paths.
+- Unknown scanner severity requires at least WARN.
+- Applicable context is incomplete; at least WARN is required.
+Context adjustments:
+  Secret location: +0. Secret location is unknown; no exemption.
+Unknown evidence: Secret location
+
+Finding 8: WARN (MEDIUM scanner severity)
+Category: workflow | Score: 40/100 | ID: v1:7cc8c687f7efd3f52efbc7ebbac2adeaa905161fedb3a0df23a0ab63915b0d29
+Scanner: zizmor | Rule: excessive-permissions
+Workflow finding. Review the rule and reported workflow location.
+Location: .github/workflows/synthetic.yml:4:3
+- Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result.
+- Applicable context is incomplete; at least WARN is required.
+Context adjustments:
+  Workflow write permissions: +0. Applicable evidence is unknown; no adjustment.
+  Risky workflow triggers: +0. Applicable evidence is unknown; no adjustment.
+  Unpinned action references: +0. Applicable evidence is unknown; no adjustment.
+Unknown evidence: Workflow write permissions, Risky workflow triggers, Unpinned action references
+
+Finding 9: BLOCK (HIGH scanner severity)
+Category: workflow | Score: 70/100 | ID: v1:8bbd46b976b05ee752a003b57aefedbaac3e08d5517a0ff63685daa492d796df
+Scanner: zizmor | Rule: unpinned-uses
+Workflow finding. Review the rule and reported workflow location.
+Location: .github/workflows/synthetic.yml:7:15
+- Weighted score 70 from base 70 and context adjustments. Fixed safety and uncertainty rules can override the weighted result.
+- Applicable context is incomplete; at least WARN is required.
+Context adjustments:
+  Workflow write permissions: +0. Applicable evidence is unknown; no adjustment.
+  Risky workflow triggers: +0. Applicable evidence is unknown; no adjustment.
+  Unpinned action references: +0. Applicable evidence is unknown; no adjustment.
+Unknown evidence: Workflow write permissions, Risky workflow triggers, Unpinned action references
+
+Finding 10: WARN (MEDIUM scanner severity)
+Category: workflow | Score: 40/100 | ID: v1:e2bd66055e99cba9e89ad989ec30d09660b4b3f6f83ff1c00bdcf51e62f55904
+Scanner: zizmor | Rule: artipacked
+Workflow finding. Review the rule and reported workflow location.
+Location: .github/workflows/synthetic.yml:7:9
+- Weighted score 40 from base 40 and context adjustments. Fixed safety and uncertainty rules can override the weighted result.
+- Applicable context is incomplete; at least WARN is required.
+Context adjustments:
+  Workflow write permissions: +0. Applicable evidence is unknown; no adjustment.
+  Risky workflow triggers: +0. Applicable evidence is unknown; no adjustment.
+  Unpinned action references: +0. Applicable evidence is unknown; no adjustment.
+Unknown evidence: Workflow write permissions, Risky workflow triggers, Unpinned action references
+
+A result applies to the supplied scanner evidence and stated context. It is not proof that code is secure or a finding is exploitable.
