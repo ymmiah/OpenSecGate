@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from scanner_tools import scanner_environment
+
 from opensecgate.adapters.osv import read_osv_json
 from opensecgate.models import ScanStatus
 
@@ -28,9 +30,10 @@ EXPECTED = {
 
 
 def run_smoke(executable, output):
+    env = scanner_environment()
     pin = json.loads((ROOT / "config/scanner-versions.json").read_text())["osv-scanner"]["version"]
     version = subprocess.run(
-        [str(executable), "--version"], text=True, capture_output=True, timeout=60, check=True,
+        [str(executable), "--version"], text=True, capture_output=True, timeout=60, check=True, env=env,
     )
     if f"osv-scanner version: {pin}" not in (version.stdout + version.stderr).splitlines():
         raise RuntimeError("OSV-Scanner executable does not match the pinned version")
@@ -47,7 +50,7 @@ def run_smoke(executable, output):
         with report.open("wb") as stream:
             result = subprocess.run(
                 [*command, "--lockfile", "requirements.txt", "--lockfile", "package-lock.json"],
-                cwd=root, stdout=stream, stderr=subprocess.PIPE, timeout=180, check=False,
+                cwd=root, stdout=stream, stderr=subprocess.PIPE, timeout=180, check=False, env=env,
             )
         outcome = read_osv_json(report, exit_code=result.returncode, repository_root=root)
         if result.returncode != 1 or outcome.status != ScanStatus.SUCCESS:
@@ -67,7 +70,7 @@ def run_smoke(executable, output):
         with failed_report.open("wb") as stream:
             failed_process = subprocess.run(
                 [*command, "--lockfile", "missing.txt"], cwd=root, stdout=stream,
-                stderr=subprocess.PIPE, timeout=60, check=False,
+                stderr=subprocess.PIPE, timeout=60, check=False, env=env,
             )
         failed = read_osv_json(failed_report, exit_code=failed_process.returncode,
                                repository_root=root)

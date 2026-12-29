@@ -2,10 +2,11 @@
 
 import argparse
 import json
-import os
 import subprocess
 import tempfile
 from pathlib import Path
+
+from scanner_tools import scanner_environment
 
 from opensecgate.adapters.semgrep import read_semgrep_sarif
 from opensecgate.models import ScanStatus, Severity
@@ -22,9 +23,8 @@ RULE = """rules:
 
 def run_smoke(executable, output):
     pin = json.loads((ROOT / "config/scanner-versions.json").read_text())["semgrep"]["version"]
-    # No inherited Semgrep API token, and all inputs are local synthetic files.
-    env = {k: v for k, v in os.environ.items() if k != "SEMGREP_APP_TOKEN"}
-    env["SEMGREP_SEND_METRICS"] = "off"
+    # All inputs and scanner settings are isolated synthetic data.
+    env = scanner_environment()
     version = subprocess.run(
         [str(executable), "--version"], capture_output=True, text=True,
         timeout=60, check=True, env=env,

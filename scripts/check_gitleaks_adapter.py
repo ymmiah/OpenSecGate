@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from scanner_tools import scanner_environment
+
 from opensecgate.adapters.gitleaks import FINDING_EXIT_CODE, read_gitleaks_json
 from opensecgate.models import ScanStatus, Severity
 
@@ -19,9 +21,10 @@ regex = '''OPENSECGATE_SYNTHETIC_MARKER'''
 
 
 def run_smoke(executable, output):
+    env = scanner_environment()
     pin = json.loads((ROOT / "config/scanner-versions.json").read_text())["gitleaks"]["version"]
     version = subprocess.run(
-        [str(executable), "version"], capture_output=True, text=True, timeout=60, check=True,
+        [str(executable), "version"], capture_output=True, text=True, timeout=60, check=True, env=env,
     ).stdout.strip()
     if version != pin:
         raise RuntimeError("Gitleaks executable does not match the pinned version")
@@ -46,7 +49,7 @@ def run_smoke(executable, output):
             report = root / f"{label}.json"
             process = subprocess.run(
                 [*command, "--report-path", str(report)], cwd=scan_root,
-                capture_output=True, timeout=120, check=False,
+                capture_output=True, timeout=120, check=False, env=env,
             )
             outcome = read_gitleaks_json(report, exit_code=process.returncode,
                                          repository_root=scan_root)
@@ -76,7 +79,7 @@ def run_smoke(executable, output):
             [str(executable), "dir", "missing-directory", "--config", str(rule),
              "--redact=100", f"--exit-code={FINDING_EXIT_CODE}", "--report-format=json",
              "--report-path", str(missing_report)],
-            cwd=scan_root, capture_output=True, timeout=60, check=False,
+            cwd=scan_root, capture_output=True, timeout=60, check=False, env=env,
         )
         evidence["missing_directory_observation"] = {
             "exit_code": missing_scan.returncode,
@@ -88,7 +91,7 @@ def run_smoke(executable, output):
         bad_rule.write_text("invalid = [\n", encoding="utf-8")
         invalid = subprocess.run(
             [*command, "--config", str(bad_rule), "--report-path", str(missing_report)],
-            cwd=scan_root, capture_output=True, timeout=60, check=False,
+            cwd=scan_root, capture_output=True, timeout=60, check=False, env=env,
         )
         failed = read_gitleaks_json(missing_report, exit_code=invalid.returncode,
                                     repository_root=scan_root)

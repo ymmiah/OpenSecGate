@@ -3,13 +3,13 @@
 import ast
 import json
 import os
-import stat
 import subprocess
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 
+from ._bounded_io import read_bounded_bytes
 from .dependency_context import _NPM_NAME, _PYPI_NAME, _matches, _pypi_name
 from .models import Category, Finding
 
@@ -69,7 +69,10 @@ def _npm_imports(content, node_executable):
         timeout=5,
         env=env,
     )
-    for specifier in json.loads(parsed.stdout):
+    specifiers = json.loads(parsed.stdout)
+    if not isinstance(specifiers, list) or any(not isinstance(value, str) for value in specifiers):
+        raise ValueError("Invalid ECMAScript parser output")
+    for specifier in specifiers:
         parts = specifier.split("/")
         package = "/".join(parts[:2]) if specifier.startswith("@") else parts[0]
         if _matches(package, _NPM_NAME):
@@ -78,9 +81,12 @@ def _npm_imports(content, node_executable):
 
 def _safe_label(label):
     return (
-        bool(label)
+        isinstance(label, str)
+        and bool(label)
         and not any(c in label for c in "\\:")
-        and not any(ord(c) < 32 or ord(c) == 127 for c in label)
+        and not any(
+            ord(c) < 32 or 0x7F <= ord(c) <= 0x9F or 0xD800 <= ord(c) <= 0xDFFF for c in label
+        )
         and all(part not in {"", ".", ".."} for part in label.split("/"))
     )
 
@@ -88,17 +94,18 @@ def _safe_label(label):
 def _read_scope(files, ecosystem, node_executable):
     imports = {}
     incomplete = []
-    for label, file in sorted(files.items()):
-        if not _safe_label(label):
+    valid = {}
+    for label, file in files.items():
+        if _safe_label(label):
+            valid[label] = file
+        else:
             incomplete.append("[invalid source label]")
-            continue
+    for label, file in sorted(valid.items()):
         supported = (".py",) if ecosystem == "PyPI" else (".mjs", ".js")
         try:
-            path = Path(file)
-            if not label.endswith(supported) or not stat.S_ISREG(path.stat().st_mode):
+            if not label.endswith(supported):
                 raise ValueError("Unsupported source file")
-            with path.open("rb") as stream:
-                content = stream.read(_MAX_SOURCE_BYTES + 1)
+            content = read_bounded_bytes(file, _MAX_SOURCE_BYTES)
             if len(content) > _MAX_SOURCE_BYTES:
                 raise ValueError("Source file exceeds size limit")
             parser = (
@@ -107,7 +114,14 @@ def _read_scope(files, ecosystem, node_executable):
                 else _npm_imports(content, node_executable)
             )
             imports[label] = set(parser)
-        except (OSError, ValueError, SyntaxError, RecursionError, subprocess.SubprocessError):
+        except (
+            OSError,
+            ValueError,
+            TypeError,
+            SyntaxError,
+            RecursionError,
+            subprocess.SubprocessError,
+        ):
             incomplete.append(label)
     return imports, tuple(incomplete)
 
@@ -134,13 +148,28 @@ def classify_imports(
         ecosystem = finding.package_ecosystem
         name = finding.package_name
         scope_key = ecosystem, finding.file_path
-        files = source_groups.get(scope_key)
-        if not files:
+        files = source_groups.get(scope_key) if isinstance(source_groups, Mapping) else None
+        if finding.file_path is None or not files:
             contexts.append(ImportContext(identifier, ImportStatus.UNKNOWN, "NO_SOURCE_SCOPE"))
             continue
+        if not isinstance(files, Mapping):
+            contexts.append(
+                ImportContext(identifier, ImportStatus.UNKNOWN, "INCOMPLETE_SOURCE_SCOPE")
+            )
+            continue
         if ecosystem == "PyPI" and _matches(name, _PYPI_NAME):
-            modules = (pypi_modules or {}).get(_pypi_name(name), ())
-            if not modules or not all(all(p.isidentifier() for p in m.split(".")) for m in modules):
+            modules = (
+                pypi_modules.get(_pypi_name(name), ()) if isinstance(pypi_modules, Mapping) else ()
+            )
+            if (
+                not isinstance(modules, (tuple, list))
+                or not modules
+                or not all(
+                    isinstance(module, str)
+                    and all(part.isidentifier() for part in module.split("."))
+                    for module in modules
+                )
+            ):
                 contexts.append(
                     ImportContext(identifier, ImportStatus.UNKNOWN, "NO_IMPORT_MAPPING")
                 )

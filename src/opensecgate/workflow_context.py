@@ -1,16 +1,18 @@
 """Read declared workflow context from explicitly paired local YAML files."""
 
 import re
-import stat
 from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import yaml
 
+from ._bounded_io import read_bounded_bytes
 from .models import Category, Finding
 
 _MAX_BYTES = 256 * 1024
+_MAX_DEPTH = 64
+_MAX_NODES = 32_768
 _RISKY_EVENTS = frozenset({"pull_request_target", "workflow_run", "issue_comment"})
 _GITHUB_USE = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*@[^@\s]+")
 _COMMIT = re.compile(r"[0-9a-fA-F]{40}")
@@ -20,11 +22,23 @@ _DIGEST = re.compile(r"sha256:[0-9a-fA-F]{64}")
 class _WorkflowLoader(yaml.BaseLoader):
     """Keep GitHub's 'on' key literal and limit the supported YAML subset."""
 
+    def __init__(self, stream):
+        super().__init__(stream)
+        self._depth = 0
+        self._nodes = 0
+
     def compose_node(self, parent, index):
         event = self.peek_event()
         if getattr(event, "anchor", None) or getattr(event, "tag", None):
             raise ValueError("YAML anchors, aliases and explicit tags are unsupported")
-        return super().compose_node(parent, index)
+        self._depth += 1
+        self._nodes += 1
+        try:
+            if self._depth > _MAX_DEPTH or self._nodes > _MAX_NODES:
+                raise ValueError("YAML document exceeds structural limits")
+            return super().compose_node(parent, index)
+        finally:
+            self._depth -= 1
 
     def construct_mapping(self, node, deep=False):
         result = {}
@@ -78,15 +92,21 @@ def _writes(declaration):
 
 
 def _events(triggers):
+    """Keep observed risky event names, and distinguish incomplete declarations."""
     if isinstance(triggers, str):
         triggers = [triggers]
     elif isinstance(triggers, dict):
         triggers = list(triggers)
     if not isinstance(triggers, list) or not triggers:
-        return None
-    if any(not isinstance(event, str) or not re.fullmatch(r"[a-z_]+", event) for event in triggers):
-        return None
-    return tuple(sorted(set(triggers) & _RISKY_EVENTS))
+        return None, False
+    supported_names = {
+        event for event in triggers if isinstance(event, str) and re.fullmatch(r"[a-z_]+", event)
+    }
+    complete = all(isinstance(event, str) and re.fullmatch(r"[a-z_]+", event) for event in triggers)
+    observed = tuple(sorted(supported_names & _RISKY_EVENTS))
+    # A malformed declaration cannot erase a valid positive observation.
+    # Without a positive, incomplete input cannot prove there are no risky triggers.
+    return (observed if observed or complete else None), complete
 
 
 def _is_unpinned(reference):
@@ -113,15 +133,25 @@ def _job_uses(job):
         return
     if "uses" in job:
         yield _is_unpinned(job["uses"])
+        if "steps" in job:
+            # Reusable-job and step declarations cannot describe the same job.
+            yield None
     if "steps" in job:
-        if not isinstance(job["steps"], list):
+        steps = job["steps"]
+        if not isinstance(steps, list) or not steps:
             yield None
             return
-        for step in job["steps"]:
+        for step in steps:
             if not isinstance(step, dict):
                 yield None
             elif "uses" in step:
                 yield _is_unpinned(step["uses"])
+                if "run" in step:
+                    yield None
+            elif not isinstance(step.get("run"), str) or not step["run"].strip():
+                # Missing or unusable step content cannot prove that every
+                # action reference was inspected.
+                yield None
     elif "uses" not in job:
         yield None
 
@@ -129,18 +159,14 @@ def _job_uses(job):
 def inspect_workflow(path: str | Path) -> WorkflowPrivilege:
     """Inspect only the supplied YAML. No actions or workflows are fetched or executed."""
     try:
-        path = Path(path)
-        if not stat.S_ISREG(path.stat().st_mode):
-            return WorkflowPrivilege("UNREADABLE")
-        with path.open("rb") as stream:
-            payload = stream.read(_MAX_BYTES + 1)
+        payload = read_bounded_bytes(path, _MAX_BYTES)
     except (OSError, ValueError, TypeError):
         return WorkflowPrivilege("UNREADABLE")
     if len(payload) > _MAX_BYTES:
         return WorkflowPrivilege("INVALID")
     try:
         document = yaml.load(payload, Loader=_WorkflowLoader)
-    except (ValueError, yaml.YAMLError, RecursionError):
+    except (ValueError, TypeError, OverflowError, yaml.YAMLError, RecursionError):
         return WorkflowPrivilege("INVALID")
     if not isinstance(document, dict):
         return WorkflowPrivilege("INVALID")
@@ -163,8 +189,8 @@ def inspect_workflow(path: str | Path) -> WorkflowPrivilege:
     else:
         writes = True if root_writes is True else None
         pins = None
-    triggers = _events(document.get("on"))
-    status = "PARTIAL" if None in (writes, triggers, pins) else "AVAILABLE"
+    triggers, events_complete = _events(document.get("on"))
+    status = "PARTIAL" if not events_complete or None in (writes, triggers, pins) else "AVAILABLE"
     return WorkflowPrivilege(status, writes, triggers, pins)
 
 

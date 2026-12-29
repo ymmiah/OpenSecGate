@@ -1,0 +1,28 @@
+digraph Decision {
+  graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=0.45,
+         labelloc=t, label="OpenSecGate | Stage 4 decision flow\nVerified local implementation · evaluation pending",
+         fontsize=22, fontname="DejaVu Sans", fontcolor="#15283a"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans",
+        fontsize=14, margin="0.20,0.13", color="#63778b", fillcolor="#eef2f6", fontcolor="#15283a"];
+  edge [fontname="DejaVu Sans", fontsize=11, color="#526b82", fontcolor="#354b61", arrowsize=0.75];
+  evidence [label="Four scanner reports\nNormalised findings + six context groups", fillcolor="#e7f2ea"];
+  policy [label="policy.yml\nValidated weights and thresholds", fillcolor="#e7f2ea"];
+  validate [label="Validate ordered evidence and policy\nChecks: identity, types, references and snapshots", fillcolor="#e7f2ea"];
+  invalid [label="BLOCK\nInvalid evidence or policy", fillcolor="#fce4e4", color="#be4545"];
+  score [label="Base severity + supported context\nRaw score → clamp to 0–100", fillcolor="#e7f2ea"];
+  override [label="Fixed safety override?\nKnown KEV or application-secret location", shape=diamond,
+            style=filled, fillcolor="#fff3da", color="#aa7d2f"];
+  fixed [label="BLOCK\nIndependent of numerical score", fillcolor="#fce4e4", color="#be4545"];
+  threshold [label="Apply numeric thresholds\n0–39 PASS | 40–69 WARN | 70–100 BLOCK\nUnknown applicable evidence: at least WARN", fillcolor="#e7f2ea"];
+  aggregate [label="Aggregate most restrictive decision\nIncomplete scanner results always BLOCK", fillcolor="#e7f2ea"];
+  result [label="Decision record\nReason codes • scores • evidence • policy digest\nPASS with findings ≠ clean scan", fillcolor="#e7f2ea"];
+  {rank=same; evidence; policy;}
+  {rank=same; validate; invalid;}
+  {rank=same; override; fixed;}
+  evidence -> validate; policy -> validate;
+  validate -> invalid [label="Invalid"];
+  validate -> score [label="Structurally valid"];
+  score -> override; override -> fixed [label="Yes"]; override -> threshold [label="No"];
+  fixed -> aggregate; threshold -> aggregate; aggregate -> result;
+  invalid -> result [label="Fail closed", color="#b64949", style=dashed];
+}

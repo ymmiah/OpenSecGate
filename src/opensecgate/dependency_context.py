@@ -2,12 +2,12 @@
 
 import json
 import re
-import stat
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 
+from ._bounded_io import read_bounded_bytes
 from .models import Category, Finding
 
 _MAX_EVIDENCE_BYTES = 16 * 1024 * 1024
@@ -15,6 +15,8 @@ _NPM_NAME = re.compile(r"(?:@[A-Za-z0-9_.-]+/)?[A-Za-z0-9][A-Za-z0-9_.-]*")
 _PYPI_NAME = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9_.-]*[A-Za-z0-9])?")
 _VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9.!+_-]{0,255}")
 _NPM_FIELDS = ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies")
+_NPM_RUNTIME_FIELDS = ("dependencies", "optionalDependencies", "peerDependencies")
+_MAX_NPM_NESTING = 128
 
 
 class DependencyRole(StrEnum):
@@ -116,6 +118,19 @@ def _pypi_name(name):
     return re.sub(r"[-_.]+", "-", name).lower()
 
 
+def _npm_declarations(package, fields):
+    declared = set()
+    for field in fields:
+        entries = package.get(field, {})
+        if not isinstance(entries, dict) or any(
+            not _matches(name, _NPM_NAME) or not isinstance(specifier, str) or not specifier
+            for name, specifier in entries.items()
+        ):
+            raise ValueError("Invalid npm declarations")
+        declared.update(entries)
+    return declared
+
+
 def _npm_packages(document):
     version = document.get("lockfileVersion")
     if type(version) is not int or version not in (2, 3):
@@ -126,25 +141,20 @@ def _npm_packages(document):
         raise TypeError("Expected npm root package")
     if "workspaces" in root:
         raise _UnsupportedEvidence
-    declared = set()
-    for field in _NPM_FIELDS:
-        entries = root.get(field, {})
-        if not isinstance(entries, dict) or any(
-            not _matches(name, _NPM_NAME) or not isinstance(specifier, str) or not specifier
-            for name, specifier in entries.items()
-        ):
-            raise ValueError("Invalid npm declarations")
-        declared.update(entries)
+    declared = _npm_declarations(root, _NPM_FIELDS)
 
     for location, package in packages.items():
         if location == "":
             continue
         if not isinstance(package, dict):
             raise TypeError("Expected npm package")
-        if not location.startswith("node_modules/") or package.get("link"):
+        link = package.get("link", False)
+        if type(link) is not bool:
+            raise ValueError("Invalid npm link flag")
+        if not location.startswith("node_modules/") or link:
             raise _UnsupportedEvidence
         slots = location.removeprefix("node_modules/").split("/node_modules/")
-        if any(not _matches(slot, _NPM_NAME) for slot in slots):
+        if len(slots) > _MAX_NPM_NESTING or any(not _matches(slot, _NPM_NAME) for slot in slots):
             raise _UnsupportedEvidence
         # Aliases can use a different installation slot from the package name.
         slot = slots[-1]
@@ -152,12 +162,12 @@ def _npm_packages(document):
         version = package.get("version")
         if not _matches(name, _NPM_NAME) or not _matches(version, _VERSION):
             raise ValueError("Missing npm package name or version")
-        yield (name, version), len(slots) == 1 and slot in declared, package
+        yield location, (name, version), len(slots) == 1 and slot in declared, package
 
 
 def _npm_index(document):
     index = {}
-    for key, direct, _package in _npm_packages(document):
+    for _location, key, direct, _package in _npm_packages(document):
         if direct:
             index[key] = DependencyRole.DIRECT, RoleReason.NPM_ROOT_DECLARATION
         else:
@@ -196,11 +206,7 @@ def _pip_index(document):
 
 def _read_index(path, parser):
     try:
-        path = Path(path)
-        if not stat.S_ISREG(path.stat().st_mode):
-            return {}, RoleReason.UNREADABLE_EVIDENCE
-        with path.open("rb") as stream:
-            payload = stream.read(_MAX_EVIDENCE_BYTES + 1)
+        payload = read_bounded_bytes(path, _MAX_EVIDENCE_BYTES)
     except (OSError, ValueError, TypeError):
         return {}, RoleReason.UNREADABLE_EVIDENCE
     if len(payload) > _MAX_EVIDENCE_BYTES:
@@ -218,17 +224,47 @@ def _read_index(path, parser):
         return {}, RoleReason.INVALID_EVIDENCE
 
 
+def _nearest_npm_slot(location, name, slots):
+    """Return an installed slot, not a reachability or deployment conclusion."""
+    parent = location
+    # npm hoists dependencies, so an edge may refer to the declaring
+    # package's child slot, an ancestor slot, or the lockfile's root slot.
+    # Bound the lexical walk using the same nesting limit as the index.
+    for _ in range(_MAX_NPM_NESTING + 1):
+        candidate = f"{parent}/node_modules/{name}" if parent else f"node_modules/{name}"
+        if candidate in slots:
+            return candidate
+        if not parent:
+            return None
+        parent = parent.rpartition("/node_modules/")[0]
+    raise _UnsupportedEvidence
+
+
 def _npm_scope_index(document):
     index = {}
-    for key, _direct, package in _npm_packages(document):
+    declarations = {}
+    dev_slots = {}
+    for location, key, _direct, package in _npm_packages(document):
         dev = package.get("dev", False)
         dev_optional = package.get("devOptional", False)
         if type(dev) is not bool or type(dev_optional) is not bool or (dev and dev_optional):
             raise ValueError("Invalid npm scope flags")
+        dependencies = _npm_declarations(package, _NPM_RUNTIME_FIELDS)
+        dev_slots[location] = dev
+        if not dev:
+            declarations[location] = dependencies
         if dev:
             index.setdefault(key, (DependencyScope.DEVELOPMENT, ScopeReason.NPM_DEVELOPMENT_ONLY))
         else:
             index[key] = DependencyScope.PRODUCTION, ScopeReason.NPM_PRODUCTION_ENTRY
+    # A declared runtime edge to a matching development-only slot contradicts
+    # the lockfile's scope flags. Never use contradictory evidence as a discount.
+    declarations[""] = _npm_declarations(document["packages"][""], _NPM_RUNTIME_FIELDS)
+    for location, names in declarations.items():
+        for name in names:
+            slot = _nearest_npm_slot(location, name, dev_slots)
+            if slot is not None and dev_slots[slot]:
+                raise ValueError("Contradictory npm scope declarations")
     return index
 
 
@@ -252,16 +288,41 @@ def _pip_scope_report(document):
         raise ValueError("Missing pip target environment")
     if any(not isinstance(value, str) for value in environment.values()):
         raise ValueError("Invalid pip target environment")
-    return index, environment
+    essential_markers = {
+        "implementation_name",
+        "implementation_version",
+        "os_name",
+        "platform_python_implementation",
+        "python_full_version",
+        "python_version",
+        "sys_platform",
+    }
+    if any(not environment[key].strip() for key in essential_markers):
+        raise ValueError("Missing essential pip target marker")
+    if not re.fullmatch(r"[0-9]+\.[0-9]+", environment["python_version"]):
+        raise ValueError("Invalid pip Python version")
+    pip_version = document.get("pip_version")
+    if not _matches(pip_version, _VERSION) or not pip_version[0].isdigit():
+        raise ValueError("Invalid pip resolver version")
+    return index, environment, pip_version
 
 
 def _pip_scope_index(reports):
+    if type(reports) is not PipScopeReports:
+        return {}, RoleReason.INVALID_EVIDENCE
     if reports.production is None:
         return {}, RoleReason.MISSING_EVIDENCE
     production, error = _read_index(reports.production, _pip_scope_report)
     if error:
         return {}, error
-    production_packages, environment = production
+    production_packages, environment, pip_version = production
+    # Short and full Python versions in the same production report must
+    # describe the same interpreter. If the development report is comparable,
+    # it has the exact same environment; mismatches never justify a discount.
+    full_python_version = environment["python_full_version"]
+    short_match = re.match(r"([0-9]+\.[0-9]+)(?:\.|$)", full_python_version)
+    if short_match is None or short_match.group(1) != environment["python_version"]:
+        return {}, RoleReason.INVALID_EVIDENCE
     index = dict.fromkeys(
         production_packages, (DependencyScope.PRODUCTION, ScopeReason.PIP_PRODUCTION_REPORT)
     )
@@ -270,8 +331,8 @@ def _pip_scope_index(reports):
     development, error = _read_index(reports.development, _pip_scope_report)
     if error:
         return index, error
-    development_packages, development_environment = development
-    if environment != development_environment:
+    development_packages, development_environment, development_pip_version = development
+    if environment != development_environment or pip_version != development_pip_version:
         return index, ScopeReason.PIP_ENVIRONMENT_MISMATCH
     for key in development_packages:
         index.setdefault(key, (DependencyScope.DEVELOPMENT, ScopeReason.PIP_DEVELOPMENT_ONLY))
@@ -307,8 +368,9 @@ def classify_dependency_scopes(
     """Classify resolved package versions using explicitly paired source evidence.
 
     Provide complete pip resolutions for the production and development inputs
-    for the same revision, environment and configuration. A development-only
-    classification needs a valid production resolution even if it is empty.
+    for the same revision, environment, resolver version and configuration.
+    Development-only classification needs a valid production resolution even
+    if empty, and npm scope flags must agree with visible runtime declarations.
     """
     sources = {
         "npm": (npm_lockfiles or {}, lambda path: _read_index(path, _npm_scope_index), _NPM_NAME),
@@ -342,6 +404,8 @@ def _classify(findings, sources, unknown, context_type):
             evidence, load_index, name_pattern = sources[ecosystem]
             if not _matches(name, name_pattern) or not _matches(version, _VERSION):
                 reason = RoleReason.MISSING_IDENTITY
+            elif not isinstance(evidence, Mapping):
+                reason = RoleReason.INVALID_EVIDENCE
             elif file_path not in evidence:
                 reason = RoleReason.MISSING_EVIDENCE
             else:

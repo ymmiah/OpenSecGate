@@ -1,6 +1,6 @@
 # OpenSecGate — implementation and troubleshooting record
 
-**Updated 23 December 2026.** This record follows the work from the initial environment through Stage 3.08. It complements the dated [logbook](LOGBOOK.md), [checklist](DEPLOYMENT_CHECKLIST.md), Git history and stage specifications. The commit diff is the exact source-code record. Commands below are reproducible examples unless marked as an observed command. Do not publish live credentials, private scan output or unredacted logs.
+**Updated 29 December 2026.** This record follows the work from the initial environment through Stage 4.05 and the full core audit. It complements the dated [logbook](LOGBOOK.md), [checklist](DEPLOYMENT_CHECKLIST.md), Git history and stage specifications. The commit diff is the exact source-code record. Commands below are reproducible examples unless marked as an observed command. Do not publish live credentials, private scan output or unredacted logs.
 
 ## Implementation trace
 
@@ -22,6 +22,7 @@
 | 3.06 (23 Dec) | Pinned PyYAML 6.0.5 and added a bounded base loader for paired workflow files. Read declarations for three signals and retain unknown states. | [Method and comparison](WORKFLOW_CONTEXT.md), [18 new cases](../tests/test_workflow_context.py), 528 local tests passed. |
 | 3.07 (23 Dec) | `context.py` normalises the six observations by category and rejects mismatched finding IDs. Known false, zero and empty values retain their meaning. | [State contract](CONTEXT_STATES.md), [11 new cases](../tests/test_context.py), 539 local tests passed. |
 | 3.08 (23 Dec) | `enrichment.py` attaches all six signals to the existing order of the normalised findings. The original scan result and source diagnostics stay available. | [Method](COMBINED_ENRICHMENT.md), [saved replay](evidence/stage-3-08-enrichment.json), 544 tests passed locally. |
+| 4.01–4.05 (28–29 Dec) | `policy.yml`, `policy.py`, `decision.py`, `decision_validation.py` and decision replay. Validated fixed policy, positional finding/context evidence, deterministic scores, fixed overrides and fail-closed result. Independent review extended to all preceding stages; see [core audit](CORE_AUDIT.md). | [Policy and method](DECISION_ENGINE.md), [998 tests each on exact Python versions](evidence/stage-4-verification.json), [full replay](evidence/stage-4-decision-replay.json). |
 
 ## Errors, investigation and resolution
 
@@ -44,6 +45,10 @@
 | 2.6 | Ruff formatting check named two unformatted files. | Formatted the new integration files and reran Ruff and pytest. | 437 tests passed locally. |
 | 3.01 | Git clone returned `SSL certificate problem: self-signed certificate in certificate chain`. | Downloaded the merged commit archive and verified each repository blob against GitHub’s reported tree. | The verified base passed 437 tests. |
 | 3.01 | Ruff `ISC004` flagged string concatenation in three invalid-report fixtures. | Used readable multiline JSON literals and reran Ruff and pytest. | Ruff passed, then all 457 tests passed. |
+| 4.01–4.05 | First independent integration suite: 23 failures, `CONTEXT_INVALID (EVIDENCE_REASON)` on valid import observations. | Include actual Stage 3 reason vocabulary; rerun identical fixtures rather than deleting failed cases. | All 63 independent integration tests passed; full suite 998/998 per Python. |
+| 4.02–4.05 | Contradictory same-CVE evidence, mismatched resolver family and repeated same-package scope could yield invalid finding-level or aggregate PASS. | Bind evidence to exact source identity, compare consistent shared observations and reject conflicts; use exact EPSS arithmetic. | Independent reproductions now return invalid BLOCK. |
+| Core audit | False-clean scanner outcomes, special-file blocking, malformed resolver/import and workflow evidence, extreme timestamp overflow. | Shared scan validation and bounded regular-file IO, exact parser checks and conservative unknown context. | [Detailed reproductions and fixes](CORE_AUDIT.md); 454 new tests across Stage 4 and core audit. |
+| Scanner readiness | Semgrep version check exited 1: read-only file system for default home configuration. | Isolated scanner HOME/config/cache with restricted subprocess environment; independently pin wheel and extracted native executable digests. | Reinstalled and verified all four versions, all smoke and adapter checks passed, fresh combined 13 findings. |
 
 The earlier logbook and linked CI runs are the source of historical details. Historical raw terminal output is not reconstructed where it was not retained. GitHub artefacts may expire; local sanitised snapshots above are versioned separately. This is an evidence record of development, not a claim that all historical raw logs are available.
 
@@ -62,3 +67,8 @@ See each adapter specification and the scanner workflow for exact smoke invocati
 ## Required entry for each future change
 
 Record the date and task ID, objective, exact files/functions and commit diff, method and rationale, versions and inputs, actual reproduction commands, expected and observed results, complete safe error text, cause investigation, corrective diff, regression coverage, CI links and outcomes, remaining limitations, and next task. Link the entry from the checklist and Notion. If there were no unexpected errors, state that explicitly. Separate deliberate negative tests from unexpected failures and merged work from proposed changes. Redact confidential material before saving.
+
+
+## 29 December 2026 — Stage 1–4 acceptance follow-up
+
+Reviewed the original core requirements, GitHub job logs and public branch/rules status. Recurring dependency update jobs and scanner monitoring confirmed; 21 December release change correctly stopped the monitor. Temporary clone negative test passed the control (exit 1, one failure, no replay). Added two full-replay regression cases to verify canonical output against reviewed digests. See [Stage 1–4 acceptance review](STAGE_4_ACCEPTANCE.md) for methods, evidence and unresolved 1.1.12/4.06 requirements.

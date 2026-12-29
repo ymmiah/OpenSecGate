@@ -92,7 +92,7 @@ def _text(value, name, *, optional=False):
         return
     if not isinstance(value, str) or not value.strip():
         raise _invalid(name)
-    if any(ord(c) < 32 or ord(c) == 127 or 0xD800 <= ord(c) <= 0xDFFF for c in value):
+    if any(ord(c) < 32 or 0x7F <= ord(c) <= 0x9F or 0xD800 <= ord(c) <= 0xDFFF for c in value):
         raise _invalid(name)
 
 

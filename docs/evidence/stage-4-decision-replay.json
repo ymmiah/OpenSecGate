@@ -1,0 +1,4649 @@
+{
+  "evidence_type": "development fixtures; synthetic context; not evaluation benchmark",
+  "policy": {
+    "context_weights": {
+      "dependency_development": -10,
+      "dependency_direct": 5,
+      "dependency_production": 10,
+      "epss_max": 20,
+      "source_imported": 5,
+      "workflow_risky_triggers": 10,
+      "workflow_unpinned_actions": 10,
+      "workflow_write_permissions": 10
+    },
+    "schema_version": 1,
+    "severity": {
+      "CRITICAL": 90,
+      "HIGH": 70,
+      "INFO": 0,
+      "LOW": 10,
+      "MEDIUM": 40,
+      "UNKNOWN": 40
+    },
+    "thresholds": {
+      "block": 70,
+      "warn": 40
+    }
+  },
+  "policy_digest": "42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338",
+  "scenarios": {
+    "clean": {
+      "as_of": "2026-12-23",
+      "conflicting_ids": [],
+      "decision": "PASS",
+      "findings": [],
+      "input_valid": true,
+      "is_clean": true,
+      "policy_digest": "42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338",
+      "reasons": [
+        {
+          "code": "SCAN_CLEAN",
+          "message": "All four scanner sources succeeded with no findings."
+        }
+      ],
+      "scan_is_clean": true,
+      "scan_status": "SUCCESS",
+      "scans": [
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "semgrep",
+          "status": "SUCCESS",
+          "version": "1.189.0"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "osv-scanner",
+          "status": "SUCCESS",
+          "version": "2.8.1"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "gitleaks",
+          "status": "SUCCESS",
+          "version": "8.30.1"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "zizmor",
+          "status": "SUCCESS",
+          "version": "1.33.1"
+        }
+      ],
+      "schema_version": 1,
+      "snapshots": {
+        "epss": null,
+        "kev": null
+      }
+    },
+    "degraded_context": {
+      "as_of": "2026-12-23",
+      "conflicting_ids": [],
+      "decision": "BLOCK",
+      "findings": [
+        {
+          "base_score": 40,
+          "category": "code",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [],
+          "decision": "WARN",
+          "finding_id": "v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2",
+          "position": 0,
+          "raw_score": 40,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 40 from severity base 40 and context adjustments gives WARN."
+            }
+          ],
+          "score": 40,
+          "severity": "MEDIUM",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 70,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2026-4800",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:1195ba7f434903ca0cfb30140b3db248196f3f09d8a840a21ee833da0bab0f28",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:1195ba7f434903ca0cfb30140b3db248196f3f09d8a840a21ee833da0bab0f28",
+          "position": 1,
+          "raw_score": 85,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 85 from severity base 70 and context adjustments gives BLOCK."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 85,
+          "severity": "HIGH",
+          "unknown_evidence": [
+            "source_import",
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2024-47081",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+          "position": 2,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2023-32681",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de",
+          "position": 3,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 70,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2018-18074",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684",
+          "position": 4,
+          "raw_score": 90,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 90 from severity base 70 and context adjustments gives BLOCK."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 90,
+          "severity": "HIGH",
+          "unknown_evidence": [
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 70,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2021-23337",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:40860a113d34520008d45f839bd36b73241b9d8b14b2814bf65e49be793be9ac",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:40860a113d34520008d45f839bd36b73241b9d8b14b2814bf65e49be793be9ac",
+          "position": 5,
+          "raw_score": 85,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 85 from severity base 70 and context adjustments gives BLOCK."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 85,
+          "severity": "HIGH",
+          "unknown_evidence": [
+            "source_import",
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2026-25645",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e",
+          "position": 6,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2025-13465",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:b761f8158f5bfd1676023e89ad26e312499f8e49ba9641b631218d8fb6bc6483",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:b761f8158f5bfd1676023e89ad26e312499f8e49ba9641b631218d8fb6bc6483",
+          "position": 7,
+          "raw_score": 55,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 55 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 55,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "source_import",
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2020-28500",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:c5541edf7d0a478c9e4946798ab61be14dd1f90b60ef6e9599dcda53590a1471",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:c5541edf7d0a478c9e4946798ab61be14dd1f90b60ef6e9599dcda53590a1471",
+          "position": 8,
+          "raw_score": 55,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 55 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 55,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "source_import",
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2024-35195",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4",
+          "position": 9,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "secret",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:c80f88831835d5060714e3eed49221f1809062fee4c4e81b61b372b2813708ab",
+            "secret_location": {
+              "reason": "REVIEWED_FIXTURE_FILE",
+              "state": "KNOWN",
+              "value": "FIXTURE"
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 0,
+              "reason": "Reviewed fixture location alone does not prove a secret is inert.",
+              "signal": "secret_location"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:c80f88831835d5060714e3eed49221f1809062fee4c4e81b61b372b2813708ab",
+          "position": 10,
+          "raw_score": 40,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 40 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "SECRET_REVIEW",
+              "message": "Secret findings outside known application locations need at least WARN."
+            },
+            {
+              "code": "UNKNOWN_SEVERITY",
+              "message": "Unknown scanner severity requires at least WARN."
+            }
+          ],
+          "score": 40,
+          "severity": "UNKNOWN",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 40,
+          "category": "workflow",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:bae9410ea66eb99a6183e1ae366dc3fd0cf0800e188fec146efae0d66954cfd3",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "MISSING_SOURCE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "MISSING_SOURCE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "MISSING_SOURCE",
+                "state": "UNKNOWN",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "workflow_write_permissions"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "workflow_risky_triggers"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "workflow_unpinned_actions"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:bae9410ea66eb99a6183e1ae366dc3fd0cf0800e188fec146efae0d66954cfd3",
+          "position": 11,
+          "raw_score": 40,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 40 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 40,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "workflow_write_permissions",
+            "workflow_risky_triggers",
+            "workflow_unpinned_actions"
+          ]
+        },
+        {
+          "base_score": 70,
+          "category": "workflow",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:f5123ed4b4792de235b852b8bfc1a76339847d67768f5befafb9d4da1f07eda1",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "MISSING_SOURCE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "MISSING_SOURCE",
+                "state": "UNKNOWN",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "MISSING_SOURCE",
+                "state": "UNKNOWN",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "workflow_write_permissions"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "workflow_risky_triggers"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "workflow_unpinned_actions"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:f5123ed4b4792de235b852b8bfc1a76339847d67768f5befafb9d4da1f07eda1",
+          "position": 12,
+          "raw_score": 70,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 70 from severity base 70 and context adjustments gives BLOCK."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 70,
+          "severity": "HIGH",
+          "unknown_evidence": [
+            "workflow_write_permissions",
+            "workflow_risky_triggers",
+            "workflow_unpinned_actions"
+          ]
+        }
+      ],
+      "input_valid": true,
+      "is_clean": false,
+      "policy_digest": "42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338",
+      "reasons": [
+        {
+          "code": "FINDING_BLOCK",
+          "message": "Highest finding decision is BLOCK."
+        }
+      ],
+      "scan_is_clean": false,
+      "scan_status": "SUCCESS",
+      "scans": [
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 1,
+          "finding_indexes": [
+            0
+          ],
+          "scanner": "semgrep",
+          "status": "SUCCESS",
+          "version": "1.189.0"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 1,
+          "finding_count": 9,
+          "finding_indexes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "scanner": "osv-scanner",
+          "status": "SUCCESS",
+          "version": "2.8.1"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 23,
+          "finding_count": 1,
+          "finding_indexes": [
+            10
+          ],
+          "scanner": "gitleaks",
+          "status": "SUCCESS",
+          "version": "8.30.1"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 14,
+          "finding_count": 2,
+          "finding_indexes": [
+            11,
+            12
+          ],
+          "scanner": "zizmor",
+          "status": "SUCCESS",
+          "version": "1.33.1"
+        }
+      ],
+      "schema_version": 1,
+      "snapshots": {
+        "epss": {
+          "date": null,
+          "status": "INVALID",
+          "version": null
+        },
+        "kev": {
+          "date": "2026-12-22",
+          "status": "AVAILABLE",
+          "version": "synthetic"
+        }
+      }
+    },
+    "fixed_safety_overrides": {
+      "as_of": "2026-12-23",
+      "conflicting_ids": [],
+      "decision": "BLOCK",
+      "findings": [
+        {
+          "base_score": 40,
+          "category": "code",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [],
+          "decision": "WARN",
+          "finding_id": "v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2",
+          "position": 0,
+          "raw_score": 40,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 40 from severity base 40 and context adjustments gives WARN."
+            }
+          ],
+          "score": 40,
+          "severity": "MEDIUM",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 70,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2026-4800",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:1195ba7f434903ca0cfb30140b3db248196f3f09d8a840a21ee833da0bab0f28",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:1195ba7f434903ca0cfb30140b3db248196f3f09d8a840a21ee833da0bab0f28",
+          "position": 1,
+          "raw_score": 85,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 85 from severity base 70 and context adjustments gives BLOCK."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 85,
+          "severity": "HIGH",
+          "unknown_evidence": [
+            "source_import",
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2024-47081",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": true
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": true
+              }
+            },
+            "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+          "position": 2,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            },
+            {
+              "code": "KEV_BLOCK",
+              "message": "Known exploitation in the KEV catalogue requires BLOCK."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2023-32681",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de",
+          "position": 3,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 70,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2018-18074",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684",
+          "position": 4,
+          "raw_score": 90,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 90 from severity base 70 and context adjustments gives BLOCK."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 90,
+          "severity": "HIGH",
+          "unknown_evidence": [
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 70,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2021-23337",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:40860a113d34520008d45f839bd36b73241b9d8b14b2814bf65e49be793be9ac",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:40860a113d34520008d45f839bd36b73241b9d8b14b2814bf65e49be793be9ac",
+          "position": 5,
+          "raw_score": 85,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 85 from severity base 70 and context adjustments gives BLOCK."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 85,
+          "severity": "HIGH",
+          "unknown_evidence": [
+            "source_import",
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2026-25645",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e",
+          "position": 6,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2025-13465",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:b761f8158f5bfd1676023e89ad26e312499f8e49ba9641b631218d8fb6bc6483",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:b761f8158f5bfd1676023e89ad26e312499f8e49ba9641b631218d8fb6bc6483",
+          "position": 7,
+          "raw_score": 55,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 55 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 55,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "source_import",
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2020-28500",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:c5541edf7d0a478c9e4946798ab61be14dd1f90b60ef6e9599dcda53590a1471",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:c5541edf7d0a478c9e4946798ab61be14dd1f90b60ef6e9599dcda53590a1471",
+          "position": 8,
+          "raw_score": 55,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 55 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 55,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "source_import",
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2024-35195",
+                  "epss_percentile": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "epss_probability": {
+                    "reason": "NO_EPSS_SCORE",
+                    "state": "UNKNOWN",
+                    "value": null
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "UNKNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "EPSS probability is unknown; no adjustment.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4",
+          "position": 9,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "epss_probability"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "secret",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:c80f88831835d5060714e3eed49221f1809062fee4c4e81b61b372b2813708ab",
+            "secret_location": {
+              "reason": "APPLICATION_PATH",
+              "state": "KNOWN",
+              "value": "APPLICATION"
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 0,
+              "reason": "Application location is the live-secret proxy.",
+              "signal": "secret_location"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:c80f88831835d5060714e3eed49221f1809062fee4c4e81b61b372b2813708ab",
+          "position": 10,
+          "raw_score": 40,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 40 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_SEVERITY",
+              "message": "Unknown scanner severity requires at least WARN."
+            },
+            {
+              "code": "LIVE_SECRET_BLOCK",
+              "message": "A reported secret in application code requires BLOCK."
+            }
+          ],
+          "score": 40,
+          "severity": "UNKNOWN",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 40,
+          "category": "workflow",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:bae9410ea66eb99a6183e1ae366dc3fd0cf0800e188fec146efae0d66954cfd3",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "DECLARED_RISKY_TRIGGERS",
+                "state": "KNOWN",
+                "value": []
+              },
+              "unpinned_actions": {
+                "reason": "DECLARED_ACTION_REFERENCES",
+                "state": "KNOWN",
+                "value": true
+              },
+              "write_permissions": {
+                "reason": "DECLARED_WRITE_PERMISSIONS",
+                "state": "KNOWN",
+                "value": true
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 10,
+              "reason": "Write permissions observed in supplied workflow.",
+              "signal": "workflow_write_permissions"
+            },
+            {
+              "points": 0,
+              "reason": "No selected risky triggers observed; no discount.",
+              "signal": "workflow_risky_triggers"
+            },
+            {
+              "points": 10,
+              "reason": "Unpinned action reference observed.",
+              "signal": "workflow_unpinned_actions"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:bae9410ea66eb99a6183e1ae366dc3fd0cf0800e188fec146efae0d66954cfd3",
+          "position": 11,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 70,
+          "category": "workflow",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:f5123ed4b4792de235b852b8bfc1a76339847d67768f5befafb9d4da1f07eda1",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "DECLARED_RISKY_TRIGGERS",
+                "state": "KNOWN",
+                "value": []
+              },
+              "unpinned_actions": {
+                "reason": "DECLARED_ACTION_REFERENCES",
+                "state": "KNOWN",
+                "value": true
+              },
+              "write_permissions": {
+                "reason": "DECLARED_WRITE_PERMISSIONS",
+                "state": "KNOWN",
+                "value": true
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 10,
+              "reason": "Write permissions observed in supplied workflow.",
+              "signal": "workflow_write_permissions"
+            },
+            {
+              "points": 0,
+              "reason": "No selected risky triggers observed; no discount.",
+              "signal": "workflow_risky_triggers"
+            },
+            {
+              "points": 10,
+              "reason": "Unpinned action reference observed.",
+              "signal": "workflow_unpinned_actions"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:f5123ed4b4792de235b852b8bfc1a76339847d67768f5befafb9d4da1f07eda1",
+          "position": 12,
+          "raw_score": 90,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 90 from severity base 70 and context adjustments gives BLOCK."
+            }
+          ],
+          "score": 90,
+          "severity": "HIGH",
+          "unknown_evidence": []
+        }
+      ],
+      "input_valid": true,
+      "is_clean": false,
+      "policy_digest": "42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338",
+      "reasons": [
+        {
+          "code": "FINDING_BLOCK",
+          "message": "Highest finding decision is BLOCK."
+        }
+      ],
+      "scan_is_clean": false,
+      "scan_status": "SUCCESS",
+      "scans": [
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 1,
+          "finding_indexes": [
+            0
+          ],
+          "scanner": "semgrep",
+          "status": "SUCCESS",
+          "version": "1.189.0"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 1,
+          "finding_count": 9,
+          "finding_indexes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "scanner": "osv-scanner",
+          "status": "SUCCESS",
+          "version": "2.8.1"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 23,
+          "finding_count": 1,
+          "finding_indexes": [
+            10
+          ],
+          "scanner": "gitleaks",
+          "status": "SUCCESS",
+          "version": "8.30.1"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 14,
+          "finding_count": 2,
+          "finding_indexes": [
+            11,
+            12
+          ],
+          "scanner": "zizmor",
+          "status": "SUCCESS",
+          "version": "1.33.1"
+        }
+      ],
+      "schema_version": 1,
+      "snapshots": {
+        "epss": {
+          "date": null,
+          "status": "INVALID",
+          "version": null
+        },
+        "kev": {
+          "date": "2026-12-22",
+          "status": "AVAILABLE",
+          "version": "synthetic-override"
+        }
+      }
+    },
+    "invalid_policy": {
+      "as_of": null,
+      "conflicting_ids": [],
+      "decision": "BLOCK",
+      "findings": [],
+      "input_valid": false,
+      "is_clean": false,
+      "policy_digest": null,
+      "reasons": [
+        {
+          "code": "POLICY_INVALID",
+          "message": "The policy could not be validated; the gate is blocked."
+        }
+      ],
+      "scan_is_clean": true,
+      "scan_status": "SUCCESS",
+      "scans": [
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "semgrep",
+          "status": "SUCCESS",
+          "version": "1.189.0"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "osv-scanner",
+          "status": "SUCCESS",
+          "version": "2.8.1"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "gitleaks",
+          "status": "SUCCESS",
+          "version": "8.30.1"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "zizmor",
+          "status": "SUCCESS",
+          "version": "1.33.1"
+        }
+      ],
+      "schema_version": 1,
+      "snapshots": {
+        "epss": null,
+        "kev": null
+      }
+    },
+    "missing_scanner": {
+      "as_of": "2026-12-23",
+      "conflicting_ids": [],
+      "decision": "BLOCK",
+      "findings": [],
+      "input_valid": true,
+      "is_clean": false,
+      "policy_digest": "42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338",
+      "reasons": [
+        {
+          "code": "SCAN_INCOMPLETE",
+          "message": "Scanner evidence is incomplete, failed or conflicting; the gate is blocked."
+        }
+      ],
+      "scan_is_clean": false,
+      "scan_status": "PARTIAL",
+      "scans": [
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "semgrep",
+          "status": "SUCCESS",
+          "version": "1.189.0"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "osv-scanner",
+          "status": "SUCCESS",
+          "version": "2.8.1"
+        },
+        {
+          "diagnostic": "SCANNER_UNAVAILABLE",
+          "exit_code": null,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "gitleaks",
+          "status": "FAILED",
+          "version": null
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 0,
+          "finding_indexes": [],
+          "scanner": "zizmor",
+          "status": "SUCCESS",
+          "version": "1.33.1"
+        }
+      ],
+      "schema_version": 1,
+      "snapshots": {
+        "epss": null,
+        "kev": null
+      }
+    },
+    "supplied_context": {
+      "as_of": "2026-12-23",
+      "conflicting_ids": [],
+      "decision": "BLOCK",
+      "findings": [
+        {
+          "base_score": 40,
+          "category": "code",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [],
+          "decision": "WARN",
+          "finding_id": "v1:d580097f260f893822a3b814c7986378b550044245305215e1c58c9c793b52f2",
+          "position": 0,
+          "raw_score": 40,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 40 from severity base 40 and context adjustments gives WARN."
+            }
+          ],
+          "score": 40,
+          "severity": "MEDIUM",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 70,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2026-4800",
+                  "epss_percentile": {
+                    "reason": "EPSS_PERCENTILE",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "epss_probability": {
+                    "reason": "EPSS_PROBABILITY",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "KNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:1195ba7f434903ca0cfb30140b3db248196f3f09d8a840a21ee833da0bab0f28",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "Maximum known CVE probability used once; fractional points are truncated.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:1195ba7f434903ca0cfb30140b3db248196f3f09d8a840a21ee833da0bab0f28",
+          "position": 1,
+          "raw_score": 85,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 85 from severity base 70 and context adjustments gives BLOCK."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 85,
+          "severity": "HIGH",
+          "unknown_evidence": [
+            "source_import"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2024-47081",
+                  "epss_percentile": {
+                    "reason": "EPSS_PERCENTILE",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "epss_probability": {
+                    "reason": "EPSS_PROBABILITY",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "KNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "Maximum known CVE probability used once; fractional points are truncated.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:1246d2e5e7fb77001e3ea10d79d05cb51a8768cab324d00bf4de94dee152fbe7",
+          "position": 2,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2023-32681",
+                  "epss_percentile": {
+                    "reason": "EPSS_PERCENTILE",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "epss_probability": {
+                    "reason": "EPSS_PROBABILITY",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "KNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "Maximum known CVE probability used once; fractional points are truncated.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:24c7baea32ce5d4912d281c2c64c3138ed4458213d7c8b9094ecb3bb2b33e2de",
+          "position": 3,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 70,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2018-18074",
+                  "epss_percentile": {
+                    "reason": "EPSS_PERCENTILE",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "epss_probability": {
+                    "reason": "EPSS_PROBABILITY",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "KNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "Maximum known CVE probability used once; fractional points are truncated.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:366521ee38d722d076bf827142461a11f8e17987f827988b7cbb9c214d916684",
+          "position": 4,
+          "raw_score": 90,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 90 from severity base 70 and context adjustments gives BLOCK."
+            }
+          ],
+          "score": 90,
+          "severity": "HIGH",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 70,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2021-23337",
+                  "epss_percentile": {
+                    "reason": "EPSS_PERCENTILE",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "epss_probability": {
+                    "reason": "EPSS_PROBABILITY",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "KNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:40860a113d34520008d45f839bd36b73241b9d8b14b2814bf65e49be793be9ac",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "Maximum known CVE probability used once; fractional points are truncated.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:40860a113d34520008d45f839bd36b73241b9d8b14b2814bf65e49be793be9ac",
+          "position": 5,
+          "raw_score": 85,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 85 from severity base 70 and context adjustments gives BLOCK."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 85,
+          "severity": "HIGH",
+          "unknown_evidence": [
+            "source_import"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2026-25645",
+                  "epss_percentile": {
+                    "reason": "EPSS_PERCENTILE",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "epss_probability": {
+                    "reason": "EPSS_PROBABILITY",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "KNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "Maximum known CVE probability used once; fractional points are truncated.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:6113626bc9719d966a29fdfe22825daefb4178ba88a6916b0baf6c62ba558e7e",
+          "position": 6,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2025-13465",
+                  "epss_percentile": {
+                    "reason": "EPSS_PERCENTILE",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "epss_probability": {
+                    "reason": "EPSS_PROBABILITY",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "KNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:b761f8158f5bfd1676023e89ad26e312499f8e49ba9641b631218d8fb6bc6483",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "Maximum known CVE probability used once; fractional points are truncated.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:b761f8158f5bfd1676023e89ad26e312499f8e49ba9641b631218d8fb6bc6483",
+          "position": 7,
+          "raw_score": 55,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 55 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 55,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "source_import"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "NPM_ROOT_DECLARATION",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "NPM_PRODUCTION_ENTRY",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2020-28500",
+                  "epss_percentile": {
+                    "reason": "EPSS_PERCENTILE",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "epss_probability": {
+                    "reason": "EPSS_PROBABILITY",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "KNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:c5541edf7d0a478c9e4946798ab61be14dd1f90b60ef6e9599dcda53590a1471",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "NO_SOURCE_SCOPE",
+              "state": "UNKNOWN",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 0,
+              "reason": "Applicable evidence is unknown; no adjustment.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "Maximum known CVE probability used once; fractional points are truncated.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:c5541edf7d0a478c9e4946798ab61be14dd1f90b60ef6e9599dcda53590a1471",
+          "position": 8,
+          "raw_score": 55,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 55 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "UNKNOWN_CONTEXT",
+              "message": "Applicable context is incomplete; at least WARN is required."
+            }
+          ],
+          "score": 55,
+          "severity": "MEDIUM",
+          "unknown_evidence": [
+            "source_import"
+          ]
+        },
+        {
+          "base_score": 40,
+          "category": "dependency",
+          "context": {
+            "dependency_role": {
+              "reason": "PIP_REQUESTED",
+              "state": "KNOWN",
+              "value": "DIRECT"
+            },
+            "dependency_scope": {
+              "reason": "PIP_PRODUCTION_REPORT",
+              "state": "KNOWN",
+              "value": "PRODUCTION"
+            },
+            "exploitation": {
+              "cves": [
+                {
+                  "cve": "CVE-2024-35195",
+                  "epss_percentile": {
+                    "reason": "EPSS_PERCENTILE",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "epss_probability": {
+                    "reason": "EPSS_PROBABILITY",
+                    "state": "KNOWN",
+                    "value": 0.0
+                  },
+                  "kev_listed": {
+                    "reason": "KEV_MEMBERSHIP",
+                    "state": "KNOWN",
+                    "value": false
+                  }
+                }
+              ],
+              "epss_state": "KNOWN",
+              "kev_listed": {
+                "reason": "KEV_MEMBERSHIP",
+                "state": "KNOWN",
+                "value": false
+              }
+            },
+            "finding_id": "v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "STATIC_IMPORT_FOUND",
+              "state": "KNOWN",
+              "value": true
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 5,
+              "reason": "Direct dependency observed.",
+              "signal": "dependency_role"
+            },
+            {
+              "points": 10,
+              "reason": "Production occurrence observed.",
+              "signal": "dependency_scope"
+            },
+            {
+              "points": 5,
+              "reason": "Static import observed; this does not prove reachability.",
+              "signal": "source_import"
+            },
+            {
+              "points": 0,
+              "reason": "KEV is a fixed safety rule, not a weighted adjustment.",
+              "signal": "kev_listed"
+            },
+            {
+              "points": 0,
+              "reason": "Maximum known CVE probability used once; fractional points are truncated.",
+              "signal": "epss_probability"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:d5463e0016b59bb08b46425c37b9c4cd6767f6c0bf5fd14242b4cab46c3af9a4",
+          "position": 9,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 40,
+          "category": "secret",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:c80f88831835d5060714e3eed49221f1809062fee4c4e81b61b372b2813708ab",
+            "secret_location": {
+              "reason": "REVIEWED_FIXTURE_FILE",
+              "state": "KNOWN",
+              "value": "FIXTURE"
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "unpinned_actions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              },
+              "write_permissions": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 0,
+              "reason": "Reviewed fixture location alone does not prove a secret is inert.",
+              "signal": "secret_location"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:c80f88831835d5060714e3eed49221f1809062fee4c4e81b61b372b2813708ab",
+          "position": 10,
+          "raw_score": 40,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 40 from severity base 40 and context adjustments gives WARN."
+            },
+            {
+              "code": "SECRET_REVIEW",
+              "message": "Secret findings outside known application locations need at least WARN."
+            },
+            {
+              "code": "UNKNOWN_SEVERITY",
+              "message": "Unknown scanner severity requires at least WARN."
+            }
+          ],
+          "score": 40,
+          "severity": "UNKNOWN",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 40,
+          "category": "workflow",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:bae9410ea66eb99a6183e1ae366dc3fd0cf0800e188fec146efae0d66954cfd3",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "DECLARED_RISKY_TRIGGERS",
+                "state": "KNOWN",
+                "value": []
+              },
+              "unpinned_actions": {
+                "reason": "DECLARED_ACTION_REFERENCES",
+                "state": "KNOWN",
+                "value": true
+              },
+              "write_permissions": {
+                "reason": "DECLARED_WRITE_PERMISSIONS",
+                "state": "KNOWN",
+                "value": true
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 10,
+              "reason": "Write permissions observed in supplied workflow.",
+              "signal": "workflow_write_permissions"
+            },
+            {
+              "points": 0,
+              "reason": "No selected risky triggers observed; no discount.",
+              "signal": "workflow_risky_triggers"
+            },
+            {
+              "points": 10,
+              "reason": "Unpinned action reference observed.",
+              "signal": "workflow_unpinned_actions"
+            }
+          ],
+          "decision": "WARN",
+          "finding_id": "v1:bae9410ea66eb99a6183e1ae366dc3fd0cf0800e188fec146efae0d66954cfd3",
+          "position": 11,
+          "raw_score": 60,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 60 from severity base 40 and context adjustments gives WARN."
+            }
+          ],
+          "score": 60,
+          "severity": "MEDIUM",
+          "unknown_evidence": []
+        },
+        {
+          "base_score": 70,
+          "category": "workflow",
+          "context": {
+            "dependency_role": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "dependency_scope": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "exploitation": {
+              "cves": [],
+              "epss_state": "NOT_APPLICABLE",
+              "kev_listed": {
+                "reason": "CATEGORY_NOT_APPLICABLE",
+                "state": "NOT_APPLICABLE",
+                "value": null
+              }
+            },
+            "finding_id": "v1:f5123ed4b4792de235b852b8bfc1a76339847d67768f5befafb9d4da1f07eda1",
+            "secret_location": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "source_import": {
+              "reason": "CATEGORY_NOT_APPLICABLE",
+              "state": "NOT_APPLICABLE",
+              "value": null
+            },
+            "workflow_privilege": {
+              "risky_triggers": {
+                "reason": "DECLARED_RISKY_TRIGGERS",
+                "state": "KNOWN",
+                "value": []
+              },
+              "unpinned_actions": {
+                "reason": "DECLARED_ACTION_REFERENCES",
+                "state": "KNOWN",
+                "value": true
+              },
+              "write_permissions": {
+                "reason": "DECLARED_WRITE_PERMISSIONS",
+                "state": "KNOWN",
+                "value": true
+              }
+            }
+          },
+          "contributions": [
+            {
+              "points": 10,
+              "reason": "Write permissions observed in supplied workflow.",
+              "signal": "workflow_write_permissions"
+            },
+            {
+              "points": 0,
+              "reason": "No selected risky triggers observed; no discount.",
+              "signal": "workflow_risky_triggers"
+            },
+            {
+              "points": 10,
+              "reason": "Unpinned action reference observed.",
+              "signal": "workflow_unpinned_actions"
+            }
+          ],
+          "decision": "BLOCK",
+          "finding_id": "v1:f5123ed4b4792de235b852b8bfc1a76339847d67768f5befafb9d4da1f07eda1",
+          "position": 12,
+          "raw_score": 90,
+          "reasons": [
+            {
+              "code": "WEIGHTED_SCORE",
+              "message": "Score 90 from severity base 70 and context adjustments gives BLOCK."
+            }
+          ],
+          "score": 90,
+          "severity": "HIGH",
+          "unknown_evidence": []
+        }
+      ],
+      "input_valid": true,
+      "is_clean": false,
+      "policy_digest": "42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338",
+      "reasons": [
+        {
+          "code": "FINDING_BLOCK",
+          "message": "Highest finding decision is BLOCK."
+        }
+      ],
+      "scan_is_clean": false,
+      "scan_status": "SUCCESS",
+      "scans": [
+        {
+          "diagnostic": null,
+          "exit_code": 0,
+          "finding_count": 1,
+          "finding_indexes": [
+            0
+          ],
+          "scanner": "semgrep",
+          "status": "SUCCESS",
+          "version": "1.189.0"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 1,
+          "finding_count": 9,
+          "finding_indexes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "scanner": "osv-scanner",
+          "status": "SUCCESS",
+          "version": "2.8.1"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 23,
+          "finding_count": 1,
+          "finding_indexes": [
+            10
+          ],
+          "scanner": "gitleaks",
+          "status": "SUCCESS",
+          "version": "8.30.1"
+        },
+        {
+          "diagnostic": null,
+          "exit_code": 14,
+          "finding_count": 2,
+          "finding_indexes": [
+            11,
+            12
+          ],
+          "scanner": "zizmor",
+          "status": "SUCCESS",
+          "version": "1.33.1"
+        }
+      ],
+      "schema_version": 1,
+      "snapshots": {
+        "epss": {
+          "date": "2026-12-22",
+          "status": "AVAILABLE",
+          "version": "synthetic"
+        },
+        "kev": {
+          "date": "2026-12-22",
+          "status": "AVAILABLE",
+          "version": "synthetic"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clean": {
+      "decision": "PASS",
+      "finding_decisions": {},
+      "input_valid": true,
+      "is_clean": true,
+      "scan_is_clean": true
+    },
+    "degraded_context": {
+      "decision": "BLOCK",
+      "finding_decisions": {
+        "BLOCK": 4,
+        "WARN": 9
+      },
+      "input_valid": true,
+      "is_clean": false,
+      "scan_is_clean": false
+    },
+    "fixed_safety_overrides": {
+      "decision": "BLOCK",
+      "finding_decisions": {
+        "BLOCK": 6,
+        "WARN": 7
+      },
+      "input_valid": true,
+      "is_clean": false,
+      "scan_is_clean": false
+    },
+    "invalid_policy": {
+      "decision": "BLOCK",
+      "finding_decisions": {},
+      "input_valid": false,
+      "is_clean": false,
+      "scan_is_clean": true
+    },
+    "missing_scanner": {
+      "decision": "BLOCK",
+      "finding_decisions": {},
+      "input_valid": true,
+      "is_clean": false,
+      "scan_is_clean": false
+    },
+    "supplied_context": {
+      "decision": "BLOCK",
+      "finding_decisions": {
+        "BLOCK": 4,
+        "WARN": 9
+      },
+      "input_valid": true,
+      "is_clean": false,
+      "scan_is_clean": false
+    }
+  },
+  "synthetic_override_cve": "CVE-2024-47081"
+}

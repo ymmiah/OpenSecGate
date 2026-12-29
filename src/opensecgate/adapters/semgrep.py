@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 
+from .._bounded_io import read_bounded_bytes
 from ..models import Category, Diagnostic, Finding, Scanner, ScanOutcome, ScanStatus, Severity
 
 MAX_REPORT_BYTES = 32 * 1024 * 1024
@@ -124,9 +125,8 @@ def read_semgrep_sarif(report_path: str | Path, *, exit_code: int) -> ScanOutcom
     if type(exit_code) is not int:
         return _outcome([], Diagnostic.EXECUTION_FAILED)
     try:
-        with Path(report_path).open("rb") as stream:
-            raw = stream.read(MAX_REPORT_BYTES + 1)
-    except (OSError, ValueError):
+        raw = read_bounded_bytes(report_path, MAX_REPORT_BYTES)
+    except (OSError, ValueError, TypeError):
         return _outcome([], Diagnostic.REPORT_UNREADABLE)
     if len(raw) > MAX_REPORT_BYTES:
         return _outcome([], Diagnostic.REPORT_INVALID)
@@ -156,13 +156,29 @@ def read_semgrep_sarif(report_path: str | Path, *, exit_code: int) -> ScanOutcom
                 raise ValueError("Invalid rule definitions")
             rules_by_id = dict(zip(ids, rules, strict=True))
             # Strict-mode process status is essential: invocations are optional.
-            for invocation in _array(run.get("invocations", [])):
-                invocation = _object(invocation)
+            invocations = run.get("invocations", [])
+            if not isinstance(invocations, list):
+                incomplete = True
+                invocations = []
+            for invocation in invocations:
+                if not isinstance(invocation, dict):
+                    incomplete = True
+                    continue
                 if invocation.get("executionSuccessful") is not True:
                     incomplete = True
+                if "exitCode" in invocation and (
+                    type(invocation["exitCode"]) is not int or invocation["exitCode"] != 0
+                ):
+                    incomplete = True
                 for key in ("toolExecutionNotifications", "toolConfigurationNotifications"):
-                    if any(_object(n).get("level") in ("error", "warning")
-                           for n in _array(invocation.get(key, []))):
+                    notifications = invocation.get(key, [])
+                    if not isinstance(notifications, list) or any(
+                        not isinstance(notification, dict)
+                        # SARIF's default notification level is warning. Only
+                        # explicit low-severity levels can avoid incompleteness.
+                        or notification.get("level", "warning") not in ("none", "note")
+                        for notification in notifications
+                    ):
                         incomplete = True
             results = _array(run["results"])
         except (ValueError, KeyError, AttributeError, TypeError):
