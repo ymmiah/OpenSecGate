@@ -20,7 +20,7 @@ an API key or a paid account to run the local demonstration.
 | --- | --- |
 | Try it for the first time without scanning a real project | The saved-report demonstration in Section 3 |
 | Check your own supported local source project | The actual source scan in Section 5 |
-| Integrate the security decision into an automated pipeline | GitHub Action in Section 6 |
+| Integrate the security decision into an automated pipeline | GitHub Actions or optional Jenkins in Section 6 |
 | Read an existing result | Open `report.html` in a browser or `report.txt` in any text editor |
 
 For a first trial, use the demonstration. You can see all three outcomes
@@ -271,6 +271,50 @@ job does not prevent merging by itself if no branch rule requires it.
 OpenSecGate's own repository has verified branch protection: the
 [negative control PR](https://github.com/ymmiah/OpenSecGate/pull/19) failed
 both required checks and was closed unmerged.
+
+### Alternative: run OpenSecGate in Jenkins
+
+Jenkins is an optional compatibility extension. GitHub Actions remains the
+assessed project platform; use either integration for development without
+changing the independent evaluation.
+
+1. Set up a maintained Jenkins LTS controller with Pipeline, Declarative
+   Pipeline and Git plugins. Provision a separate Linux build agent labelled
+   `opensecgate-trusted`. Install the reviewed OpenSecGate package into its
+   Python 3.11.18 environment as in Section 2, and set the agent PATH to
+   that trusted interpreter.
+2. In Jenkins choose **New Item → Pipeline**. Under **Pipeline**, choose
+   **Pipeline script from SCM**. Configure the trusted OpenSecGate repository
+   at the reviewed revision and set the script path to `Jenkinsfile`. Do
+   not load a Jenkinsfile supplied by the untrusted project being checked.
+3. On the agent, prepare the same saved synthetic bundles from Section 3.
+   Choose **Build with Parameters**, set `OSG_MODE=evaluate` and set
+   `OSG_BUNDLE=/tmp/opensecgate-demo-fixtures/clean/bundle.json`.
+4. If **Build with Parameters** is not available on the first run, use the documented initial parameter-registration build; it may fail closed with no bundle. Open **Console Output** for the real build. Repeat with the `warn`, `block`
+   and `invalid` manifest paths to observe the gate's different outcomes.
+   A failed BLOCK build is expected, not a broken Jenkins installation.
+
+| Gate decision | Exit | GitHub Action | Jenkins |
+| --- | ---: | --- | --- |
+| PASS | 0 | Success | SUCCESS |
+| WARN | 1 | Success, warning emitted | UNSTABLE (review required) |
+| Policy BLOCK | 2 | Failure | FAILURE |
+| Invalid or incomplete evidence | 3 | Failure | FAILURE |
+
+To scan your own supported local project, provision the verified scanner
+tools and reviewed rules on the trusted Jenkins agent; choose
+`OSG_MODE=scan`, explicit `OSG_SCAN_ALLOWED` and the required local project
+and rule paths. Online OSV is an explicit separate opt-in, never a default.
+No actual deployment is performed by the example pipeline. Jenkins reports
+are retained locally after verification; enable publication separately only
+after reviewing the report sensitivity.
+
+The real provider test produced **30/30 byte-identical report files** and five matching completion markers.
+
+![Actual GitHub Actions and Jenkins outcome comparison](evidence/stage-5-screenshots/09-actual-github-jenkins-comparison.png)
+ See the [real comparison with labelled screenshots](PIPELINE_COMPARISON.md) and the [complete Jenkins administrator and operator guide](JENKINS_GUIDE.md).
+The existing GitHub branch protection remains in force; Jenkins is not
+configured as a replacement trusted GitHub merge-status provider.
 
 ## 7. Troubleshooting
 

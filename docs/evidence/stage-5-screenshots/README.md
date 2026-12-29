@@ -74,6 +74,26 @@ These two additional captures were produced in the same isolated Edge setup;
 see [the full live verification and result files](../stage-5-live-advisory/verification.json).
 No package was installed or target code executed. Advisory data is time-dependent.
 
+## 09 — Real GitHub Actions and Jenkins provider comparison
+
+Actual hosted GitHub Action status assertions and the actual Jenkins controller
+REST build results, using archived normalised evidence from both providers.
+All five scenarios have matching gate decisions and all 30 report file hashes
+match. Rendered comparison evidence, not a native provider UI screenshot.
+
+![09 — Actual GitHub Actions and Jenkins comparison](09-actual-github-jenkins-comparison.png)
+
+## 10 — Real executed Jenkins build console transcript
+
+Sanitised console lines from the actual final Jenkins LTS 2.580.3 controller
+builds #1–#5. The offline live scan has incomplete OSV evidence and fails as
+intended. Rendered transcript, not a native Jenkins browser screenshot.
+
+![10 — Actual Jenkins console results](10-executed-Jenkins-console-transcript.png)
+
+See [the pipeline comparison record](../../PIPELINE_COMPARISON.md), the two
+original provider evidence archives and the full actual controller API result.
+
 ## Hosted CI and branch-protection evidence
 
 The original Stage 5 code candidate passed all four hosted jobs:

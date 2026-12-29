@@ -33,7 +33,7 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Tests | 544 passed on the prior Stage 3 baseline. Stage 4 merged: 1,000 passed per Python version. Stage 5 initial candidate: 1,123 passed each. Following authorised synthetic live OSV validation and transport correction: 1,131 passed locally on each Python 3.11.18 and 3.15.3. [Live verification](docs/evidence/stage-5-live-advisory/verification.json). [Stage 5 verification record](docs/evidence/stage-5-verification.json) · [Labelled screenshot evidence](docs/evidence/stage-5-screenshots/README.md) |
+| Tests | 544 passed on the prior Stage 3 baseline. Stage 4 merged: 1,000 passed per Python version. Stage 5 initial candidate: 1,123 passed each. Following authorised synthetic live OSV validation and transport correction: 1,131 passed locally on each Python 3.11.18 and 3.15.3. With optional Jenkins and the provider artifact comparison: 1,155 passed each. [Live verification](docs/evidence/stage-5-live-advisory/verification.json). [Stage 5 verification record](docs/evidence/stage-5-verification.json) · [Labelled screenshot evidence](docs/evidence/stage-5-screenshots/README.md) |
 | Development CI | [Initial PR #18 hosted run](https://github.com/ymmiah/OpenSecGate/actions/runs/52414574984): both Python jobs passed; see the acceptance review for final-head status |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; weekly runs verified from 14–28 December 2026 |
@@ -45,7 +45,7 @@ The [post-merge CI run](https://github.com/ymmiah/OpenSecGate/actions/runs/51240
 
 Development progress, decisions, testing evidence and next steps are recorded in the [OpenSecGate Development Logbook](docs/LOGBOOK.md). Each entry is dated and distinguishes completed work from planned work. The [implementation and troubleshooting record](docs/IMPLEMENTATION_RECORD.md) links code, methods, real errors, fixes and saved evidence.
 
-The [project diagrams](docs/DIAGRAMS.md) explain the working CI pipeline, Dependabot, planned security-gate architecture, six-stage roadmap, future Jenkins compatibility and PRISMA-inspired literature-selection process. The [dependency register](docs/DEPENDENCIES.md) records the versions and upstream sources.
+The [project diagrams](docs/DIAGRAMS.md) explain the working CI pipeline, Dependabot, planned security-gate architecture, six-stage roadmap, optional Jenkins compatibility and PRISMA-inspired literature-selection process. The [dependency register](docs/DEPENDENCIES.md) records the versions and upstream sources.
 
 ## How OpenSecGate will work
 
@@ -90,7 +90,7 @@ The initial version will support:
 - Findings from Semgrep, OSV-Scanner, Gitleaks and zizmor.
 - Rule-based decisions using a configuration file.
 
-The project will not develop new vulnerability detection methods, provide a web interface, use machine learning or large language models, perform full reachability analysis, support other CI platforms or automatically fix vulnerabilities.
+The assessed project will not develop new vulnerability detection methods, provide a web interface, use machine learning or large language models, perform full reachability analysis, or automatically fix vulnerabilities. GitHub Actions remains the assessed CI/CD platform; optional Jenkins compatibility is a separate development extension and is excluded from the research benchmark.
 
 ## Development requirements
 
@@ -190,13 +190,13 @@ The CI workflow runs on pushes to `main`, pull requests targeting `main` and man
 
 Dependabot is configured in `.github/dependabot.yml` and groups eligible Python package and GitHub Actions version updates into a weekly pull request. The initial jobs completed successfully after PR #1 was merged. Weekly execution has been verified from 14 December onwards; see [acceptance evidence](docs/STAGE_4_ACCEPTANCE.md). Updates must be reviewed and tested before merging; automatic merging is not configured. Python interpreter versions and external scanner binaries require separate review.
 
-### Future Jenkins compatibility
+### Optional Jenkins compatibility
 
 ![Future Jenkins handover using the same commit and shared testing script](docs/diagrams/05-jenkins-handover.png)
 
 [Edit diagram in FigJam](https://www.figma.com/board/Y81Zs08XMbOVNYKtuwxnQ4)
 
-Jenkins is a future compatibility extension. The current shared CI script can be reused on a suitable Jenkins agent, but the Jenkins pipeline, switching procedure and required merge checks have not yet been implemented.
+Jenkins is an optional integration outside the original assessed scope. The [Jenkins guide](docs/JENKINS_GUIDE.md) documents the trusted agent, pipeline setup and outcome mapping. The [actual provider comparison](docs/PIPELINE_COMPARISON.md) tested both providers and verified 30/30 identical normalised report hashes. GitHub branch protection remains the required merge gate; provider switching and Jenkins commit-status publication have not been approved or verified.
 
 ## Common finding schema v1
 

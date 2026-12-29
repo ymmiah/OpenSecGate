@@ -1,0 +1,21 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>OpenSecGate real Jenkins console result transcript</title><style>body{font:17px/1.45 system-ui,sans-serif;background:#fff;color:#162431;margin:35px;max-width:1470px}h1{font-size:34px;margin:0 0 5px}h2{font-size:23px;margin:18px 0 8px}p{margin:3px 0 12px}header{border-bottom:2px solid #223548;padding-bottom:12px}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{border-bottom:1px solid #bbc5cf;padding:12px;text-align:left}thead th{background:#f1f4f6;color:#203647}.green{color:#17613e;font-weight:650}.amber{color:#805600;font-weight:650}.red{color:#a42020;font-weight:650}.key{font-weight:650;font-size:23px;margin:18px 0}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}pre{background:#f4f6f8;padding:9px 11px;margin:4px 0 10px;border-left:3px solid #8a9aaa;font:14px/1.35 ui-monospace,monospace;white-space:pre-wrap}.note{font-size:15px;color:#415363}.compact h2{font-size:17px;margin:8px 0 3px}</style></head><body class="compact"><header><h1>OpenSecGate — executed Jenkins build results</h1><p class="note">Actual sanitised console lines from Jenkins 2.580.3 controller API and build logs; rendered transcript, not a native Jenkins browser screenshot.</p></header><section><h2>Build #1 · Clean saved replay · SUCCESS</h2><pre>OpenSecGate scanner evidence: SUCCESS
+OpenSecGate evaluated findings: 0
+OpenSecGate mode: evaluate
+OpenSecGate PASS (exit 0); Jenkins SUCCESS; reports verified: True
+Finished: SUCCESS</pre></section><section><h2>Build #2 · Warning saved replay · UNSTABLE</h2><pre>OpenSecGate scanner evidence: SUCCESS
+OpenSecGate evaluated findings: 1
+OpenSecGate mode: evaluate
+OpenSecGate WARN (exit 1); Jenkins UNSTABLE; reports verified: True
+Finished: UNSTABLE</pre></section><section><h2>Build #3 · Policy-block saved replay · FAILURE</h2><pre>OpenSecGate scanner evidence: SUCCESS
+OpenSecGate evaluated findings: 13
+OpenSecGate mode: evaluate
+OpenSecGate BLOCK (exit 2); Jenkins FAILURE (policy); reports verified: True
+Finished: FAILURE</pre></section><section><h2>Build #4 · Invalid saved evidence · FAILURE</h2><pre>OpenSecGate scanner evidence: UNKNOWN
+OpenSecGate evaluated findings: 0
+OpenSecGate mode: evaluate
+OpenSecGate BLOCK (exit 3); Jenkins FAILURE (operational); reports verified: True
+Finished: FAILURE</pre></section><section><h2>Build #5 · Actual offline static scan · FAILURE</h2><pre>OpenSecGate scanner evidence: PARTIAL
+OpenSecGate evaluated findings: 5
+OpenSecGate mode: scan
+OpenSecGate BLOCK (exit 3); Jenkins FAILURE (operational); reports verified: True
+Finished: FAILURE</pre></section></body></html>

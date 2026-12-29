@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "tested_utc_date": "2026-12-29",
+  "jenkins_version": "2.580.3",
+  "python_version": "3.11.18",
+  "war_sha256": "39f69dbd41d78b050183684f81e2eb581bf032ed1c529e5d8fa8884b5fd062e2",
+  "plugin_versions": {
+    "apache-httpcomponents-client-4-api": "4.5.14-269.vfa_2321039a_83",
+    "asm-api": "9.11.1-226.vff833a_e4c58e",
+    "bouncycastle-api": "2.30.1.87-312.v7904f076cdfd",
+    "branch-api": "2.1303.v9f3b_95dc329d",
+    "caffeine-api": "3.3.1-214.v18eb_56b_34920",
+    "cloudbees-folder": "6.1107.v31f8955765c8",
+    "commons-lang3-api": "3.21.0-122.v6a_ea_4fd34049",
+    "commons-text-api": "1.15.0-218.va_61573470393",
+    "credentials-binding": "728.v902a_273b_8947",
+    "credentials": "1527.v7e6fddefd489",
+    "display-url-api": "2.226.vff1391f4a_9c4",
+    "durable-task": "693.v48cb_3a_dd448a_",
+    "git-client": "6.7.3",
+    "git": "5.11.1",
+    "gson-api": "2.15.0-212.v085f60a_8093b_",
+    "instance-identity": "203.v15e81a_1b_7a_38",
+    "ionicons-api": "113.ve4e1b_0b_09616",
+    "jackson-annotations2-api": "2.23-28.v3db_d0f5f2387",
+    "jackson2-api": "2.22.4-449.v4ee9f4ec4123",
+    "jakarta-activation-api": "2.1.4-1",
+    "jakarta-mail-api": "2.1.5-1",
+    "jakarta-xml-bind-api": "4.0.9-19.v2b_a_5b_44d9a_1c",
+    "javax-activation-api": "1.2.0-8",
+    "jaxb": "2.3.9-143.v5979df3304e6",
+    "joda-time-api": "2.15.2-217.veb_c26565f52f",
+    "json-api": "20261213-235.v45ea_a_9ef118b_",
+    "mailer": "534.v1b_36f5864073",
+    "mina-sshd-api-common": "2.20.1-199.v8ce76b_c93542",
+    "mina-sshd-api-core": "2.20.1-199.v8ce76b_c93542",
+    "pipeline-build-step": "609.v509153b_3e9ed",
+    "pipeline-groovy-lib": "822.vc95f70dea_db_7",
+    "pipeline-input-step": "569.v0f8e151653c2",
+    "pipeline-milestone-step": "152.v6e22b_8cfc66c",
+    "pipeline-model-api": "2.2296.vdf475b_647b_d8",
+    "pipeline-model-definition": "2.2296.vdf475b_647b_d8",
+    "pipeline-model-extensions": "2.2296.vdf475b_647b_d8",
+    "pipeline-stage-step": "345.va_96187909426",
+    "pipeline-stage-tags-metadata": "2.2296.vdf475b_647b_d8",
+    "plain-credentials": "199.v9f8e1f741799",
+    "scm-api": "732.v830c71a_cfed3",
+    "script-security": "1436.1438.v3dc5ef7d16f2",
+    "snakeyaml-api": "2.7-152.vc672728cf536",
+    "ssh-credentials": "372.va_250881b_08cd",
+    "structs": "362.va_b_695ef4fdf9",
+    "variant": "88.ve669a_7ecb_e39",
+    "woodstox-core-api": "7.3.0-16.v017f30ed004c",
+    "workflow-aggregator": "608.v67378e9d3db_1",
+    "workflow-api": "1429.v7a_1b_efb_a_f7c5",
+    "workflow-basic-steps": "1135.va_71e373564a_3",
+    "workflow-cps": "4410.vb_cd9345ec5d5",
+    "workflow-durable-task-step": "1479.v56e587f413a_7",
+    "workflow-job": "1624.ve973eb_34e031",
+    "workflow-multibranch": "842.v3a_b_59b_57b_e6e",
+    "workflow-scm-step": "487.v41313a_96b_65d",
+    "workflow-step-api": "741.v5263d8b_93a_2b_",
+    "workflow-support": "1035.v6a_23b_e298a_5d"
+  },
+  "plugin_sha256": {
+    "apache-httpcomponents-client-4-api.jpi": "cea2f61cc72890b962fd4b767c31778c6cb30015b4a8758b4c26b62e51ca9533",
+    "asm-api.jpi": "ba315fe727be0311cd5115205a09a2abb550b73287cc4ee07af5f7ef6502f1f8",
+    "bouncycastle-api.jpi": "4ba9529593320670caa925ce3a0cc826f88c4c026ca82741193071a3786ed648",
+    "branch-api.jpi": "6ecfc3d335cec791008a2d06ca933c6ccc97db1c14a4aee5030affebb97482e0",
+    "caffeine-api.jpi": "768ed05774f12d85bf8ecff5d509f037810d1359de8b4fb1385624f6f547c90b",
+    "cloudbees-folder.jpi": "e420a2a6f15e8b2e16d38c79a4f2fdeca70cec2dff835e8ea337f3085b723f48",
+    "commons-lang3-api.jpi": "4d6194f8d3b3f2b69264f0403fe5a51846236a41f4e363f6aae45f82f7761657",
+    "commons-text-api.jpi": "ae2abdf957694f4aa39b9ba0b539edabc384f3da277551879e34ffb22fb13764",
+    "credentials-binding.jpi": "bd7d1a187e35c8e2b6619cd50f2f8c5d28aafc4ef8fd9de572fb2cfa464f466d",
+    "credentials.jpi": "2dbfb0edc891a36cdea0beb4fe2f3dfa69a8faa1fd866e7a78d0924bb44f42ba",
+    "display-url-api.jpi": "e9ebff6cb8ac7aee3df4c4c5d479cbaf7737fd28b791b9d0834458b055860eb8",
+    "durable-task.jpi": "c45425cda81208797118988245f07d264f81a4229daefbabe3781ee2e481a7d4",
+    "git-client.jpi": "156585bb9d5a663c3588fb6d074e9e26b85d993ded6794b16d03e510e821c622",
+    "git.jpi": "b9d7d72d967bbf35d6d5122de71bb6c030c01560cd3d72d0bff310ad1c6df40d",
+    "gson-api.jpi": "db390356191cd010beccf9f775c78b206b5a5d132d5c2ceda6a49dfab82dd631",
+    "instance-identity.jpi": "df2b3205a6177248f12b294650a60405f65ba2cd503ca9599b2dcb72c1de5018",
+    "ionicons-api.jpi": "9699192d2e464a44e01523b8ea498e4f41efdeacdbbbe00cbe8b400289aaa75d",
+    "jackson-annotations2-api.jpi": "791cf6f53addb5a11b4fc50e977de7d38657956b3d076a82b3000eae67c2b32c",
+    "jackson2-api.jpi": "3333380ef2117532473792dbdd1c206d68e8a2c1b534c5a5a48d1fa5920503ae",
+    "jakarta-activation-api.jpi": "e62298341742f14b374045387ba641ad8a19376793c76bdafebb4a05b5099712",
+    "jakarta-mail-api.jpi": "244735ea85a51332c079d235a5713e70d3810bea62332894002acc39914ce11b",
+    "jakarta-xml-bind-api.jpi": "2f59227936687ec00f7ea62b550e7a6e9c86cda3423f3567ffe66bbdf235ffb5",
+    "javax-activation-api.jpi": "e96e88c52edf07ba00fb45b26cc411a7a95fa3d4491aaa1a5d36637665880560",
+    "jaxb.jpi": "38ddf4cf5db61a591044130c2f7ccb2b7aa9abebc8fcd8a6953f8da550d002ed",
+    "joda-time-api.jpi": "bb645e4eb03e4f673fde9cbde10cc48c03677e3569a00b681c0355686fc8dd3d",
+    "json-api.jpi": "cc535174be6dc22f77fba35ce57c5b921557193d4524de9051857f0de7230d28",
+    "mailer.jpi": "5426a66a3f879d25fcb4baff678a28422afbabff22cd6e4f0f998fc67a3dc3fa",
+    "mina-sshd-api-common.jpi": "d9db07feb1f05b46f2595cef06d3167f9c63b5e43f2a672c61e98b2817291606",
+    "mina-sshd-api-core.jpi": "b47c79efc0d435716a6df6c5e1bdefe73e3d8ee8ea884842e203ee36ac41f532",
+    "pipeline-build-step.jpi": "76238d18c82c18eed83696f9bc4f36241280cc16ba0f6d5ae962ca428a5ca864",
+    "pipeline-groovy-lib.jpi": "a633824da17e95fe2a9f03e8d951a771c70a729e987fc51874146723f3b6343b",
+    "pipeline-input-step.jpi": "3626221b9772e10aa243bce7274b28b95669d3fb519d5dfdd1657f9243e3ce0e",
+    "pipeline-milestone-step.jpi": "cb3187809e219f01b42068f277058a818033f3cfd14da7ec59c86f028fc38386",
+    "pipeline-model-api.jpi": "5b8f945608718424af418e8b2248a87d040f09f9569cf1af764027d781c2fd4b",
+    "pipeline-model-definition.jpi": "141e9a9b3b9f6601703997212a080fbbcc425612f668ca5cd3fe1efa5a10fd6e",
+    "pipeline-model-extensions.jpi": "0ce0d5299c99f7b6ddc3d65580772d89acbc746ba360cb3848d52597f273382d",
+    "pipeline-stage-step.jpi": "2eba433b28f2dfc90519e233b14264890f97b93b78e25c664d56607141fcd94b",
+    "pipeline-stage-tags-metadata.jpi": "95e4e435a5556920495e26907bcae753f30136d7b31ac8ce1d6b0c5b40e3a559",
+    "plain-credentials.jpi": "b5e5e35cf93ad3b818a983916cbcdf3f7866699410a4df923e6a2968ecc3a448",
+    "scm-api.jpi": "9d254c19aa0c1087213ad3460e66ad273600cd6be5e336a9c22ad4c441bfba39",
+    "script-security.jpi": "16f837642f2b07f4d96c5d008d3c7bb4141bbc7a9b942e306f14dcca2eea1233",
+    "snakeyaml-api.jpi": "bfa595a283634c8dd63aa8d1b039cf3d3f52e0952048058fc0b9a4826ca06508",
+    "ssh-credentials.jpi": "7b4d035b05b331038f3dfa99ddfef0cabbacede8f0ad2a6ca9611fb0844108a9",
+    "structs.jpi": "a0a5db44f2cb082a9ec6572c088340521f033fff8c351fc7eba9ef7f07dbbf8d",
+    "variant.jpi": "5d42bd5ee1988986055c6d2151525c8623b0dcd8889acdd952b3c3443db73f6f",
+    "woodstox-core-api.jpi": "fca0ce7cd19274833df226cd6746d71ce4025b784a81bd5b8512730f5d34a9df",
+    "workflow-aggregator.jpi": "7b94227c1afa01bb262c14919ad4a333412f1b51d947c0f21909ec2daff357dc",
+    "workflow-api.jpi": "79001c37c117dc29cd2de2b19684d19e6fe77aa5439b609ba2111de5a81df9fb",
+    "workflow-basic-steps.jpi": "b511001772b6e493ef6be1101cf8f29ae41b5e4b9fb8ff4f9dbecfa97ff70b26",
+    "workflow-cps.jpi": "614e3cfd7811297c14a2bc105494f464e0a71648b3df48535e033f9a7b832b97",
+    "workflow-durable-task-step.jpi": "a0f0f1464ce3592f76d0f0079ce9fc2d4272594f995bf3d1a7ede4cd5031452e",
+    "workflow-job.jpi": "7fbdbbe2088d80fb1fd7807332179e879a1c4e85ff08a7e7b945ba9d4470fbb0",
+    "workflow-multibranch.jpi": "af26afd93b5d730d203d8f58d1e104712ad1a7ddcf6837886d3272b1c0057e46",
+    "workflow-scm-step.jpi": "532fc247cba83845df3c7fccaabfc3cb1f637729b145211728bcb974a3a67552",
+    "workflow-step-api.jpi": "746e1b2b3bb23d54dc28728b7fe5b715a1edfcf51321390032f457b28005c393",
+    "workflow-support.jpi": "9e284f3cc1e97a83996a7db1c2640044581ba2542ae1453f4a5bcfbd7b940a37"
+  },
+  "saved_bundle_sha256": {
+    "block/bundle.json": "7489229ac50118596fb4897171dff25bc7a524857092150201b2b451878a9471",
+    "clean/bundle.json": "55431a46a87ff6931049981deba3c4c3b317e95ca7def6d709f0c4ec97a61437",
+    "invalid/bundle.json": "d5e29244db42e1cb7b528df9ae24ede11e3df7b14822f89921ccc6bdfacd37f2",
+    "warn/bundle.json": "83d46e6dde93cddd088a589a68224300bffe1f84bc5f3aa44b8fe7a6e6f9435b"
+  },
+  "scope": "Disposable isolated localhost Jenkins controller; no remote/customer server, no target execution, no GitHub push. Controller API and fixed console lines only.",
+  "online_opt_in": "Deterministically tested with fake subprocess only. No new OSV network query.",
+  "screenshot": "Native screenshot unavailable due to absent Chromium executable; data is from actual controller API and exact pipeline console. Rendered comparison, if produced, is not native UI.",
+  "attempts": [
+    {
+      "label": "First controller (3.12.16): first-build environment defect reproduced",
+      "disposable_fixture_commit": "be3bdc754c42ddc7ad0a581ef529885b555e73d1",
+      "disposable_fixture_tree": "5e62d14c14a51986f7bdbca966d7b5583828c793",
+      "extension_sha256": {
+        "Jenkinsfile": "7f283560da17cb786a7e41c3f84ca30de8c2483de4c0ca67af6cd87f5a6ce2c9",
+        "scripts/jenkins_gate.py": "e68945f655579c1d8f05f2971c367be42c649329c7ca6128d435ec2c4e2ee1b1",
+        "tests/test_jenkins_gate.py": "780a5c65f873204b7d8f8419962b2ecf8e149871ff92217114b16f0e8fd9ee94",
+        "docs/JENKINS_GUIDE.md": "55af49f31427c9610f794dbaf65c3234f7b452d089ffccf0ff28c0a5fc3d164a"
+      },
+      "builds": [
+        {
+          "scenario": "clean",
+          "build": 1,
+          "status": "FAILURE",
+          "verdict": "BLOCK",
+          "exit_code": 3,
+          "report_verified": false,
+          "console_lines": [
+            "OpenSecGate mode: invalid",
+            "OpenSecGate BLOCK (exit 3); Jenkins FAILURE (operational); reports verified: False",
+            "Finished: FAILURE"
+          ]
+        },
+        {
+          "scenario": "warn",
+          "build": 2,
+          "status": "UNSTABLE",
+          "verdict": "WARN",
+          "exit_code": 1,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: SUCCESS",
+            "OpenSecGate evaluated findings: 1",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate WARN (exit 1); Jenkins UNSTABLE; reports verified: True",
+            "Finished: UNSTABLE"
+          ],
+          "completion_sha256": "780e774c6d8868d26e35bcb9d586ba438ade26f77b346aeef1181c618ca216e7",
+          "verified_file_sha256": {
+            "decision.json": "5b2f06157df434d06b0ebbb71fa8bae8dcf0d6d9269e646878e8e653896487fc",
+            "provenance.json": "d02dfc162f463c4d948fbe030736d0868e184912d07f5a7c1db7df327ab4cbf8",
+            "report.html": "c249c8cb5a7ced7409da5f3cfa62fb95cfc600fdfb03cf8c0b067c852894f8c4",
+            "report.sarif": "5b4cc0c00ec4ab9adbb7325f43d730cb94800d8722b4ed1e7af71aa482604402",
+            "report.txt": "2dfa3df153e9bf242f7f9f8fca8bd6e6785e0fde115c923063732ec34755a56b",
+            "summary.md": "e0339cb1aaba60814f6dc7c4e498816e3d5da1566a3637411e026d7a9ee99f94"
+          },
+          "provenance_mode": "saved_report_replay"
+        },
+        {
+          "scenario": "block",
+          "build": 3,
+          "status": "FAILURE",
+          "verdict": "BLOCK",
+          "exit_code": 2,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: SUCCESS",
+            "OpenSecGate evaluated findings: 13",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate BLOCK (exit 2); Jenkins FAILURE (policy); reports verified: True",
+            "Finished: FAILURE"
+          ],
+          "completion_sha256": "ad47db017cd7eaf583f4acb537dbee044a1aafa75ccd999280db13c7c1e2b521",
+          "verified_file_sha256": {
+            "decision.json": "ab9ebbefc2e428680d6c0fe7ed7ca2159ddd82cc94674b573d8eac0b562bea1a",
+            "provenance.json": "f0ca6a23b1f5170fd8dc5837ce6af575413ca4c8037f1d8e254d0f0a61d2bba7",
+            "report.html": "75da038fe4176ac254d4d53808ac7136f3c2e7bc4fde55405abaf71ac809931b",
+            "report.sarif": "6615d353ed0deddf724685b462eb9a755a8a73591a51e2e913fe18b7ca16f941",
+            "report.txt": "4970d42ba2003b7aa71ee7cf078d30235c109259e9df96b87c8c97b5707d22a8",
+            "summary.md": "5f5aa451f0b10aa43befbbcbfd3ddfd2f635ebb124abe511c3a349cbe61eb3ee"
+          },
+          "provenance_mode": "saved_report_replay"
+        },
+        {
+          "scenario": "invalid",
+          "build": 4,
+          "status": "FAILURE",
+          "verdict": "BLOCK",
+          "exit_code": 3,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: UNKNOWN",
+            "OpenSecGate evaluated findings: 0",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate BLOCK (exit 3); Jenkins FAILURE (operational); reports verified: True",
+            "Finished: FAILURE"
+          ],
+          "completion_sha256": "411abc6824bfbf50eedccffd12a2fc1a916d9f53c863054a949f944a15415a99",
+          "verified_file_sha256": {
+            "decision.json": "e0ef8881c4d335e0f07ad60c8f2941e2766f690b53f385062fd8b16263dac030",
+            "provenance.json": "93ef554dbd379bc5c9ace747a3de70fed78ee44c13eeeb04259378bbaa558ce4",
+            "report.html": "a8d87927eb6e6b60c52076941d911b4c72cf593d24a012d42255d8f47983e65a",
+            "report.sarif": "b4ce6f121d2a3cd86ee652981f58d994d1d0023d82d22ee093cbef4187f95602",
+            "report.txt": "a9f9612b9a2945e1aa5763930e0c7e55f296f357d24cbab63de1851823a365ec",
+            "summary.md": "52112206b3d10adc26b94eb6609395327544c64721deb4d4cb78bbad8b7fd7bb"
+          },
+          "provenance_mode": "invalid_input"
+        }
+      ]
+    },
+    {
+      "label": "Second clean controller (3.11.18): corrected parameter mapping",
+      "disposable_fixture_commit": "fda181f28b528635bac1ce4b8f7b368ec9750ae7",
+      "disposable_fixture_tree": "e2fa26c932a7827183f9638f78a5daebcb304a22",
+      "extension_sha256": {
+        "Jenkinsfile": "25c28c19d0d01f8937ee2e23ba104c62df482805ceede1533f3b316d4e926d0c",
+        "scripts/jenkins_gate.py": "e68945f655579c1d8f05f2971c367be42c649329c7ca6128d435ec2c4e2ee1b1",
+        "tests/test_jenkins_gate.py": "780a5c65f873204b7d8f8419962b2ecf8e149871ff92217114b16f0e8fd9ee94",
+        "docs/JENKINS_GUIDE.md": "55af49f31427c9610f794dbaf65c3234f7b452d089ffccf0ff28c0a5fc3d164a"
+      },
+      "builds": [
+        {
+          "scenario": "clean",
+          "build": 1,
+          "status": "SUCCESS",
+          "verdict": "PASS",
+          "exit_code": 0,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: SUCCESS",
+            "OpenSecGate evaluated findings: 0",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate PASS (exit 0); Jenkins SUCCESS; reports verified: True",
+            "Finished: SUCCESS"
+          ],
+          "controller_api_status": "SUCCESS",
+          "duration_ms": 3045,
+          "completion_sha256": "55b717c180486a7f241f377f51f4cb984c5a26f2bdfeb9c93a02c87b0dfda984",
+          "verified_file_sha256": {
+            "decision.json": "0c6e58b748cd1502574be3b075fab5bc9ed9b19763b36880210271ac2d738d91",
+            "provenance.json": "3233c2896d70c37f83da7ee46d45edb1cb90f060782c02e6edc1656ad7b3efd3",
+            "report.html": "8e44d2c3fb48a9ad579aa68a915232db19447eded18cece82a4f0e4c50c9ce45",
+            "report.sarif": "bd3c1cd2f4452d0b97bd461493c8f89e5ba33a35dca5a55d46c3540e17e114e6",
+            "report.txt": "8750fdc7f0a7cfdf83482c32c7e8398c93509b86cbabf9618ce9ccc022d0457b",
+            "summary.md": "20de0314bf00b936c77fcb3e59b3ce5085e0d63815c748ee7cc2f5b37bfb1d8b"
+          },
+          "provenance_mode": "saved_report_replay"
+        },
+        {
+          "scenario": "warn",
+          "build": 2,
+          "status": "UNSTABLE",
+          "verdict": "WARN",
+          "exit_code": 1,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: SUCCESS",
+            "OpenSecGate evaluated findings: 1",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate WARN (exit 1); Jenkins UNSTABLE; reports verified: True",
+            "Finished: UNSTABLE"
+          ],
+          "controller_api_status": "UNSTABLE",
+          "duration_ms": 734,
+          "completion_sha256": "780e774c6d8868d26e35bcb9d586ba438ade26f77b346aeef1181c618ca216e7",
+          "verified_file_sha256": {
+            "decision.json": "5b2f06157df434d06b0ebbb71fa8bae8dcf0d6d9269e646878e8e653896487fc",
+            "provenance.json": "d02dfc162f463c4d948fbe030736d0868e184912d07f5a7c1db7df327ab4cbf8",
+            "report.html": "c249c8cb5a7ced7409da5f3cfa62fb95cfc600fdfb03cf8c0b067c852894f8c4",
+            "report.sarif": "5b4cc0c00ec4ab9adbb7325f43d730cb94800d8722b4ed1e7af71aa482604402",
+            "report.txt": "2dfa3df153e9bf242f7f9f8fca8bd6e6785e0fde115c923063732ec34755a56b",
+            "summary.md": "e0339cb1aaba60814f6dc7c4e498816e3d5da1566a3637411e026d7a9ee99f94"
+          },
+          "provenance_mode": "saved_report_replay"
+        },
+        {
+          "scenario": "block",
+          "build": 3,
+          "status": "FAILURE",
+          "verdict": "BLOCK",
+          "exit_code": 2,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: SUCCESS",
+            "OpenSecGate evaluated findings: 13",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate BLOCK (exit 2); Jenkins FAILURE (policy); reports verified: True",
+            "Finished: FAILURE"
+          ],
+          "controller_api_status": "FAILURE",
+          "duration_ms": 856,
+          "completion_sha256": "ad47db017cd7eaf583f4acb537dbee044a1aafa75ccd999280db13c7c1e2b521",
+          "verified_file_sha256": {
+            "decision.json": "ab9ebbefc2e428680d6c0fe7ed7ca2159ddd82cc94674b573d8eac0b562bea1a",
+            "provenance.json": "f0ca6a23b1f5170fd8dc5837ce6af575413ca4c8037f1d8e254d0f0a61d2bba7",
+            "report.html": "75da038fe4176ac254d4d53808ac7136f3c2e7bc4fde55405abaf71ac809931b",
+            "report.sarif": "6615d353ed0deddf724685b462eb9a755a8a73591a51e2e913fe18b7ca16f941",
+            "report.txt": "4970d42ba2003b7aa71ee7cf078d30235c109259e9df96b87c8c97b5707d22a8",
+            "summary.md": "5f5aa451f0b10aa43befbbcbfd3ddfd2f635ebb124abe511c3a349cbe61eb3ee"
+          },
+          "provenance_mode": "saved_report_replay"
+        },
+        {
+          "scenario": "invalid",
+          "build": 4,
+          "status": "FAILURE",
+          "verdict": "BLOCK",
+          "exit_code": 3,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: UNKNOWN",
+            "OpenSecGate evaluated findings: 0",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate BLOCK (exit 3); Jenkins FAILURE (operational); reports verified: True",
+            "Finished: FAILURE"
+          ],
+          "controller_api_status": "FAILURE",
+          "duration_ms": 692,
+          "completion_sha256": "411abc6824bfbf50eedccffd12a2fc1a916d9f53c863054a949f944a15415a99",
+          "verified_file_sha256": {
+            "decision.json": "e0ef8881c4d335e0f07ad60c8f2941e2766f690b53f385062fd8b16263dac030",
+            "provenance.json": "93ef554dbd379bc5c9ace747a3de70fed78ee44c13eeeb04259378bbaa558ce4",
+            "report.html": "a8d87927eb6e6b60c52076941d911b4c72cf593d24a012d42255d8f47983e65a",
+            "report.sarif": "b4ce6f121d2a3cd86ee652981f58d994d1d0023d82d22ee093cbef4187f95602",
+            "report.txt": "a9f9612b9a2945e1aa5763930e0c7e55f296f357d24cbab63de1851823a365ec",
+            "summary.md": "52112206b3d10adc26b94eb6609395327544c64721deb4d4cb78bbad8b7fd7bb"
+          },
+          "provenance_mode": "invalid_input"
+        }
+      ]
+    },
+    {
+      "label": "Final clean controller (3.11.18): explicit opt-in implemented, replay matrix plus actual offline scan",
+      "disposable_fixture_commit": "cca1a9a6e170877b6d3916acbadcfc43654cf670",
+      "disposable_fixture_tree": "b9860254fbdc0e520081eb9f54635e0b48397db1",
+      "extension_sha256": {
+        "Jenkinsfile": "325f35efc67e106478201d684bd3e84c609b549e261fec8de78b3e214bc14e27",
+        "scripts/jenkins_gate.py": "016492b69858e39c281def878107bf674d0687060e9ac025867365ede4fc7b2c",
+        "tests/test_jenkins_gate.py": "470961e224a893e6685ae2a48b2a3dd77713442bbbc888f99db57085a8a26ac2",
+        "docs/JENKINS_GUIDE.md": "29f97343f258f41949b7436a1244e3d54218608ccd3ad442d9547f36556c1e01"
+      },
+      "builds": [
+        {
+          "scenario": "clean",
+          "build": 1,
+          "status": "SUCCESS",
+          "verdict": "PASS",
+          "exit_code": 0,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: SUCCESS",
+            "OpenSecGate evaluated findings: 0",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate PASS (exit 0); Jenkins SUCCESS; reports verified: True",
+            "Finished: SUCCESS"
+          ],
+          "controller_api_status": "SUCCESS",
+          "duration_ms": 3421,
+          "completion_sha256": "55b717c180486a7f241f377f51f4cb984c5a26f2bdfeb9c93a02c87b0dfda984",
+          "verified_file_sha256": {
+            "decision.json": "0c6e58b748cd1502574be3b075fab5bc9ed9b19763b36880210271ac2d738d91",
+            "provenance.json": "3233c2896d70c37f83da7ee46d45edb1cb90f060782c02e6edc1656ad7b3efd3",
+            "report.html": "8e44d2c3fb48a9ad579aa68a915232db19447eded18cece82a4f0e4c50c9ce45",
+            "report.sarif": "bd3c1cd2f4452d0b97bd461493c8f89e5ba33a35dca5a55d46c3540e17e114e6",
+            "report.txt": "8750fdc7f0a7cfdf83482c32c7e8398c93509b86cbabf9618ce9ccc022d0457b",
+            "summary.md": "20de0314bf00b936c77fcb3e59b3ce5085e0d63815c748ee7cc2f5b37bfb1d8b"
+          },
+          "provenance_mode": "saved_report_replay"
+        },
+        {
+          "scenario": "warn",
+          "build": 2,
+          "status": "UNSTABLE",
+          "verdict": "WARN",
+          "exit_code": 1,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: SUCCESS",
+            "OpenSecGate evaluated findings: 1",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate WARN (exit 1); Jenkins UNSTABLE; reports verified: True",
+            "Finished: UNSTABLE"
+          ],
+          "controller_api_status": "UNSTABLE",
+          "duration_ms": 894,
+          "completion_sha256": "780e774c6d8868d26e35bcb9d586ba438ade26f77b346aeef1181c618ca216e7",
+          "verified_file_sha256": {
+            "decision.json": "5b2f06157df434d06b0ebbb71fa8bae8dcf0d6d9269e646878e8e653896487fc",
+            "provenance.json": "d02dfc162f463c4d948fbe030736d0868e184912d07f5a7c1db7df327ab4cbf8",
+            "report.html": "c249c8cb5a7ced7409da5f3cfa62fb95cfc600fdfb03cf8c0b067c852894f8c4",
+            "report.sarif": "5b4cc0c00ec4ab9adbb7325f43d730cb94800d8722b4ed1e7af71aa482604402",
+            "report.txt": "2dfa3df153e9bf242f7f9f8fca8bd6e6785e0fde115c923063732ec34755a56b",
+            "summary.md": "e0339cb1aaba60814f6dc7c4e498816e3d5da1566a3637411e026d7a9ee99f94"
+          },
+          "provenance_mode": "saved_report_replay"
+        },
+        {
+          "scenario": "block",
+          "build": 3,
+          "status": "FAILURE",
+          "verdict": "BLOCK",
+          "exit_code": 2,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: SUCCESS",
+            "OpenSecGate evaluated findings: 13",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate BLOCK (exit 2); Jenkins FAILURE (policy); reports verified: True",
+            "Finished: FAILURE"
+          ],
+          "controller_api_status": "FAILURE",
+          "duration_ms": 791,
+          "completion_sha256": "ad47db017cd7eaf583f4acb537dbee044a1aafa75ccd999280db13c7c1e2b521",
+          "verified_file_sha256": {
+            "decision.json": "ab9ebbefc2e428680d6c0fe7ed7ca2159ddd82cc94674b573d8eac0b562bea1a",
+            "provenance.json": "f0ca6a23b1f5170fd8dc5837ce6af575413ca4c8037f1d8e254d0f0a61d2bba7",
+            "report.html": "75da038fe4176ac254d4d53808ac7136f3c2e7bc4fde55405abaf71ac809931b",
+            "report.sarif": "6615d353ed0deddf724685b462eb9a755a8a73591a51e2e913fe18b7ca16f941",
+            "report.txt": "4970d42ba2003b7aa71ee7cf078d30235c109259e9df96b87c8c97b5707d22a8",
+            "summary.md": "5f5aa451f0b10aa43befbbcbfd3ddfd2f635ebb124abe511c3a349cbe61eb3ee"
+          },
+          "provenance_mode": "saved_report_replay"
+        },
+        {
+          "scenario": "invalid",
+          "build": 4,
+          "status": "FAILURE",
+          "verdict": "BLOCK",
+          "exit_code": 3,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: UNKNOWN",
+            "OpenSecGate evaluated findings: 0",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate BLOCK (exit 3); Jenkins FAILURE (operational); reports verified: True",
+            "Finished: FAILURE"
+          ],
+          "controller_api_status": "FAILURE",
+          "duration_ms": 692,
+          "completion_sha256": "411abc6824bfbf50eedccffd12a2fc1a916d9f53c863054a949f944a15415a99",
+          "verified_file_sha256": {
+            "decision.json": "e0ef8881c4d335e0f07ad60c8f2941e2766f690b53f385062fd8b16263dac030",
+            "provenance.json": "93ef554dbd379bc5c9ace747a3de70fed78ee44c13eeeb04259378bbaa558ce4",
+            "report.html": "a8d87927eb6e6b60c52076941d911b4c72cf593d24a012d42255d8f47983e65a",
+            "report.sarif": "b4ce6f121d2a3cd86ee652981f58d994d1d0023d82d22ee093cbef4187f95602",
+            "report.txt": "a9f9612b9a2945e1aa5763930e0c7e55f296f357d24cbab63de1851823a365ec",
+            "summary.md": "52112206b3d10adc26b94eb6609395327544c64721deb4d4cb78bbad8b7fd7bb"
+          },
+          "provenance_mode": "invalid_input"
+        },
+        {
+          "scenario": "offline-scan",
+          "build": 5,
+          "status": "FAILURE",
+          "verdict": "BLOCK",
+          "exit_code": 3,
+          "report_verified": true,
+          "console_lines": [
+            "OpenSecGate scanner evidence: PARTIAL",
+            "OpenSecGate evaluated findings: 5",
+            "OpenSecGate mode: scan",
+            "OpenSecGate BLOCK (exit 3); Jenkins FAILURE (operational); reports verified: True",
+            "Finished: FAILURE"
+          ],
+          "controller_api_status": "FAILURE",
+          "duration_ms": 5819,
+          "completion_sha256": "bb8e744c18abe7f92d17434d615aa8887dc79dd5d8567d55475b506765fb39db",
+          "verified_file_sha256": {
+            "decision.json": "47b5a5338739927cccc0cb7db51bf2d5324907c7b5db91b3ec0d2a38e7113051",
+            "provenance.json": "785255a5f40f109f5f1f453c97cf15b299051f14d2a72712f769f5392c076a28",
+            "report.html": "8efafed5892e555ef3819ec44b120c249ead65e11e18fa7fd7d990e42d225a3f",
+            "report.sarif": "6533328e0e39d70774621407c707d6664d8bceb66d508c92451a61fff4b37fc0",
+            "report.txt": "455218ab5172b44de3c165a4bc77d42bb382aff0e538b39950f910b33c86b31f",
+            "summary.md": "249fe94ee91fd8f3d413dbca457ba07ca612336f13771f6a9a9ae82680ff0ac6"
+          },
+          "provenance_mode": "local_static_scan",
+          "osv_network": false,
+          "snapshot_sha256": "a0b3d15cb149e9ae557382dffe05b5c1a3bf236c36611613abcf237cd9da4510",
+          "scanner_results": [
+            {
+              "exit_code": 0,
+              "expected_version": "1.190.0",
+              "reason": "SCAN_REPORTED",
+              "scanner": "semgrep",
+              "status": "SUCCESS",
+              "target_count": 1,
+              "version_verified": true
+            },
+            {
+              "exit_code": 127,
+              "expected_version": "2.8.1",
+              "reason": "COVERAGE_UNVERIFIED",
+              "scanner": "osv-scanner",
+              "status": "FAILED",
+              "target_count": 1,
+              "version_verified": true
+            },
+            {
+              "exit_code": 23,
+              "expected_version": "8.30.1",
+              "reason": "SCAN_REPORTED",
+              "scanner": "gitleaks",
+              "status": "SUCCESS",
+              "target_count": 4,
+              "version_verified": true
+            },
+            {
+              "exit_code": 14,
+              "expected_version": "1.33.1",
+              "reason": "SCAN_REPORTED",
+              "scanner": "zizmor",
+              "status": "SUCCESS",
+              "target_count": 1,
+              "version_verified": true
+            }
+          ]
+        }
+      ],
+      "controller_api": {
+        "_class": "org.jenkinsci.plugins.workflow.job.WorkflowJob",
+        "name": "OpenSecGate-Jenkins-Pilot",
+        "builds": [
+          {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "duration": 5819,
+            "number": 5,
+            "result": "FAILURE"
+          },
+          {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "duration": 692,
+            "number": 4,
+            "result": "FAILURE"
+          },
+          {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "duration": 791,
+            "number": 3,
+            "result": "FAILURE"
+          },
+          {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "duration": 894,
+            "number": 2,
+            "result": "UNSTABLE"
+          },
+          {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "duration": 3421,
+            "number": 1,
+            "result": "SUCCESS"
+          }
+        ],
+        "jenkins_version": "2.580.3"
+      },
+      "source_sha256": {
+        "policy.yml": "a24af89e24334761c539d49cf9e037196adb660ea225da9e1543cc5c59b10749",
+        "src/opensecgate/runner.py": "0fd3bde100217c78669474f3574371b01e426c5d027f6f9a1241560fdbdd4f26",
+        "src/opensecgate/cli.py": "088f8f5a20e953c74e16eb2fecc2fd89cce68d8029bdc56a0d73a5aa88927ec7",
+        "scripts/action_entry.py": "7bbf19a2cd4e9a958d0f641996c395570f45682d6deb53d0a6c0c8c5f07541e5",
+        "scripts/stage5_demo.py": "2dbaf354b607081f154b82cb8317e99270138ae628a7b571e33c2deb9364e563",
+        "config/scanner-versions.json": "223e1574daed9f013e2335f67b73790fdcb98e939bfb3f128bbe96d3cea123ca",
+        "Jenkinsfile": "325f35efc67e106478201d684bd3e84c609b549e261fec8de78b3e214bc14e27",
+        "scripts/jenkins_gate.py": "016492b69858e39c281def878107bf674d0687060e9ac025867365ede4fc7b2c"
+      }
+    },
+    {
+      "label": "Parity clean controller (3.11.18): explicit context, scan date and bounded timeout parameters; replay matrix plus actual dated offline scan",
+      "disposable_fixture_commit": "f5837a9d320edd7efa949680cf4449f5d3ed2f4b",
+      "disposable_fixture_tree": "3001b6b201e5352a1b758e465c91ca23c15506a4",
+      "extension_sha256": {
+        "Jenkinsfile": "61509977dbfbcd8b2af01005028c9e2b01fb986e4c96a574acbde29ad8897f66",
+        "scripts/jenkins_gate.py": "be4bb225f1546fa8f25195aef44b3d0cd0a429f2970a9dc2db7f4dfa44a4c2d3",
+        "tests/test_jenkins_gate.py": "a461d9e7e50572c65b3f2da125b7fcbe35fa9e17ea20169862b7d7d79afceaed",
+        "docs/JENKINS_GUIDE.md": "eee4b2329e4968031d1bf3d220606ddf533173a3fad4179d13dcf942b9ce53ee"
+      },
+      "source_sha256": {
+        "policy.yml": "a24af89e24334761c539d49cf9e037196adb660ea225da9e1543cc5c59b10749",
+        "src/opensecgate/runner.py": "0fd3bde100217c78669474f3574371b01e426c5d027f6f9a1241560fdbdd4f26",
+        "src/opensecgate/cli.py": "088f8f5a20e953c74e16eb2fecc2fd89cce68d8029bdc56a0d73a5aa88927ec7",
+        "scripts/action_entry.py": "7bbf19a2cd4e9a958d0f641996c395570f45682d6deb53d0a6c0c8c5f07541e5",
+        "scripts/stage5_demo.py": "2dbaf354b607081f154b82cb8317e99270138ae628a7b571e33c2deb9364e563",
+        "config/scanner-versions.json": "223e1574daed9f013e2335f67b73790fdcb98e939bfb3f128bbe96d3cea123ca",
+        "Jenkinsfile": "61509977dbfbcd8b2af01005028c9e2b01fb986e4c96a574acbde29ad8897f66",
+        "scripts/jenkins_gate.py": "be4bb225f1546fa8f25195aef44b3d0cd0a429f2970a9dc2db7f4dfa44a4c2d3"
+      },
+      "controller_api": {
+        "_class": "org.jenkinsci.plugins.workflow.job.WorkflowJob",
+        "name": "OpenSecGate-Jenkins-Pilot",
+        "builds": [
+          {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "duration": 4829,
+            "number": 5,
+            "result": "FAILURE"
+          },
+          {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "duration": 696,
+            "number": 4,
+            "result": "FAILURE"
+          },
+          {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "duration": 811,
+            "number": 3,
+            "result": "FAILURE"
+          },
+          {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "duration": 788,
+            "number": 2,
+            "result": "UNSTABLE"
+          },
+          {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "duration": 3407,
+            "number": 1,
+            "result": "SUCCESS"
+          }
+        ],
+        "jenkins_version": "2.580.3"
+      },
+      "builds": [
+        {
+          "scenario": "clean",
+          "build": 1,
+          "status": "SUCCESS",
+          "verdict": "PASS",
+          "exit_code": 0,
+          "report_verified": true,
+          "controller_api_status": "SUCCESS",
+          "duration_ms": 3407,
+          "console_lines": [
+            "OpenSecGate scanner evidence: SUCCESS",
+            "OpenSecGate evaluated findings: 0",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate PASS (exit 0); Jenkins SUCCESS; reports verified: True",
+            "Finished: SUCCESS"
+          ],
+          "completion_sha256": "55b717c180486a7f241f377f51f4cb984c5a26f2bdfeb9c93a02c87b0dfda984",
+          "verified_file_sha256": {
+            "decision.json": "0c6e58b748cd1502574be3b075fab5bc9ed9b19763b36880210271ac2d738d91",
+            "provenance.json": "3233c2896d70c37f83da7ee46d45edb1cb90f060782c02e6edc1656ad7b3efd3",
+            "report.html": "8e44d2c3fb48a9ad579aa68a915232db19447eded18cece82a4f0e4c50c9ce45",
+            "report.sarif": "bd3c1cd2f4452d0b97bd461493c8f89e5ba33a35dca5a55d46c3540e17e114e6",
+            "report.txt": "8750fdc7f0a7cfdf83482c32c7e8398c93509b86cbabf9618ce9ccc022d0457b",
+            "summary.md": "20de0314bf00b936c77fcb3e59b3ce5085e0d63815c748ee7cc2f5b37bfb1d8b"
+          },
+          "provenance_mode": "saved_report_replay",
+          "as_of": "2026-12-23"
+        },
+        {
+          "scenario": "warn",
+          "build": 2,
+          "status": "UNSTABLE",
+          "verdict": "WARN",
+          "exit_code": 1,
+          "report_verified": true,
+          "controller_api_status": "UNSTABLE",
+          "duration_ms": 788,
+          "console_lines": [
+            "OpenSecGate scanner evidence: SUCCESS",
+            "OpenSecGate evaluated findings: 1",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate WARN (exit 1); Jenkins UNSTABLE; reports verified: True",
+            "Finished: UNSTABLE"
+          ],
+          "completion_sha256": "780e774c6d8868d26e35bcb9d586ba438ade26f77b346aeef1181c618ca216e7",
+          "verified_file_sha256": {
+            "decision.json": "5b2f06157df434d06b0ebbb71fa8bae8dcf0d6d9269e646878e8e653896487fc",
+            "provenance.json": "d02dfc162f463c4d948fbe030736d0868e184912d07f5a7c1db7df327ab4cbf8",
+            "report.html": "c249c8cb5a7ced7409da5f3cfa62fb95cfc600fdfb03cf8c0b067c852894f8c4",
+            "report.sarif": "5b4cc0c00ec4ab9adbb7325f43d730cb94800d8722b4ed1e7af71aa482604402",
+            "report.txt": "2dfa3df153e9bf242f7f9f8fca8bd6e6785e0fde115c923063732ec34755a56b",
+            "summary.md": "e0339cb1aaba60814f6dc7c4e498816e3d5da1566a3637411e026d7a9ee99f94"
+          },
+          "provenance_mode": "saved_report_replay",
+          "as_of": "2026-12-23"
+        },
+        {
+          "scenario": "block",
+          "build": 3,
+          "status": "FAILURE",
+          "verdict": "BLOCK",
+          "exit_code": 2,
+          "report_verified": true,
+          "controller_api_status": "FAILURE",
+          "duration_ms": 811,
+          "console_lines": [
+            "OpenSecGate scanner evidence: SUCCESS",
+            "OpenSecGate evaluated findings: 13",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate BLOCK (exit 2); Jenkins FAILURE (policy); reports verified: True",
+            "Finished: FAILURE"
+          ],
+          "completion_sha256": "ad47db017cd7eaf583f4acb537dbee044a1aafa75ccd999280db13c7c1e2b521",
+          "verified_file_sha256": {
+            "decision.json": "ab9ebbefc2e428680d6c0fe7ed7ca2159ddd82cc94674b573d8eac0b562bea1a",
+            "provenance.json": "f0ca6a23b1f5170fd8dc5837ce6af575413ca4c8037f1d8e254d0f0a61d2bba7",
+            "report.html": "75da038fe4176ac254d4d53808ac7136f3c2e7bc4fde55405abaf71ac809931b",
+            "report.sarif": "6615d353ed0deddf724685b462eb9a755a8a73591a51e2e913fe18b7ca16f941",
+            "report.txt": "4970d42ba2003b7aa71ee7cf078d30235c109259e9df96b87c8c97b5707d22a8",
+            "summary.md": "5f5aa451f0b10aa43befbbcbfd3ddfd2f635ebb124abe511c3a349cbe61eb3ee"
+          },
+          "provenance_mode": "saved_report_replay",
+          "as_of": "2026-12-23"
+        },
+        {
+          "scenario": "invalid",
+          "build": 4,
+          "status": "FAILURE",
+          "verdict": "BLOCK",
+          "exit_code": 3,
+          "report_verified": true,
+          "controller_api_status": "FAILURE",
+          "duration_ms": 696,
+          "console_lines": [
+            "OpenSecGate scanner evidence: UNKNOWN",
+            "OpenSecGate evaluated findings: 0",
+            "OpenSecGate mode: evaluate",
+            "OpenSecGate BLOCK (exit 3); Jenkins FAILURE (operational); reports verified: True",
+            "Finished: FAILURE"
+          ],
+          "completion_sha256": "411abc6824bfbf50eedccffd12a2fc1a916d9f53c863054a949f944a15415a99",
+          "verified_file_sha256": {
+            "decision.json": "e0ef8881c4d335e0f07ad60c8f2941e2766f690b53f385062fd8b16263dac030",
+            "provenance.json": "93ef554dbd379bc5c9ace747a3de70fed78ee44c13eeeb04259378bbaa558ce4",
+            "report.html": "a8d87927eb6e6b60c52076941d911b4c72cf593d24a012d42255d8f47983e65a",
+            "report.sarif": "b4ce6f121d2a3cd86ee652981f58d994d1d0023d82d22ee093cbef4187f95602",
+            "report.txt": "a9f9612b9a2945e1aa5763930e0c7e55f296f357d24cbab63de1851823a365ec",
+            "summary.md": "52112206b3d10adc26b94eb6609395327544c64721deb4d4cb78bbad8b7fd7bb"
+          },
+          "provenance_mode": "invalid_input",
+          "as_of": null
+        },
+        {
+          "scenario": "offline-scan",
+          "build": 5,
+          "status": "FAILURE",
+          "verdict": "BLOCK",
+          "exit_code": 3,
+          "report_verified": true,
+          "controller_api_status": "FAILURE",
+          "duration_ms": 4829,
+          "console_lines": [
+            "OpenSecGate scanner evidence: PARTIAL",
+            "OpenSecGate evaluated findings: 5",
+            "OpenSecGate mode: scan",
+            "OpenSecGate BLOCK (exit 3); Jenkins FAILURE (operational); reports verified: True",
+            "Finished: FAILURE"
+          ],
+          "completion_sha256": "1a3b2c00619b420732f7e676b9dfb1ec63d2a1ad3661220066b8d9834454f816",
+          "verified_file_sha256": {
+            "decision.json": "594dfce8b8d456b479a616240359b615410d2ca53f0f8cb1fea3071bdaca7269",
+            "provenance.json": "785255a5f40f109f5f1f453c97cf15b299051f14d2a72712f769f5392c076a28",
+            "report.html": "03f747690f40fa84cf8bce417311feef0369068c99ec7af3fb2049699bd9c8fc",
+            "report.sarif": "6533328e0e39d70774621407c707d6664d8bceb66d508c92451a61fff4b37fc0",
+            "report.txt": "27d5229fbeb82eaf45d3b87fb34193721688d2d4af743e69757b3006db82ebf8",
+            "summary.md": "249fe94ee91fd8f3d413dbca457ba07ca612336f13771f6a9a9ae82680ff0ac6"
+          },
+          "provenance_mode": "local_static_scan",
+          "as_of": "2026-12-23",
+          "osv_network": false,
+          "snapshot_sha256": "a0b3d15cb149e9ae557382dffe05b5c1a3bf236c36611613abcf237cd9da4510",
+          "scanner_results": [
+            {
+              "exit_code": 0,
+              "expected_version": "1.190.0",
+              "reason": "SCAN_REPORTED",
+              "scanner": "semgrep",
+              "status": "SUCCESS",
+              "target_count": 1,
+              "version_verified": true
+            },
+            {
+              "exit_code": 127,
+              "expected_version": "2.8.1",
+              "reason": "COVERAGE_UNVERIFIED",
+              "scanner": "osv-scanner",
+              "status": "FAILED",
+              "target_count": 1,
+              "version_verified": true
+            },
+            {
+              "exit_code": 23,
+              "expected_version": "8.30.1",
+              "reason": "SCAN_REPORTED",
+              "scanner": "gitleaks",
+              "status": "SUCCESS",
+              "target_count": 4,
+              "version_verified": true
+            },
+            {
+              "exit_code": 14,
+              "expected_version": "1.33.1",
+              "reason": "SCAN_REPORTED",
+              "scanner": "zizmor",
+              "status": "SUCCESS",
+              "target_count": 1,
+              "version_verified": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "policy.yml": "a24af89e24334761c539d49cf9e037196adb660ea225da9e1543cc5c59b10749",
+    "src/opensecgate/runner.py": "0fd3bde100217c78669474f3574371b01e426c5d027f6f9a1241560fdbdd4f26",
+    "src/opensecgate/cli.py": "088f8f5a20e953c74e16eb2fecc2fd89cce68d8029bdc56a0d73a5aa88927ec7",
+    "scripts/action_entry.py": "7bbf19a2cd4e9a958d0f641996c395570f45682d6deb53d0a6c0c8c5f07541e5",
+    "scripts/stage5_demo.py": "2dbaf354b607081f154b82cb8317e99270138ae628a7b571e33c2deb9364e563",
+    "config/scanner-versions.json": "223e1574daed9f013e2335f67b73790fdcb98e939bfb3f128bbe96d3cea123ca",
+    "Jenkinsfile": "61509977dbfbcd8b2af01005028c9e2b01fb986e4c96a574acbde29ad8897f66",
+    "scripts/jenkins_gate.py": "be4bb225f1546fa8f25195aef44b3d0cd0a429f2970a9dc2db7f4dfa44a4c2d3"
+  },
+  "controller_api_final": {
+    "_class": "org.jenkinsci.plugins.workflow.job.WorkflowJob",
+    "name": "OpenSecGate-Jenkins-Pilot",
+    "builds": [
+      {
+        "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+        "building": false,
+        "duration": 4829,
+        "number": 5,
+        "result": "FAILURE"
+      },
+      {
+        "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+        "building": false,
+        "duration": 696,
+        "number": 4,
+        "result": "FAILURE"
+      },
+      {
+        "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+        "building": false,
+        "duration": 811,
+        "number": 3,
+        "result": "FAILURE"
+      },
+      {
+        "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+        "building": false,
+        "duration": 788,
+        "number": 2,
+        "result": "UNSTABLE"
+      },
+      {
+        "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+        "building": false,
+        "duration": 3407,
+        "number": 1,
+        "result": "SUCCESS"
+      }
+    ],
+    "jenkins_version": "2.580.3"
+  },
+  "status_contract": {
+    "0": "PASS/SUCCESS",
+    "1": "WARN/UNSTABLE",
+    "2": "policy BLOCK/FAILURE",
+    "3": "operational BLOCK/FAILURE"
+  },
+  "first_build_defect": "On the initial controller a supplied parameter was undefined before Declarative Pipeline registered the job parameters, so Jenkins filtered the initial environment. Explicit fixed withEnv parameter mapping corrected the first run; no global keepUndefinedParameters security setting changed.",
+  "fixture_reports_sha256": {
+    "block/bundle.json": "7489229ac50118596fb4897171dff25bc7a524857092150201b2b451878a9471",
+    "block/gitleaks.json": "56b8af93716a1fa1cd37cf0db71f673249b2ed87c06c2b8b690b01f0fe5f3bdf",
+    "block/osv.json": "34d0fb45ec283e75af17606f209279eacd9a8f3502a997b2d8857fedd6328b61",
+    "block/semgrep.sarif": "d205449db945d5371d7be0804b0276a78d742567a998ee813a60427600e06839",
+    "block/zizmor.json": "9307b58be3c374a4926ffbae82989d50e4e0ad6d6f5dd09f28e7b2e6d311daca",
+    "clean/bundle.json": "55431a46a87ff6931049981deba3c4c3b317e95ca7def6d709f0c4ec97a61437",
+    "clean/gitleaks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "clean/osv.json": "54345d5194d238b6017d0f3181f392109ce35023cc6b4bdfa8c134943dcb578e",
+    "clean/semgrep.sarif": "85ed787e3389c9a76b8a8f39696c42dd6abaa1c5f907c920290d84ed3eb3c392",
+    "clean/zizmor.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "gitleaks.toml": "891073c3e37cf5bfb911b2868f7092abb1499476780483a9885c3d4019ed9d8f",
+    "invalid/bundle.json": "d5e29244db42e1cb7b528df9ae24ede11e3df7b14822f89921ccc6bdfacd37f2",
+    "invalid/gitleaks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "invalid/osv.json": "54345d5194d238b6017d0f3181f392109ce35023cc6b4bdfa8c134943dcb578e",
+    "invalid/semgrep.sarif": "85ed787e3389c9a76b8a8f39696c42dd6abaa1c5f907c920290d84ed3eb3c392",
+    "invalid/zizmor.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "semgrep.yml": "50f9cd9a8b6c7bda4478de7e5468dbbecf57c0475057817f5aaed39fbede49c9",
+    "warn/bundle.json": "83d46e6dde93cddd088a589a68224300bffe1f84bc5f3aa44b8fe7a6e6f9435b",
+    "warn/gitleaks.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "warn/osv.json": "54345d5194d238b6017d0f3181f392109ce35023cc6b4bdfa8c134943dcb578e",
+    "warn/semgrep.sarif": "d205449db945d5371d7be0804b0276a78d742567a998ee813a60427600e06839",
+    "warn/zizmor.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "offline_scan_scope": "Synthetic target only, offline with missing reviewed OSV database. Semgrep, Gitleaks and zizmor executed; OSV incomplete (exit 127). Network opt-in false. Verified operational block intentionally fails.",
+  "date_parity": "Previous actual offline scan used default 2026-12-29; parity run explicitly set OSG_AS_OF=2026-12-23 to match hosted GitHub fixture. Replayed bundle date remains read-only.",
+  "final_normalized_zip": {
+    "name": "stage-5-jenkins-final-normalized.zip",
+    "sha256": "a59fccfb115bc646b765c4007b9819a12b921b8234ca403d833e995ed933028a",
+    "files": 35,
+    "all_completion_hashes_verified": true
+  }
+}

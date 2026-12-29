@@ -24,7 +24,7 @@ This checklist is the quick reference for the current development sequence. The 
 | 4 | Decision engine | Merged in [PR #18](https://github.com/ymmiah/OpenSecGate/pull/18); all three post-merge checks passed. |
 | 5 | CLI, GitHub Action and deployment | Implementation and controlled acceptance in progress; see [Stage 5 integration](STAGE_5_INTEGRATION.md) |
 | 6 | Research evaluation | Not started |
-| Extension | Jenkins compatibility | Planned outside the original assessed platform scope |
+| Extension | Jenkins compatibility | Optional implementation and real controller comparison verified; provider switching remains separate |
 
 ## 2. Development sequence
 
@@ -135,15 +135,15 @@ This is a proposed development checkpoint, not a percentage of an academic mark.
 - [ ] 6.07 — Preserve results, versions, fixtures and evaluation limitations.
 - [ ] 6.08 — Complete evaluation documentation and final demonstration.
 
-### Future extension — Jenkins
+### Optional extension — Jenkins
 
 This is not a prerequisite for the assessed GitHub Actions evaluation.
 
-- [ ] J.01 — Configure a compatible Jenkins agent and shared test environment.
-- [ ] J.02 — Add a Jenkinsfile that reuses shared CI commands.
-- [ ] J.03 — Compare both providers against the same commit and test inputs.
-- [ ] J.04 — Verify trusted GitHub status reporting, failure blocking and controlled provider handover.
-- [ ] J.05 — Document switching, rollback and evidence; keep the research baseline unchanged.
+- [x] J.01 — Verified a disposable Jenkins LTS 2.580.3 controller and dedicated trusted Linux environment, Python 3.11.18.
+- [x] J.02 — Added Jenkinsfile and wrapper for the installed CLI and shared report verifier; tested actual first-build parameter handling.
+- [x] J.03 — Real GitHub artifact versus actual Jenkins controller comparison verified identical core source hashes, fixture bundles, 30/30 output hashes and 5/5 completion markers. [Comparison](PIPELINE_COMPARISON.md).
+- [ ] J.04 — Jenkins actual FAIL/UNSTABLE/SUCCESS behaviours verified; trusted GitHub commit-status publication and controlled provider handover remain unconfigured.
+- [ ] J.05 — Jenkins operator guide and actual comparison evidence recorded; no provider switch or rollback performed. Research baseline unchanged.
 
 ## 3. Verification evidence
 
