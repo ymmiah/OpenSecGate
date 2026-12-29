@@ -72,3 +72,8 @@ Record the date and task ID, objective, exact files/functions and commit diff, m
 ## 29 December 2026 — Stage 1–4 acceptance follow-up
 
 Reviewed the original core requirements, GitHub job logs and public branch/rules status. Recurring dependency update jobs and scanner monitoring confirmed; 21 December release change correctly stopped the monitor. Temporary clone negative test passed the control (exit 1, one failure, no replay). Added two full-replay regression cases to verify canonical output against reviewed digests. See [Stage 1–4 acceptance review](STAGE_4_ACCEPTANCE.md) for methods, evidence and unresolved 1.1.12/4.06 requirements.
+
+
+## 29 December 2026 — Stage 5 integration and branch enforcement
+
+PR #18 merged; main 333d355 passed 1,000 tests on each Python version and scanner readiness. Required main checks were enabled with no administrator bypass; disposable PR #19 verified both required checks failed exactly one intentional test and the merge button was disabled. It was closed unmerged. Stage 5 adds hash-checked stored replay, bounded authorised static scanner recovery/failure handling, explicitly paired context snapshots, safe reporting, CLI exit codes and a composite Action. Local offline OSV database absence produced PARTIAL/BLOCK, not a false clean result. See [Stage 5 integration](STAGE_5_INTEGRATION.md) and the acceptance evidence. Stage 6 benchmark remains untouched.

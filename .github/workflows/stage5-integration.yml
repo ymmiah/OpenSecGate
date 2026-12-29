@@ -1,0 +1,132 @@
+name: Stage 5 integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  action-integration:
+    name: Stage 5 consumer action acceptance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out trusted candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare synthetic local consumer
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/osg-stage5-fixtures"
+          python3 scripts/stage5_demo.py --output "$root" --consumer "$GITHUB_WORKSPACE/.stage5-consumer"
+          printf 'root=%s\n' "$root" >> "$GITHUB_OUTPUT"
+      - name: Clean saved evidence
+        id: clean
+        uses: ./
+        with:
+          mode: evaluate
+          bundle: ${{ steps.prepare.outputs.root }}/clean/bundle.json
+      - name: Warning saved evidence
+        id: warn
+        uses: ./
+        with:
+          mode: evaluate
+          bundle: ${{ steps.prepare.outputs.root }}/warn/bundle.json
+      - name: Blocked saved evidence
+        id: blocked
+        continue-on-error: true
+        uses: ./
+        with:
+          mode: evaluate
+          bundle: ${{ steps.prepare.outputs.root }}/block/bundle.json
+      - name: Invalid saved evidence
+        id: invalid
+        continue-on-error: true
+        uses: ./
+        with:
+          mode: evaluate
+          bundle: ${{ steps.prepare.outputs.root }}/invalid/bundle.json
+      - name: Actual offline consumer scan
+        id: offline
+        continue-on-error: true
+        uses: ./
+        with:
+          mode: scan
+          project: .stage5-consumer
+          authorised: 'true'
+          semgrep-rules: ${{ steps.prepare.outputs.root }}/semgrep.yml
+          gitleaks-config: ${{ steps.prepare.outputs.root }}/gitleaks.toml
+          allow-osv-network: 'false'
+          as-of: '2026-12-23'
+      - name: Assert each expected pipeline outcome
+        shell: bash
+        env:
+          CLEAN: ${{ steps.clean.outputs.decision }}
+          CLEAN_EXIT: ${{ steps.clean.outputs.exit-code }}
+          CLEAN_OUTCOME: ${{ steps.clean.outcome }}
+          WARN: ${{ steps.warn.outputs.decision }}
+          WARN_EXIT: ${{ steps.warn.outputs.exit-code }}
+          WARN_OUTCOME: ${{ steps.warn.outcome }}
+          BLOCK: ${{ steps.blocked.outputs.decision }}
+          BLOCK_EXIT: ${{ steps.blocked.outputs.exit-code }}
+          BLOCK_OUTCOME: ${{ steps.blocked.outcome }}
+          INVALID: ${{ steps.invalid.outputs.decision }}
+          INVALID_EXIT: ${{ steps.invalid.outputs.exit-code }}
+          INVALID_OUTCOME: ${{ steps.invalid.outcome }}
+          OFFLINE: ${{ steps.offline.outputs.decision }}
+          OFFLINE_EXIT: ${{ steps.offline.outputs.exit-code }}
+          OFFLINE_OUTCOME: ${{ steps.offline.outcome }}
+          OFFLINE_REPORTS: ${{ steps.offline.outputs.reports }}
+        run: |
+          set -euo pipefail
+          test "$CLEAN:$CLEAN_EXIT:$CLEAN_OUTCOME" = PASS:0:success
+          test "$WARN:$WARN_EXIT:$WARN_OUTCOME" = WARN:1:success
+          test "$BLOCK:$BLOCK_EXIT:$BLOCK_OUTCOME" = BLOCK:2:failure
+          test "$INVALID:$INVALID_EXIT:$INVALID_OUTCOME" = BLOCK:3:failure
+          # A fresh runner has no reviewed offline advisory DB. It cannot claim clean.
+          test "$OFFLINE:$OFFLINE_EXIT:$OFFLINE_OUTCOME" = BLOCK:3:failure
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["OFFLINE_REPORTS"])
+          report = json.loads((root / "decision.json").read_text())
+          provenance = json.loads((root / "provenance.json").read_text())
+          assert provenance["mode"] == "local_static_scan"
+          assert report["scan_status"] == "PARTIAL"
+          rows = {r["scanner"]: r for r in provenance["execution"]["scanners"]}
+          assert set(rows) == {"semgrep", "osv-scanner", "gitleaks", "zizmor"}
+          assert all(row["version_verified"] for row in rows.values())
+          assert rows["semgrep"]["status"] == rows["gitleaks"]["status"] == rows["zizmor"]["status"] == "SUCCESS"
+          assert rows["osv-scanner"]["status"] == "FAILED"
+          assert provenance["execution"]["osv_network"] is False
+          print("Real offline scanner execution verified: three successes, OSV unavailable, BLOCK.")
+          PY
+          printf 'Synthetic replay: PASS, WARN, BLOCK; invalid and incomplete live scan: BLOCK.\n'
+      - name: Collect normalised acceptance reports
+        if: always()
+        shell: bash
+        env:
+          CLEAN_REPORTS: ${{ steps.clean.outputs.reports }}
+          WARN_REPORTS: ${{ steps.warn.outputs.reports }}
+          BLOCK_REPORTS: ${{ steps.blocked.outputs.reports }}
+          INVALID_REPORTS: ${{ steps.invalid.outputs.reports }}
+          OFFLINE_REPORTS: ${{ steps.offline.outputs.reports }}
+        run: |
+          set -euo pipefail
+          python3 scripts/collect_stage5_reports.py "$RUNNER_TEMP" "$RUNNER_TEMP/osg-stage5-acceptance"
+      - name: Upload synthetic acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stage5-synthetic-acceptance
+          path: ${{ runner.temp }}/osg-stage5-acceptance/
+          if-no-files-found: warn
+          retention-days: 7

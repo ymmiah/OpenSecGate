@@ -60,7 +60,9 @@ def _python_imports(content):
 def _npm_imports(content, node_executable):
     # SourceTextModule only parses here. No linking, resolution or evaluation occurs.
     content.decode("utf-8")
-    env = {k: v for k, v in os.environ.items() if k not in {"NODE_OPTIONS", "NODE_PATH"}}
+    # The parser does not need remote-service credentials or project settings.
+    allowed = ("PATH", "LANG", "LC_ALL", "LC_CTYPE", "TZ", "SYSTEMROOT", "WINDIR")
+    env = {key: os.environ[key] for key in allowed if key in os.environ}
     parsed = subprocess.run(
         [str(node_executable), "--experimental-vm-modules", "-e", _NODE_PARSE],
         input=content,

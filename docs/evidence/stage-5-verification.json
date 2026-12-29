@@ -1,0 +1,215 @@
+{
+  "base_main": "333d355475b4abf839ae96b33c7097e661bdf998",
+  "branch_protection": {
+    "bypass_disabled": true,
+    "each_intentional_failures": 1,
+    "each_passed": 1000,
+    "enforcement": "everyone",
+    "main_after_control": "333d355475b4abf839ae96b33c7097e661bdf998",
+    "merge_button_disabled_observed": true,
+    "negative_ci": 52447847086,
+    "negative_head": "a49de6c264a0e4640b85c88361e26e1bcab3ce66",
+    "negative_jobs": {
+      "3.11.18": 162246387444,
+      "3.15.3": 162246387673
+    },
+    "negative_pr": 19,
+    "pr_closed_unmerged": true,
+    "protected": true,
+    "require_pull_request": true,
+    "required_checks": [
+      "Python 3.11.18 checks",
+      "Python 3.15.3 checks"
+    ],
+    "source_app_id": 15368,
+    "up_to_date": true
+  },
+  "hosted_stage5_acceptance": "pending PR; no new external OSV query performed",
+  "local_consumer": {
+    "action_entrypoint": "executed from separate consumer with installed package",
+    "git_status_after_demo": "clean",
+    "noneditable_wheel_install": true,
+    "own_local_git_repository": true,
+    "scenarios": {
+      "block": {
+        "decision": "BLOCK",
+        "exit_code": 2,
+        "finding_count": 13,
+        "is_clean": false,
+        "mode": "saved_report_replay",
+        "output_sha256": {
+          "decision.json": "ab9ebbefc2e428680d6c0fe7ed7ca2159ddd82cc94674b573d8eac0b562bea1a",
+          "provenance.json": "f0ca6a23b1f5170fd8dc5837ce6af575413ca4c8037f1d8e254d0f0a61d2bba7",
+          "report.html": "75da038fe4176ac254d4d53808ac7136f3c2e7bc4fde55405abaf71ac809931b",
+          "report.sarif": "6615d353ed0deddf724685b462eb9a755a8a73591a51e2e913fe18b7ca16f941",
+          "report.txt": "4970d42ba2003b7aa71ee7cf078d30235c109259e9df96b87c8c97b5707d22a8",
+          "summary.md": "5f5aa451f0b10aa43befbbcbfd3ddfd2f635ebb124abe511c3a349cbe61eb3ee"
+        },
+        "sarif_official_schema_valid": true,
+        "scan_status": "SUCCESS"
+      },
+      "clean": {
+        "decision": "PASS",
+        "exit_code": 0,
+        "finding_count": 0,
+        "is_clean": true,
+        "mode": "saved_report_replay",
+        "output_sha256": {
+          "decision.json": "0c6e58b748cd1502574be3b075fab5bc9ed9b19763b36880210271ac2d738d91",
+          "provenance.json": "3233c2896d70c37f83da7ee46d45edb1cb90f060782c02e6edc1656ad7b3efd3",
+          "report.html": "8e44d2c3fb48a9ad579aa68a915232db19447eded18cece82a4f0e4c50c9ce45",
+          "report.sarif": "bd3c1cd2f4452d0b97bd461493c8f89e5ba33a35dca5a55d46c3540e17e114e6",
+          "report.txt": "8750fdc7f0a7cfdf83482c32c7e8398c93509b86cbabf9618ce9ccc022d0457b",
+          "summary.md": "20de0314bf00b936c77fcb3e59b3ce5085e0d63815c748ee7cc2f5b37bfb1d8b"
+        },
+        "sarif_official_schema_valid": true,
+        "scan_status": "SUCCESS"
+      },
+      "invalid": {
+        "decision": "BLOCK",
+        "exit_code": 3,
+        "finding_count": 0,
+        "is_clean": false,
+        "mode": "invalid_input",
+        "output_sha256": {
+          "decision.json": "e0ef8881c4d335e0f07ad60c8f2941e2766f690b53f385062fd8b16263dac030",
+          "provenance.json": "93ef554dbd379bc5c9ace747a3de70fed78ee44c13eeeb04259378bbaa558ce4",
+          "report.html": "a8d87927eb6e6b60c52076941d911b4c72cf593d24a012d42255d8f47983e65a",
+          "report.sarif": "b4ce6f121d2a3cd86ee652981f58d994d1d0023d82d22ee093cbef4187f95602",
+          "report.txt": "a9f9612b9a2945e1aa5763930e0c7e55f296f357d24cbab63de1851823a365ec",
+          "summary.md": "52112206b3d10adc26b94eb6609395327544c64721deb4d4cb78bbad8b7fd7bb"
+        },
+        "sarif_official_schema_valid": true,
+        "scan_status": null
+      },
+      "offline": {
+        "decision": "BLOCK",
+        "execution": {
+          "file_count": 4,
+          "git_metadata_excluded": true,
+          "gitleaks_config_sha256": "891073c3e37cf5bfb911b2868f7092abb1499476780483a9885c3d4019ed9d8f",
+          "osv_network": false,
+          "rules_sha256": "50f9cd9a8b6c7bda4478de7e5468dbbecf57c0475057817f5aaed39fbede49c9",
+          "scanners": [
+            {
+              "exit_code": 0,
+              "expected_version": "1.190.0",
+              "reason": "SCAN_REPORTED",
+              "scanner": "semgrep",
+              "status": "SUCCESS",
+              "target_count": 1,
+              "version_verified": true
+            },
+            {
+              "exit_code": 127,
+              "expected_version": "2.8.1",
+              "reason": "COVERAGE_UNVERIFIED",
+              "scanner": "osv-scanner",
+              "status": "FAILED",
+              "target_count": 1,
+              "version_verified": true
+            },
+            {
+              "exit_code": 23,
+              "expected_version": "8.30.1",
+              "reason": "SCAN_REPORTED",
+              "scanner": "gitleaks",
+              "status": "SUCCESS",
+              "target_count": 4,
+              "version_verified": true
+            },
+            {
+              "exit_code": 14,
+              "expected_version": "1.33.1",
+              "reason": "SCAN_REPORTED",
+              "scanner": "zizmor",
+              "status": "SUCCESS",
+              "target_count": 1,
+              "version_verified": true
+            }
+          ],
+          "schema_version": 1,
+          "snapshot_sha256": "a0b3d15cb149e9ae557382dffe05b5c1a3bf236c36611613abcf237cd9da4510",
+          "total_bytes": 207
+        },
+        "exit_code": 3,
+        "finding_count": 5,
+        "is_clean": false,
+        "mode": "local_static_scan",
+        "output_sha256": {
+          "decision.json": "594dfce8b8d456b479a616240359b615410d2ca53f0f8cb1fea3071bdaca7269",
+          "provenance.json": "785255a5f40f109f5f1f453c97cf15b299051f14d2a72712f769f5392c076a28",
+          "report.html": "03f747690f40fa84cf8bce417311feef0369068c99ec7af3fb2049699bd9c8fc",
+          "report.sarif": "6533328e0e39d70774621407c707d6664d8bceb66d508c92451a61fff4b37fc0",
+          "report.txt": "27d5229fbeb82eaf45d3b87fb34193721688d2d4af743e69757b3006db82ebf8",
+          "summary.md": "249fe94ee91fd8f3d413dbca457ba07ca612336f13771f6a9a9ae82680ff0ac6"
+        },
+        "sarif_official_schema_valid": true,
+        "scan_status": "PARTIAL"
+      },
+      "warn": {
+        "decision": "WARN",
+        "exit_code": 1,
+        "finding_count": 1,
+        "is_clean": false,
+        "mode": "saved_report_replay",
+        "output_sha256": {
+          "decision.json": "5b2f06157df434d06b0ebbb71fa8bae8dcf0d6d9269e646878e8e653896487fc",
+          "provenance.json": "d02dfc162f463c4d948fbe030736d0868e184912d07f5a7c1db7df327ab4cbf8",
+          "report.html": "c249c8cb5a7ced7409da5f3cfa62fb95cfc600fdfb03cf8c0b067c852894f8c4",
+          "report.sarif": "5b4cc0c00ec4ab9adbb7325f43d730cb94800d8722b4ed1e7af71aa482604402",
+          "report.txt": "2dfa3df153e9bf242f7f9f8fca8bd6e6785e0fde115c923063732ec34755a56b",
+          "summary.md": "e0339cb1aaba60814f6dc7c4e498816e3d5da1566a3637411e026d7a9ee99f94"
+        },
+        "sarif_official_schema_valid": true,
+        "scan_status": "SUCCESS"
+      }
+    },
+    "wheel_name": "opensecgate-0.0.0-py3-none-any.whl",
+    "wheel_sha256": "f4d3c116b58430cef2aad64d3feff26e797f9ec664e5135fc321e4585eda8a4d"
+  },
+  "local_tests": [
+    {
+      "errors": 0,
+      "failures": 0,
+      "passed": 1123,
+      "pip_check": "pass",
+      "python": "3.11.18",
+      "ruff": "pass",
+      "skipped": 0
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "passed": 1123,
+      "pip_check": "pass",
+      "python": "3.15.3",
+      "ruff": "pass",
+      "skipped": 0
+    }
+  ],
+  "new_tests": 123,
+  "research_evaluation": "not run or tuned",
+  "retained_replay_sha256": {
+    "context": "632e785fcc21e73a5f1ddb0ad95d4de603172eedde60ee5df61f0e6d7df0c988",
+    "decision": "3ca3d03ebc90cec4aeac2b4a8867a9e20cfe3a5a59838ad51a4c2972ee0ed525"
+  },
+  "schema": {
+    "github_upload_tested": false,
+    "sha256": "ad6db49878699b091f3eeb765b6e29e92a34bad4da88664d000c923b549c3a25",
+    "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json",
+    "validated_outputs": 5,
+    "validator": "jsonschema Draft7Validator 4.25.1"
+  },
+  "stage4_test_baseline": 1000,
+  "verified_utc": "2026-12-29",
+  "workflow_audit": {
+    "exit_code": 12,
+    "high": 0,
+    "low": 5,
+    "medium": 0,
+    "note": "local composite action use is deliberate in controlled PR acceptance; external use must pin reviewed SHA",
+    "rule": "self-repository",
+    "tool": "zizmor 1.33.1 offline"
+  }
+}

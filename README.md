@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 29 December 2026.** The four-scanner integration merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9). All six context signals and the combined replay merged in [PR #16](https://github.com/ymmiah/OpenSecGate/pull/16); [post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51337979162) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51337979158) passed. Stage 4.01–4.05 adds the [deterministic decision engine](docs/DECISION_ENGINE.md) and a [full Stage 1–4 core audit](docs/CORE_AUDIT.md), verified locally and in hosted CI on both Python versions on the initial PR #18 head. The [second acceptance review](docs/STAGE_4_ACCEPTANCE.md) records the remaining repository enforcement and final-head review. Stage 4 review/merge, CLI deployment and final research evaluation remain outstanding.
+> **Project status — 29 December 2026.** The four scanners and six context signals are merged. Stage 4 decision engine merged in [PR #18](https://github.com/ymmiah/OpenSecGate/pull/18), with [1,000 tests per Python version](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712695) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712631) passing on main. Required merge checks verified through [negative control PR #19](https://github.com/ymmiah/OpenSecGate/pull/19). Stage 5 adds the CLI, report formats and composite Action; [integration documentation](docs/STAGE_5_INTEGRATION.md) distinguishes stored replay and live scan limitations. Stage 6 is still untouched.
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -31,7 +31,7 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Tests | 544 passed on the prior Stage 3 baseline. Stage 4: 998 passed locally on each Python 3.11.18 and 3.15.3, with no failures or skips. [Verification record](docs/evidence/stage-4-verification.json) |
+| Tests | 544 passed on the prior Stage 3 baseline. Stage 4 merged: 1,000 passed per Python version. Stage 5 candidate: 1,123 passed locally on each Python 3.11.18 and 3.15.3. [Stage 5 verification record](docs/evidence/stage-5-verification.json) |
 | Development CI | [Initial PR #18 hosted run](https://github.com/ymmiah/OpenSecGate/actions/runs/52414574984): both Python jobs passed; see the acceptance review for final-head status |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; weekly runs verified from 14–28 December 2026 |
@@ -56,7 +56,7 @@ The design has two main layers:
 
 [Edit diagram in FigJam](https://www.figma.com/board/cJywXBnZ9DgaljKaTJTHI3)
 
-The Stage 4 library now returns a written reason and structured decision record for each finding. A pull-request summary, HTML report, SARIF and the final command-line interface remain Stage 5 development targets.
+The Stage 4 library returns a written reason and structured decision record for each finding. Stage 5 exposes the engine through a CLI and generates JSON, HTML, SARIF, plain text and a safe GitHub job summary. See [usage and limits](docs/STAGE_5_INTEGRATION.md).
 
 ## Six context signals
 

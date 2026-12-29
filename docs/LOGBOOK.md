@@ -436,3 +436,8 @@ New dated entries should record the **stage**, **work completed**, **decisions a
 ## 29 December 2026 — Stage 1–4 acceptance follow-up
 
 The initial PR #18 hosted checks passed. A second acceptance pass verified the recurring Dependabot and scanner-monitor runs, repeated the 998-test baseline on Python 3.12.16, and confirmed a controlled single-test failure stops shared CI with exit 1. Four hash seeds reproduced both complete replays. Two new acceptance tests pin reviewed development replay output. Main is still unprotected; repository owner configuration and a hosted negative merge test remain open. No merge or Stage 5 work performed.
+
+
+## 29 December 2026 — Stage 5 integration and branch enforcement
+
+PR #18 merged; main 333d355 passed 1,000 tests on each Python version and scanner readiness. Required main checks were enabled with no administrator bypass; disposable PR #19 verified both required checks failed exactly one intentional test and the merge button was disabled. It was closed unmerged. Stage 5 adds hash-checked stored replay, bounded authorised static scanner recovery/failure handling, explicitly paired context snapshots, safe reporting, CLI exit codes and a composite Action. Local offline OSV database absence produced PARTIAL/BLOCK, not a false clean result. See [Stage 5 integration](STAGE_5_INTEGRATION.md) and the acceptance evidence. Stage 6 benchmark remains untouched.
