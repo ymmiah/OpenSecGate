@@ -1,0 +1,64 @@
+{
+  "audit_date_utc": "2026-12-29",
+  "baseline_pr_head": "5fffafd69620c18404b9da79295aa5addb358b91",
+  "baseline_pr_tree": "e68edfcf371124609935f99926c6e8b3befb4304",
+  "controlled_shared_ci_negative": {
+    "github_merge_protection_tested": false,
+    "isolated_checkout": true,
+    "junit_failures": 1,
+    "positive": {
+      "exit_code": 0,
+      "passed": 998
+    },
+    "python": "3.12.16",
+    "replays_started_after_failure": false,
+    "single_intentional_failure": {
+      "exit_code": 1,
+      "failed": 1,
+      "passed": 998
+    }
+  },
+  "follow_up_local": {
+    "context_replay": "passed",
+    "decision_replay": "passed",
+    "failed": 0,
+    "new_replay_tests": 2,
+    "passed": 1000,
+    "python": "3.12.16",
+    "ruff": "passed",
+    "skipped": 0,
+    "test_count": 1000
+  },
+  "hash_seeds_checked_locally": [
+    0,
+    1,
+    42,
+    314159
+  ],
+  "main_branch_protection": {
+    "active_rules": [],
+    "observed_main": "4dccee89f706c27dcd4769cd263bbd18db9f3cd5",
+    "protected": false,
+    "required_checks": [],
+    "status": "requires_owner_configuration_and_hosted_negative_verification"
+  },
+  "replay_sha256": {
+    "context": "632e785fcc21e73a5f1ddb0ad95d4de603172eedde60ee5df61f0e6d7df0c988",
+    "decision": "3ca3d03ebc90cec4aeac2b4a8867a9e20cfe3a5a59838ad51a4c2972ee0ed525"
+  },
+  "scanner_monitor_schedule": {
+    "event": "schedule",
+    "first_success": 49478278324,
+    "latest_success": 52372889133,
+    "release_change_detected": 50872371596
+  },
+  "weekly_dependabot": {
+    "conclusion": "success",
+    "event": "dynamic",
+    "first_actions_run": 49255608596,
+    "first_observed_utc": "2026-12-14T09:34:28Z",
+    "first_pip_run": 49255608648,
+    "latest_actions_run": 52266725245,
+    "latest_pip_run": 52266725121
+  }
+}

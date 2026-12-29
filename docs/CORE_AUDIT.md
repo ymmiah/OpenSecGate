@@ -112,3 +112,9 @@ GitHub Action integration, reporting and a separate deployment test. Stage 6
 still needs the severity-only comparator, frozen labelled evaluation, sensitivity
 analysis and measured performance. No result from this audit constitutes those
 deliverables.
+
+## Follow-up acceptance review
+
+The [29 December acceptance review](STAGE_4_ACCEPTANCE.md) checks plan coverage,
+recurring maintenance jobs, local negative CI propagation and complete replay
+reproducibility. It identifies the remaining repository enforcement requirement.

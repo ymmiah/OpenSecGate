@@ -10,7 +10,7 @@
 
 [Edit diagram in FigJam](https://www.figma.com/board/0sfbtAJ0MBCXz1sHG8OWRh)
 
-The first CI run established that the package could be installed and tested. The subsequent version review established that the same two smoke tests passed on both Python 3.11.18 and 3.15.3. The initial Dependabot jobs checked for dependency updates and completed successfully. The weekly scheduled run has not yet occurred. See [CI run #1](https://github.com/ymmiah/OpenSecGate/actions/runs/48515327817), [CI run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340) and [PR #1](https://github.com/ymmiah/OpenSecGate/pull/1).
+The first CI run established that the package could be installed and tested. The subsequent version review established that the same two smoke tests passed on both Python 3.11.18 and 3.15.3. The initial Dependabot jobs checked for dependency updates and completed successfully. At that historical milestone the weekly run had not yet occurred; subsequent weekly runs are verified in the [acceptance record](STAGE_4_ACCEPTANCE.md). See [CI run #1](https://github.com/ymmiah/OpenSecGate/actions/runs/48515327817), [CI run #3](https://github.com/ymmiah/OpenSecGate/actions/runs/48516456340) and [PR #1](https://github.com/ymmiah/OpenSecGate/pull/1).
 
 ## Figure 2. Development CI — implemented workflow
 
@@ -26,7 +26,7 @@ The two jobs run independently, and the overall workflow is only successful when
 
 [Edit diagram in FigJam](https://www.figma.com/board/KRf2rBX2mlVgddmC9Iq7LP)
 
-The initial activation logs confirm that the Python package and GitHub Actions version checks are operational. The grouped jobs reported no available updates for the monitored dependencies. No update pull request was needed. The first scheduled execution is due on 14 December 2026; automatic merging is not configured. Python interpreter updates and external scanner versions require separate review. Security update grouping may follow separate GitHub rules.
+The initial activation logs confirm that the Python package and GitHub Actions version checks are operational. The grouped jobs reported no available updates for the monitored dependencies. No update pull request was needed. The first scheduled execution was due on 14 December 2026 and both ecosystems subsequently completed recurring version checks. Automatic merging is not configured. Python interpreter updates and external scanner versions require separate review. Security update grouping may follow separate GitHub rules.
 
 ## Figure 4. Planned OpenSecGate architecture
 
@@ -76,7 +76,7 @@ The model validates evidence fields, derives a versioned SHA-256 identifier and 
 
 [Edit diagram in FigJam](https://www.figma.com/board/gpo6Ebm11HVe90kd3UsLsP) · [Scanner documentation](SCANNERS.md)
 
-All four tools installed and passed positive and negative synthetic checks and upstream release comparison in [scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829). The first scheduled execution and PR review/merge remain pending.
+All four tools installed and passed positive and negative synthetic checks and upstream release comparison in [scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829). The scheduled execution and PR #3 merge were subsequently verified; see the [acceptance record](STAGE_4_ACCEPTANCE.md).
 
 ## Figure 10. Stage 4 decision engine — locally verified
 

@@ -67,3 +67,8 @@ See each adapter specification and the scanner workflow for exact smoke invocati
 ## Required entry for each future change
 
 Record the date and task ID, objective, exact files/functions and commit diff, method and rationale, versions and inputs, actual reproduction commands, expected and observed results, complete safe error text, cause investigation, corrective diff, regression coverage, CI links and outcomes, remaining limitations, and next task. Link the entry from the checklist and Notion. If there were no unexpected errors, state that explicitly. Separate deliberate negative tests from unexpected failures and merged work from proposed changes. Redact confidential material before saving.
+
+
+## 29 December 2026 — Stage 1–4 acceptance follow-up
+
+Reviewed the original core requirements, GitHub job logs and public branch/rules status. Recurring dependency update jobs and scanner monitoring confirmed; 21 December release change correctly stopped the monitor. Temporary clone negative test passed the control (exit 1, one failure, no replay). Added two full-replay regression cases to verify canonical output against reviewed digests. See [Stage 1–4 acceptance review](STAGE_4_ACCEPTANCE.md) for methods, evidence and unresolved 1.1.12/4.06 requirements.

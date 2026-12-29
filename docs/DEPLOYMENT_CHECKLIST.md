@@ -4,9 +4,9 @@
 
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
-> **Current stage** — Stage 4.01–4.05: policy and decision engine verified locally.
+> **Current stage** — Stage 4.01–4.05: policy and decision engine verified; [second acceptance review](STAGE_4_ACCEPTANCE.md) records remaining enforcement and merge requirements.
 >
-> **Next task** — Stage 4.06: review the exact changes and verify hosted CI before merging.
+> **Next task** — Close 1.1.12 repository enforcement and Stage 4.06 author review/merge; verify the final PR head, then begin Stage 5.
 >
 > **Next milestone:** Stage 5 CLI and GitHub Action integration after Stage 4 review.
 >
@@ -18,7 +18,7 @@ This checklist is the quick reference for the current development sequence. The 
 
 | Stage | Work | Status |
 | --- | --- | --- |
-| 1 | Setup and common finding format | Schema merged; scheduled Dependabot and required merge checks outstanding |
+| 1 | Setup and common finding format | Schema merged; weekly Dependabot verified; required merge checks outstanding |
 | 2 | Scanner installation and integration | Four adapters and combined reporting merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9) |
 | 3 | Context enrichment | Six signals and combined context replay merged in [PR #16](https://github.com/ymmiah/OpenSecGate/pull/16). |
 | 4 | Decision engine | Implemented and verified locally; see [policy and decision contract](DECISION_ENGINE.md). Review and merge outstanding. |
@@ -42,8 +42,8 @@ This checklist is the quick reference for the current development sequence. The 
 - [x] 1.1.08 — Configure grouped Dependabot updates every Monday at 09:00 UK time.
 - [x] 1.1.09 — Merge dependency configuration PR and verify all four initial Dependabot jobs.
 - [x] 1.1.10 — Update README, development logbook and seven Figma diagrams.
-- [ ] 1.1.11 — Verify the first weekly Dependabot execution on or after 14 December 2026.
-- [ ] 1.1.12 — Configure and verify required CI merge checks, including a controlled negative test.
+- [x] 1.1.11 — Verify the first weekly Dependabot execution on or after 14 December 2026. [Pip](https://github.com/ymmiah/OpenSecGate/actions/runs/49255608648) and [Actions](https://github.com/ymmiah/OpenSecGate/actions/runs/49255608596) succeeded; recurring runs confirmed in the acceptance review.
+- [ ] 1.1.12 — Configure and verify required CI merge checks, including a controlled negative test. Local failure propagation verified; main remains unprotected. [Enforcement steps and evidence](STAGE_4_ACCEPTANCE.md).
 
 **Stage 1.2 — Common finding schema and validation (MERGED)**
 
@@ -63,7 +63,7 @@ Implemented v1 contract and verified tests: [FINDING_SCHEMA.md](FINDING_SCHEMA.m
 
 **Stage 2.1 — Scanner readiness (MERGED)**
 
-All four tools passed installation, version checks and positive/negative synthetic tests. The initial upstream release comparison passed and PR #3 merged. The weekly scheduled trigger remains to be confirmed. PR #5 updates the scanner pins after the 23 December release comparison. See [SCANNERS.md](SCANNERS.md) and [PR #3](https://github.com/ymmiah/OpenSecGate/pull/3).
+All four tools passed installation, version checks and positive/negative synthetic tests. The initial upstream release comparison passed and PR #3 merged. The weekly scheduled trigger is verified: 15 December succeeded, 21 December detected changed releases, and 28 December passed after the pin update. PR #5 updates the scanner pins after the 23 December release comparison. See [SCANNERS.md](SCANNERS.md) and [PR #3](https://github.com/ymmiah/OpenSecGate/pull/3).
 
 - [x] 2.1.01 — Recheck official releases and compatibility; pin selected scanner versions.
 - [x] 2.1.02 — Implement shared, verified scanner installation and version-check commands.
@@ -111,7 +111,7 @@ This is a proposed development checkpoint, not a percentage of an academic mark.
 - [x] 4.03 — Enforce the fixed safety rule: KEV-listed vulnerabilities and live secrets must BLOCK.
 - [x] 4.04 — Ensure a scanner, input or policy failure cannot produce a clean PASS.
 - [x] 4.05 — Test decision boundaries, safety overrides and invalid policy.
-- [ ] 4.06 — Review and merge verified decision-engine changes; update documentation. Local results: [998 tests per Python version and six development replay scenarios](evidence/stage-4-verification.json). Hosted CI and review not yet completed.
+- [ ] 4.06 — Review and merge verified decision-engine changes; update documentation. Local results: [998 tests per Python version and six development replay scenarios](evidence/stage-4-verification.json). [Hosted CI](https://github.com/ymmiah/OpenSecGate/actions/runs/52414574984) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/52414574998) passed on the initial PR #18 head; final-head CI, owner review and merge remain pending.
 
 ### Stage 5 — CLI, GitHub Action and deployment
 
@@ -156,8 +156,8 @@ This is not a prerequisite for the assessed GitHub Actions evaluation.
 | Initial Dependabot checks | [Python packages](https://github.com/ymmiah/OpenSecGate/actions/runs/48517488990), [GitHub Actions](https://github.com/ymmiah/OpenSecGate/actions/runs/48517489365) |
 | Figma diagrams on GitHub | [Diagram documentation](DIAGRAMS.md), [commit](https://github.com/ymmiah/OpenSecGate/commit/5e8e2a76d24760ccead7927d024ae0705ee25321) |
 | Common finding schema v1 | [PR #2 CI run #15](https://github.com/ymmiah/OpenSecGate/actions/runs/48534490829) — 73 tests passed on each Python version |
-| Latest reviewed main-branch development CI | [Run #40](https://github.com/ymmiah/OpenSecGate/actions/runs/51240048848) — Stage 2.6 passed on both Python versions |
-| Scanner readiness | [Scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829) — all four installations, versions, positive/negative checks and release review passed; schedule pending |
+| Latest reviewed main-branch development CI | [Run #40](https://github.com/ymmiah/OpenSecGate/actions/runs/51240048848) — Stage 2.6 passed on both Python versions (historical baseline) |
+| Scanner readiness | [Scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829) — all four installations, versions, positive/negative checks and release review passed; scheduled runs verified in the acceptance review |
 
 ## 4. How to keep this checklist current
 

@@ -431,3 +431,8 @@ still outstanding.
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.
 
+
+
+## 29 December 2026 — Stage 1–4 acceptance follow-up
+
+The initial PR #18 hosted checks passed. A second acceptance pass verified the recurring Dependabot and scanner-monitor runs, repeated the 998-test baseline on Python 3.12.16, and confirmed a controlled single-test failure stops shared CI with exit 1. Four hash seeds reproduced both complete replays. Two new acceptance tests pin reviewed development replay output. Main is still unprotected; repository owner configuration and a hosted negative merge test remain open. No merge or Stage 5 work performed.
