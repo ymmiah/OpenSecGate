@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path, PurePosixPath
 
+from .._bounded_io import read_bounded_bytes
 from ..models import Category, Diagnostic, Finding, Scanner, ScanOutcome, ScanStatus, Severity
 
 MAX_REPORT_BYTES = 32 * 1024 * 1024
@@ -190,8 +191,7 @@ def read_osv_json(
     if type(exit_code) is not int:
         return _outcome([], Diagnostic.EXECUTION_FAILED)
     try:
-        with Path(report_path).open("rb") as stream:
-            raw = stream.read(MAX_REPORT_BYTES + 1)
+        raw = read_bounded_bytes(report_path, MAX_REPORT_BYTES)
     except (OSError, ValueError, TypeError):
         return _outcome([], Diagnostic.REPORT_UNREADABLE)
     if len(raw) > MAX_REPORT_BYTES:
@@ -208,8 +208,20 @@ def read_osv_json(
         return _outcome([], Diagnostic.REPORT_INVALID)
 
     findings = []
-    incomplete = bool(report.get("experimental_generic_findings") or report.get("license_summary")
-                      or licenses.get("summary") or licenses.get("allowlist"))
+    summary = licenses.get("summary", False)
+    allowlist = licenses.get("allowlist")
+    invalid_license_metadata = type(summary) is not bool or (
+        allowlist is not None and (
+            not isinstance(allowlist, list)
+            or any(type(item) is not str or not item.strip() for item in allowlist)
+        )
+    )
+    # A falsey value of the wrong type is not evidence that license mode
+    # was disabled. Keep safe vulnerability findings but mark incompleteness.
+    incomplete = invalid_license_metadata or bool(
+        report.get("experimental_generic_findings") or report.get("license_summary")
+        or summary or allowlist
+    )
     for source in results:
         try:
             source = _object(source)

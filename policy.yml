@@ -1,0 +1,21 @@
+# Proposed research baseline; freeze before evaluating the held-out cases.
+schema_version: 1
+severity:
+  INFO: 0
+  LOW: 10
+  MEDIUM: 40
+  HIGH: 70
+  CRITICAL: 90
+  UNKNOWN: 40
+thresholds:
+  warn: 40
+  block: 70
+context_weights:
+  dependency_direct: 5
+  dependency_production: 10
+  dependency_development: -10
+  source_imported: 5
+  epss_max: 20
+  workflow_write_permissions: 10
+  workflow_risky_triggers: 10
+  workflow_unpinned_actions: 10

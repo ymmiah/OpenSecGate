@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from scanner_tools import scanner_environment
+
 from opensecgate.adapters.zizmor import read_zizmor_json
 from opensecgate.models import ScanStatus, Severity
 
@@ -32,9 +34,10 @@ jobs:
 
 
 def run_smoke(executable, output):
+    env = scanner_environment()
     pin = json.loads((ROOT / "config/scanner-versions.json").read_text())["zizmor"]["version"]
     version = subprocess.run(
-        [str(executable), "--version"], capture_output=True, text=True, timeout=60, check=True,
+        [str(executable), "--version"], capture_output=True, text=True, timeout=60, check=True, env=env,
     ).stdout.strip()
     if version != f"zizmor {pin}":
         raise RuntimeError("zizmor executable does not match the pinned version")
@@ -60,7 +63,7 @@ def run_smoke(executable, output):
             if name is not None:
                 target /= name
             result = subprocess.run(
-                [*command, str(target)], cwd=repository, capture_output=True, timeout=120, check=False,
+                [*command, str(target)], cwd=repository, capture_output=True, timeout=120, check=False, env=env,
             )
             report = root / f"{label}.json"
             report.write_bytes(result.stdout)
@@ -81,7 +84,7 @@ def run_smoke(executable, output):
         # Demonstrate why strict collection is part of the report contract.
         relaxed = subprocess.run(
             [str(executable), "--offline", "--no-config", "--format=json-v1", ".github/workflows"],
-            cwd=repository, capture_output=True, timeout=120, check=False,
+            cwd=repository, capture_output=True, timeout=120, check=False, env=env,
         )
         evidence["relaxed_collection_observation"] = {
             "exit_code": relaxed.returncode,

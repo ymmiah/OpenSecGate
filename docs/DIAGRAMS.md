@@ -1,6 +1,6 @@
 # OpenSecGate — project diagrams
 
-**Status reviewed: 10 December 2026.** The diagrams distinguish the development infrastructure that is working from the security gate that is still to be implemented. The diagrams are designed in Figma FigJam and exported as repository-hosted PNG images, so they display in GitHub on mobile and desktop. Each image has a link to its editable FigJam board.
+**Initial diagrams reviewed: 10 December 2026.** The Stage 4 diagram was added on 28 December 2026. The diagrams distinguish the development infrastructure that is working from the security gate that is still to be implemented. The diagrams are designed in Figma FigJam and exported as repository-hosted PNG images, so they display in GitHub on mobile and desktop. Figures 1–9 have links to their editable FigJam boards. Figure 10 has an editable Graphviz source in the repository.
 
 **Diagram key:** green = verified; amber = outstanding or in progress; grey-blue = proposed design. A passed development check is not evidence that the security gate can detect or prioritise vulnerabilities.
 
@@ -34,7 +34,7 @@ The initial activation logs confirm that the Python package and GitHub Actions v
 
 [Edit diagram in FigJam](https://www.figma.com/board/cJywXBnZ9DgaljKaTJTHI3)
 
-The project uses existing scanners rather than developing new detection methods. Findings will be normalised, enriched with direct/transitive dependency status, production/development scope, import existence, known exploitation, secret location and workflow privilege, and evaluated against the configured policy. A KEV-listed vulnerability or live secret must BLOCK regardless of the weighted score. A scanner failure must not result in a clean PASS. Planned outputs include written reasons, a pull-request summary, an HTML report and SARIF findings for GitHub's Security tab. The common model has since been implemented and tested in merged PR #2 (Figure 8); the scanner adapters, context enrichment and policy engine remain planned.
+The project uses existing scanners rather than developing new detection methods. Findings will be normalised, enriched with direct/transitive dependency status, production/development scope, import existence, known exploitation, secret location and workflow privilege, and evaluated against the configured policy. A KEV-listed vulnerability or live secret must BLOCK regardless of the weighted score. A scanner failure must not result in a clean PASS. Planned outputs include written reasons, a pull-request summary, an HTML report and SARIF findings for GitHub's Security tab. The common model has since been implemented and tested in merged PR #2 (Figure 8); the four scanner adapters and six context signals have since merged. The Stage 4 library is now verified locally; see Figure 10. This older figure remains an architecture plan rather than a current status counter.
 
 ## Figure 5. Six-stage development roadmap
 
@@ -77,6 +77,14 @@ The model validates evidence fields, derives a versioned SHA-256 identifier and 
 [Edit diagram in FigJam](https://www.figma.com/board/gpo6Ebm11HVe90kd3UsLsP) · [Scanner documentation](SCANNERS.md)
 
 All four tools installed and passed positive and negative synthetic checks and upstream release comparison in [scanner run #6](https://github.com/ymmiah/OpenSecGate/actions/runs/48537570829). The first scheduled execution and PR review/merge remain pending.
+
+## Figure 10. Stage 4 decision engine — locally verified
+
+![Stage 4 decision flow](diagrams/10-decision-engine.png)
+
+[Editable diagram source](diagrams/10-decision-engine.dot) · [Decision engine specification and evidence](DECISION_ENGINE.md)
+
+The decision engine validates the ordered scanner and context evidence before applying the versioned policy, fixed safety rules and conservative treatment of unknown evidence. The report distinguishes findings from incomplete scans and calculation errors. The research evaluation is still outstanding.
 
 ## References
 

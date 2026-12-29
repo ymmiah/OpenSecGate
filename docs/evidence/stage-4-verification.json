@@ -1,0 +1,68 @@
+{
+  "base_commit": "4dccee89f706c27dcd4769cd263bbd18db9f3cd5",
+  "commands": [
+    "python -m pip install -e .[dev]",
+    "python -m pip check",
+    "bash scripts/ci.sh"
+  ],
+  "comparison": "byte-identical policy decision replay JSON on both Python versions",
+  "development_replay_sha256": "3ca3d03ebc90cec4aeac2b4a8867a9e20cfe3a5a59838ad51a4c2972ee0ed525",
+  "evaluation": "not run; held-out labels not consulted",
+  "finite_domain_combinations": 3024,
+  "focused_tests": {
+    "adapter_core_audit": 62,
+    "core_contract_audit": 26,
+    "decision": 87,
+    "decision_integration": 63,
+    "decision_invariants": 10,
+    "dependency_import_audit": 43,
+    "exploitation_context_new": 7,
+    "policy": 121,
+    "scanner_readiness_core": 20,
+    "workflow_context_new": 15
+  },
+  "hosted_ci": "not run during local verification",
+  "live_scanner_readiness": {
+    "evidence_file": "stage-4-core-scanner-readiness.json",
+    "evidence_sha256": "60f6c42ace7a8d795b1b090e53a1e670a96ba01d2b635f5a89a4cdec3ca9e479",
+    "finding_count": 13,
+    "status": "passed"
+  },
+  "new_tests": 454,
+  "policy_digest": "42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338",
+  "prior_regression_tests": 544,
+  "runs": [
+    {
+      "context_replay": "passed",
+      "decision_replay": "passed",
+      "decision_replay_sha256": "3ca3d03ebc90cec4aeac2b4a8867a9e20cfe3a5a59838ad51a4c2972ee0ed525",
+      "dependency_check": "passed",
+      "errors": 0,
+      "failures": 0,
+      "lint": "passed",
+      "pytest": "9.2.0",
+      "python": "3.11.18",
+      "pyyaml": "6.0.5",
+      "ruff": "0.17.7",
+      "skipped": 0,
+      "tests": 998
+    },
+    {
+      "context_replay": "passed",
+      "decision_replay": "passed",
+      "decision_replay_sha256": "3ca3d03ebc90cec4aeac2b4a8867a9e20cfe3a5a59838ad51a4c2972ee0ed525",
+      "dependency_check": "passed",
+      "errors": 0,
+      "failures": 0,
+      "lint": "passed",
+      "pytest": "9.2.0",
+      "python": "3.15.3",
+      "pyyaml": "6.0.5",
+      "ruff": "0.17.7",
+      "skipped": 0,
+      "tests": 998
+    }
+  ],
+  "scope": "Stage 1\u20134 full core audit and decision engine local development verification; not benchmark or hosted CI",
+  "verified_utc": "2026-12-29"
+}

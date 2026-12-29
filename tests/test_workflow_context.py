@@ -1,10 +1,20 @@
+from datetime import date
 from pathlib import Path
 
 import pytest
 
 from opensecgate.adapters.zizmor import read_zizmor_json
-from opensecgate.models import Category, Finding, Scanner, Severity
-from opensecgate.workflow_context import classify_workflow_privilege, inspect_workflow
+from opensecgate.context import build_finding_context
+from opensecgate.decision import Decision, evaluate_report
+from opensecgate.enrichment import EnrichedReport
+from opensecgate.integration import CombinedReport, ScanSummary
+from opensecgate.models import Category, Finding, Scanner, ScanStatus, Severity
+from opensecgate.policy import load_policy
+from opensecgate.workflow_context import (
+    WorkflowContext,
+    classify_workflow_privilege,
+    inspect_workflow,
+)
 
 WORKFLOW = ".github/workflows/positive.yml"
 FIXTURE = Path(__file__).parent / "fixtures/zizmor/positive.json"
@@ -139,3 +149,159 @@ def test_non_workflow_locations_cannot_supply_context(tmp_path):
         [action], workflow_files={"action.yml": tmp_path / "file"}
     )
     assert result.privilege.status == "MISSING_SOURCE"
+
+
+@pytest.mark.parametrize(
+    "steps",
+    ["[]", "[{name: synthetic}]", "[{run: []}]", "[{run: ''}]", "[{run: ' ', name: synthetic}]"],
+)
+def test_invalid_step_content_cannot_establish_no_unpinned_actions(tmp_path, steps):
+    info = inspect(
+        tmp_path,
+        f"on: push\npermissions: read-all\njobs:\n  synthetic:\n    steps: {steps}\n",
+    )
+    assert info.status == "PARTIAL"
+    assert info.write_permissions is False
+    assert info.risky_triggers == ()
+    assert info.unpinned_actions is None
+
+
+def test_positive_action_reference_survives_other_malformed_step(tmp_path):
+    info = inspect(
+        tmp_path,
+        """
+on: [push]
+permissions: read-all
+jobs:
+  synthetic:
+    steps:
+      - name: malformed
+      - uses: example/action@v1
+""",
+    )
+    assert info.unpinned_actions is True
+
+
+def test_positive_risky_trigger_survives_incomplete_other_declaration(tmp_path):
+    info = inspect(
+        tmp_path,
+        """
+on: [pull_request_target, {}]
+permissions: write-all
+jobs:
+  synthetic:
+    steps:
+      - uses: example/action@v1
+""",
+    )
+    assert info.status == "PARTIAL"
+    assert info.risky_triggers == ("pull_request_target",)
+    assert info.write_permissions is True and info.unpinned_actions is True
+
+
+def test_malformed_event_without_positive_stays_unknown(tmp_path):
+    info = inspect(
+        tmp_path,
+        """
+on: [push, {}]
+permissions: read-all
+jobs:
+  synthetic:
+    steps:
+      - run: echo synthetic
+""",
+    )
+    assert info.status == "PARTIAL"
+    assert info.risky_triggers is None
+
+
+@pytest.mark.parametrize(
+    "source", ["data: " + "[" * 70 + "x" + "]" * 70, "data: [" + "x," * 33_000 + "]"]
+)
+def test_structural_yaml_limits_before_context_classification(tmp_path, source):
+    assert len(source.encode()) < 256 * 1024
+    assert inspect(tmp_path, source).status == "INVALID"
+
+
+def test_run_only_valid_step_still_has_known_no_unpinned_actions(tmp_path):
+    info = inspect(
+        tmp_path,
+        """
+on: [push]
+permissions: read-all
+jobs:
+  synthetic:
+    steps:
+      - run: echo synthetic
+""",
+    )
+    assert info.status == "AVAILABLE"
+    assert info.risky_triggers == ()
+    assert info.write_permissions is False
+    assert info.unpinned_actions is False
+
+
+def test_current_repository_ci_workflow_is_not_rejected():
+    workflow = Path(__file__).resolve().parents[1] / ".github/workflows/ci.yml"
+    assert inspect_workflow(workflow).status in ("AVAILABLE", "PARTIAL")
+
+
+def test_directory_context_input_is_unreadable(tmp_path):
+    assert inspect_workflow(tmp_path).status == "UNREADABLE"
+
+
+@pytest.mark.parametrize(
+    ("severity", "source", "expected", "score"),
+    [
+        (
+            Severity.LOW,
+            "on: push\npermissions: read-all\njobs:\n  synthetic:\n    steps: []\n",
+            Decision.WARN,
+            10,
+        ),
+        (
+            Severity.MEDIUM,
+            (
+                "on: [pull_request_target, {}]\npermissions: write-all\n"
+                "jobs:\n  synthetic:\n    steps:\n      - uses: example/action@v1\n"
+            ),
+            Decision.BLOCK,
+            70,
+        ),
+    ],
+)
+def test_context_parser_regressions_reach_the_decision_engine(
+    tmp_path, severity, source, expected, score
+):
+    finding = Finding(
+        scanner=Scanner.ZIZMOR,
+        category=Category.WORKFLOW,
+        rule_id="synthetic",
+        severity=severity,
+        message="Synthetic test.",
+        file_path=".github/workflows/synthetic.yml",
+    )
+    privilege = inspect(tmp_path, source)
+    context = build_finding_context(
+        finding, workflow_privilege=WorkflowContext(finding.finding_id, privilege)
+    )
+    exit_code = 12 if severity == Severity.LOW else 13
+    scans = tuple(
+        ScanSummary(
+            scanner,
+            "1.0.0",
+            exit_code if scanner == finding.scanner else 0,
+            ScanStatus.SUCCESS,
+            None,
+            (0,) if scanner == finding.scanner else (),
+        )
+        for scanner in Scanner
+    )
+    report = EnrichedReport(
+        CombinedReport(scans, (finding,), ()), (context,), date(2026, 12, 23), None, None
+    )
+    policy = load_policy(Path(__file__).resolve().parents[1] / "policy.yml")
+    result = evaluate_report(report, policy)
+    assert result.input_valid and not result.is_clean
+    assert result.decision == expected
+    assert result.findings[0].score == score

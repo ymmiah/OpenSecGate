@@ -11,7 +11,7 @@ from .adapters.gitleaks import read_gitleaks_json
 from .adapters.osv import read_osv_json
 from .adapters.semgrep import read_semgrep_sarif
 from .adapters.zizmor import read_zizmor_json
-from .models import Diagnostic, Finding, Scanner, ScanOutcome, ScanStatus
+from .models import Diagnostic, Finding, Scanner, ScanOutcome, ScanStatus, Severity
 
 _READERS = {
     Scanner.SEMGREP: read_semgrep_sarif,
@@ -21,6 +21,7 @@ _READERS = {
 }
 _ORDER = {scanner: index for index, scanner in enumerate(Scanner)}
 _VERSION = re.compile(r"[0-9]{1,8}\.[0-9]{1,8}\.[0-9]{1,8}")
+_ZIZMOR_EXITS = {Severity.INFO: 11, Severity.LOW: 12, Severity.MEDIUM: 13, Severity.HIGH: 14}
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -74,6 +75,20 @@ class CombinedReport:
 
     @property
     def status(self) -> ScanStatus:
+        """Never claim success for structurally invalid directly supplied evidence."""
+        try:
+            validate_scan(self)
+        except ScanValidationError:
+            # Keep recoverable finding evidence distinguishable from an empty
+            # invalid report. Serialization still rejects the malformed structure.
+            if type(self.findings) is tuple and any(
+                type(item) is Finding for item in self.findings
+            ):
+                return ScanStatus.PARTIAL
+            return ScanStatus.FAILED
+        return self._validated_status()
+
+    def _validated_status(self) -> ScanStatus:
         complete = {scan.scanner for scan in self.scans} == set(Scanner)
         if (
             complete
@@ -91,15 +106,22 @@ class CombinedReport:
 
     @property
     def duplicate_count(self) -> int:
+        validate_scan(self)
+        return self._validated_duplicate_count()
+
+    def _validated_duplicate_count(self) -> int:
         return sum(len(scan.finding_indexes) for scan in self.scans) - len(self.findings)
 
     def to_dict(self) -> dict:
+        """Export only structurally valid evidence; never serialize a false clean report."""
+        validate_scan(self)
+        status = self._validated_status()
         return {
             "schema_version": 1,
-            "status": self.status.value,
-            "is_clean": self.is_clean,
+            "status": status.value,
+            "is_clean": status == ScanStatus.SUCCESS and not self.findings,
             "finding_count": len(self.findings),
-            "duplicate_count": self.duplicate_count,
+            "duplicate_count": self._validated_duplicate_count(),
             "conflicting_ids": list(self.conflicting_ids),
             "scans": [scan.to_dict() for scan in self.scans],
             "findings": [item.to_dict() for item in self.findings],
@@ -128,6 +150,95 @@ def _scan_key(scan: ScanSummary) -> tuple:
         scan.diagnostic.value if scan.diagnostic else "",
         scan.finding_indexes,
     )
+
+
+class ScanValidationError(ValueError):
+    """Malformed combined evidence; messages use fixed codes, never raw values."""
+
+
+def _require(condition, code):
+    if not condition:
+        raise ScanValidationError(code)
+
+
+def _successful_exit(scan, findings):
+    code = scan.exit_code
+    if scan.scanner == Scanner.SEMGREP:
+        return code == 0
+    if scan.scanner == Scanner.OSV:
+        return code == 0 or (code == 1 and bool(findings))
+    if scan.scanner == Scanner.GITLEAKS:
+        return code == (23 if findings else 0)
+    return all(item.severity in _ZIZMOR_EXITS for item in findings) and code == max(
+        (_ZIZMOR_EXITS[item.severity] for item in findings), default=0
+    )
+
+
+def validate_scan(report: CombinedReport) -> None:
+    """Validate the common report boundary without claiming actual scan completeness."""
+    try:
+        _validate_scan(report)
+    except ScanValidationError:
+        raise
+    except Exception:  # noqa: BLE001 - do not expose errors raised by malformed inputs.
+        raise ScanValidationError("SCAN_REPORT_INVALID") from None
+
+
+def _validate_scan(report: CombinedReport) -> None:
+    _require(type(report) is CombinedReport, "SCAN_REPORT_TYPE")
+    _require(type(report.findings) is tuple, "SCAN_FINDINGS_TYPE")
+    _require(type(report.scans) is tuple, "SCAN_SUMMARIES_TYPE")
+    _require(type(report.conflicting_ids) is tuple, "SCAN_CONFLICTS_TYPE")
+    for finding in report.findings:
+        _require(type(finding) is Finding, "SCAN_FINDING_TYPE")
+        # The finding schema owns category, location, metadata and hash checks.
+        try:
+            _require(Finding.from_dict(finding.to_dict()) == finding, "SCAN_FINDING_INVALID")
+        except (ValueError, TypeError, AttributeError, KeyError, OverflowError):
+            raise ScanValidationError("SCAN_FINDING_INVALID") from None
+    counts = Counter(finding.finding_id for finding in report.findings)
+    expected_conflicts = tuple(sorted(identity for identity, count in counts.items() if count > 1))
+    _require(report.conflicting_ids == expected_conflicts, "SCAN_CONFLICTS_INCONSISTENT")
+    referenced = set()
+    for scan in report.scans:
+        _require(type(scan) is ScanSummary, "SCAN_SUMMARY_TYPE")
+        _require(isinstance(scan.scanner, Scanner), "SCAN_SCANNER_INVALID")
+        _require(isinstance(scan.status, ScanStatus), "SCAN_STATUS_INVALID")
+        _require(type(scan.finding_indexes) is tuple, "SCAN_REFERENCES_TYPE")
+        for index in scan.finding_indexes:
+            _require(
+                type(index) is int and 0 <= index < len(report.findings), "SCAN_REFERENCE_INVALID"
+            )
+            _require(report.findings[index].scanner == scan.scanner, "SCAN_REFERENCE_OWNER")
+            referenced.add(index)
+        if scan.diagnostic == Diagnostic.SCANNER_UNAVAILABLE:
+            _require(
+                isinstance(scan.diagnostic, Diagnostic)
+                and scan.status == ScanStatus.FAILED
+                and scan.version is None
+                and scan.exit_code is None
+                and not scan.finding_indexes,
+                "SCAN_UNAVAILABLE_INCONSISTENT",
+            )
+        else:
+            _require(
+                isinstance(scan.version, str) and _VERSION.fullmatch(scan.version),
+                "SCAN_VERSION_INVALID",
+            )
+            _require(type(scan.exit_code) is int, "SCAN_EXIT_INVALID")
+        if scan.status == ScanStatus.SUCCESS:
+            _require(scan.diagnostic is None, "SCAN_DIAGNOSTIC_INVALID")
+            _require(
+                _successful_exit(scan, [report.findings[index] for index in scan.finding_indexes]),
+                "SCAN_SUCCESS_EXIT_MISMATCH",
+            )
+        else:
+            _require(isinstance(scan.diagnostic, Diagnostic), "SCAN_DIAGNOSTIC_INVALID")
+            _require(
+                (scan.status == ScanStatus.PARTIAL) == bool(scan.finding_indexes),
+                "SCAN_STATUS_REFERENCES_MISMATCH",
+            )
+    _require(referenced == set(range(len(report.findings))), "SCAN_FINDINGS_UNREFERENCED")
 
 
 def _file_key(path: str | Path) -> tuple[int, int] | None:

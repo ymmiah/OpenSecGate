@@ -374,6 +374,59 @@ Ruff formatted both edited files and passed. All 539 local tests passed, includi
 
 The first evidence preview could not find the report because the script used the scanner-only output directory. The default path was corrected to reports/context/enrichment.json and the replay was regenerated. Five integration cases cover complete enrichment, malformed and missing context, an unreadable scanner report, a clean report and repeated identities. Ruff formatted all three edited Python files. All 544 tests passed locally. The [combined workflow notes and comparison](COMBINED_ENRICHMENT.md) give the reproduction commands.
 
+## 28–29 December 2026 — Stage 4.01–4.05 and full core audit
+
+Verified [PR #16](https://github.com/ymmiah/OpenSecGate/pull/16) merged at
+`4dccee89f706c27dcd4769cd263bbd18db9f3cd5` with passing post-merge
+[CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51337979162) and
+[scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51337979158).
+A clean checkout reproduced all 544 baseline tests on Python 3.12.16.
+
+Stage 4 defined a versioned, validated and immutable `policy.yml`. The
+severity baseline, context contributions, score thresholds and fixed safety
+rules are explicit. The decision engine retains the original finding order,
+records raw and clamped scores and exposes reason codes. Known KEV and
+application-secret location require BLOCK independently of score. A failure or
+inconsistent report blocks the gate. Unknown applicable evidence cannot
+silently reduce risk.
+
+The first independent integration test run identified 23 failures: the new
+validator did not recognise three valid Stage 3 import-context reason codes.
+The validator was aligned with the actual producer and the independent suite
+passed. Further adversarial review reproduced contradictory CVE evidence,
+cross-ecosystem resolver evidence producing a development discount, conflicting
+production/development evidence for an identical package occurrence and
+ambient Decimal precision affecting EPSS points. Rejected contradictory
+evidence, enforced exact source binding and used exact rational arithmetic over
+the normalised EPSS probability.
+
+The review expanded to all previous core stages. Reproduced malformed scanner
+reports that looked clean, special-file reads that could block, contradictory
+npm scope flags, incompatible pip resolver/environment metadata, malformed
+source mappings, snapshot timestamp overflow and incomplete workflow declarations
+that concealed known risk. The [full core audit](CORE_AUDIT.md) records the
+reproductions, targeted corrections and tests. The scanner setup also initially
+failed when Semgrep tried to write its default configuration under a read-only
+home; isolated scanner state and restricted inherited environment corrected
+that problem without weakening isolation. The pinned wheel and extracted
+native binaries gained independent project hashes checked before execution.
+
+**Local verification:** 998 tests passed on each Python 3.11.18 and 3.15.3,
+no failures or skips, Ruff and dependency consistency passed, and the complete
+six-scenario decision replay was byte-identical. The 454 new tests include
+3,024 finite-domain score combinations within ten parameterised tests. Both
+fixed overrides BLOCK below the numeric threshold (60 and 40). Invalid
+policy and missing scanner cases BLOCK despite zero findings. The four
+pinned scanners were installed and exercised on synthetic input; fresh
+combined evidence contained 13 findings. Official latest tags still matched
+all four pins. [Development verification record](evidence/stage-4-verification.json)
+· [Decision replay](evidence/stage-4-decision-replay.json)
+· [Decision specification](DECISION_ENGINE.md).
+
+No held-out research labels were used, no empirical claim has been made and
+the CLI / final GitHub Action remains Stage 5. Stage 4.06 review and merge are
+still outstanding.
+
 ## Logbook update format
 
 New dated entries should record the **stage**, **work completed**, **decisions and reasons**, **problems or limitations**, **tests and evidence**, and **next steps**. Only confirmed results should be marked as complete. Review and update the [development and deployment checklist](DEPLOYMENT_CHECKLIST.md) alongside each meaningful verified logbook update, with evidence links and the next task. Where a task continues over several days, record the progress without describing it as finished.

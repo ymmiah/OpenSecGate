@@ -6,6 +6,7 @@ from collections import defaultdict
 from dataclasses import replace
 from pathlib import Path, PurePosixPath
 
+from .._bounded_io import read_bounded_bytes
 from ..models import Category, Diagnostic, Finding, Scanner, ScanOutcome, ScanStatus, Severity
 
 MAX_REPORT_BYTES = 32 * 1024 * 1024
@@ -163,8 +164,7 @@ def read_zizmor_json(
     if type(exit_code) is not int:
         return _outcome([], Diagnostic.EXECUTION_FAILED)
     try:
-        with Path(report_path).open("rb") as stream:
-            raw = stream.read(MAX_REPORT_BYTES + 1)
+        raw = read_bounded_bytes(report_path, MAX_REPORT_BYTES)
     except (ValueError, OSError, TypeError):
         return _outcome([], Diagnostic.REPORT_UNREADABLE)
     if len(raw) > MAX_REPORT_BYTES:

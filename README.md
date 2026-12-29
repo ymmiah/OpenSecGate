@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 23 December 2026.** The four-scanner integration merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9). [PR #10](https://github.com/ymmiah/OpenSecGate/pull/10) merged direct and transitive dependency context. [PR #11](https://github.com/ymmiah/OpenSecGate/pull/11) merged production and development scope. Stage 3.03 [merged static import evidence](https://github.com/ymmiah/OpenSecGate/pull/12). [PR #13](https://github.com/ymmiah/OpenSecGate/pull/13) merged dated KEV and EPSS evidence. [PR #14](https://github.com/ymmiah/OpenSecGate/pull/14) merged secret location context. [PR #15](https://github.com/ymmiah/OpenSecGate/pull/15) merged workflow privilege and evidence states. Stage 3.08 adds the [combined context replay](docs/COMBINED_ENRICHMENT.md).
+> **Project status — 29 December 2026.** The four-scanner integration merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9). All six context signals and the combined replay merged in [PR #16](https://github.com/ymmiah/OpenSecGate/pull/16); [post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51337979162) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51337979158) passed. Stage 4.01–4.05 adds the [deterministic decision engine](docs/DECISION_ENGINE.md) and a [full Stage 1–4 core audit](docs/CORE_AUDIT.md), verified locally on both Python versions. Stage 4 review/merge, CLI deployment and final research evaluation remain outstanding.
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -31,7 +31,7 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Tests | 510 passed locally during Stage 3.05, and 544 passed locally with Stage 3.08. [Post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51315786352) |
+| Tests | 544 passed on the prior Stage 3 baseline. Stage 4: 998 passed locally on each Python 3.11.18 and 3.15.3, with no failures or skips. [Verification record](docs/evidence/stage-4-verification.json) |
 | Development CI | Ten successful runs as at the 10 December checklist review |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; first weekly run due 14 December 2026 |
@@ -56,7 +56,7 @@ The design has two main layers:
 
 [Edit diagram in FigJam](https://www.figma.com/board/cJywXBnZ9DgaljKaTJTHI3)
 
-The planned outputs are a written reason for each decision, a pull-request summary, an HTML report and SARIF findings for GitHub's Security tab. These are development targets, not features available in the current repository.
+The Stage 4 library now returns a written reason and structured decision record for each finding. A pull-request summary, HTML report, SARIF and the final command-line interface remain Stage 5 development targets.
 
 ## Six context signals
 
@@ -75,9 +75,9 @@ These signals provide practical approximations to some of the questions raised b
 
 ### Decisions and safety rule
 
-The policy file will contain the weights and thresholds used to return **PASS**, **WARN** or **BLOCK**, along with an explanation.
+The versioned [policy file](policy.yml) contains the weights and thresholds used to return **PASS**, **WARN** or **BLOCK**, with an explanation. The proposed weights are not empirically validated yet.
 
-A fixed safety rule will take priority over the weighted score: **a KEV-listed vulnerability or a live secret must result in BLOCK**. A failed scanner, unreadable report or failed policy evaluation must not be treated as a clean PASS.
+Fixed safety rules take priority over weighted scores: **known KEV-listed dependency vulnerabilities and reported secrets in application paths must BLOCK**. Application location is a proxy for a live secret, not credential verification. A failed or incomplete scan, inconsistent evidence or invalid policy blocks the gate. [Stage 4 contract and reproducible replay](docs/DECISION_ENGINE.md).
 
 ## Project scope
 
@@ -233,8 +233,8 @@ The pinned scanner versions in PR #5 are 1.190.0 (Semgrep), 2.8.1 (OSV-Scanner),
 | --- | --- | --- | --- |
 | 1. Setup and common format | Configure Python 3.11 and 3.15 CI, project packaging and tests; define the normalised finding schema | A consistent basis for the four adapters | Schema merged; infrastructure follow-up checks pending |
 | 2. Scanner integration | Start with Semgrep SARIF, then add OSV-Scanner, Gitleaks and zizmor | One list of findings from all four scanners | Four adapters and combined report merged |
-| 3. Context enrichment | Add the six context signals | Findings contain relevant project context | Dependency relationship and scope tested |
-| 4. Decision engine | Read `policy.yml`, apply weights, thresholds and the fixed safety rule | Explainable PASS, WARN or BLOCK decisions | Not started |
+| 3. Context enrichment | Add the six context signals | Findings contain relevant project context | All six signals and combined replay merged |
+| 4. Decision engine | Read `policy.yml`, apply weights, thresholds and the fixed safety rule | Explainable PASS, WARN or BLOCK decisions | Implemented and verified locally; review/merge outstanding |
 | 5. GitHub Action | Add the CLI entry point, workflow integration and reporting | Version 1.0 usable in GitHub Actions | Not started |
 | 6. Evaluation | Compare decisions with a severity-only gate | Evidence of strengths, limitations and pipeline overhead | Not started |
 

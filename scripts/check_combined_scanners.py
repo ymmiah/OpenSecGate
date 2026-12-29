@@ -11,7 +11,7 @@ from check_gitleaks_adapter import RULE as SECRET_RULE
 from check_osv_adapter import EXPECTED, NPM_LOCK
 from check_semgrep_adapter import RULE as CODE_RULE
 from check_zizmor_adapter import POSITIVE as WORKFLOW
-from scanner_tools import REPORTS, ROOT, executable, verify
+from scanner_tools import REPORTS, ROOT, executable, scanner_environment, verify
 
 from opensecgate.integration import CombinedReport, ReportInput, combine_reports
 from opensecgate.models import Scanner, ScanStatus
@@ -60,16 +60,7 @@ def live() -> CombinedReport:
     """Use a single controlled input tree and the same release checks as readiness CI."""
     verify()
     versions = json.loads((REPORTS / "versions.json").read_text(encoding="utf-8"))
-    excluded = {
-        "GH_TOKEN",
-        "GITHUB_TOKEN",
-        "SEMGREP_APP_TOKEN",
-        "ZIZMOR_GITHUB_TOKEN",
-        "GITLEAKS_CONFIG",
-        "GITLEAKS_CONFIG_TOML",
-    }
-    env = {k: v for k, v in os.environ.items() if k not in excluded}
-    env["SEMGREP_SEND_METRICS"] = "off"
+    env = scanner_environment()
     with tempfile.TemporaryDirectory() as scratch:
         root = Path(scratch)
         repo = root / "repo"
