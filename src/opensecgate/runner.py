@@ -925,10 +925,20 @@ def _covered(scanner, output, stderr, snapshot, root):
                 and {_rel(path, root) for path in paths["scanned"]} == set(snapshot.code)
             )
         if scanner == Scanner.GITLEAKS:
-            count = re.findall(r"scanned ~[^\r\n]+?\(([0-9]+) bytes\)", log)
+            # Gitleaks 8.30.1 prints the exact byte count before the rounded
+            # human-readable parenthesis (e.g. 3149 bytes (3.15 KB)).
+            count = re.findall(
+                r"\bscanned ~([0-9]+) bytes \(([0-9]+(?:\.[0-9]+)?) (bytes|KB|MB)\)",
+                log,
+            )
+            exact_count = (
+                len(count) == 1 and len(re.findall(r"\bscanned ~", log)) == 1
+                and count[0][0] == str(snapshot.size)
+                and (count[0][2] != "bytes" or count[0][1] == count[0][0])
+            )
             findings = _json(output)
             return (
-                count == [str(snapshot.size)]
+                exact_count
                 and type(findings) is list
                 and all(
                     type(item) is dict and item.get("Secret") == item.get("Match") == "REDACTED"

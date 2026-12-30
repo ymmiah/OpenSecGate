@@ -7,6 +7,7 @@ import sys
 import zipfile
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -706,3 +707,18 @@ def test_exact_pypi_pin_anchor_and_unknown_version(controlled, tmp_path):
     wrong = replace(finding, package_version="2.19.1")
     result = runner._native_anchor(wrong, root, snapshot, {})
     assert result.state == AnchorState.FILE and result.line_number is None
+
+
+@pytest.mark.parametrize(("size", "log", "expected"), [
+    (3149, "INF scanned ~3149 bytes (3.15 KB) in 3.97ms", True),
+    (1000000, "INF scanned ~1000000 bytes (1 MB) in 3ms", True),
+    (3149, "INF scanned ~3148 bytes (3.15 KB) in 3ms", False),
+    (3149, "INF scanned ~3148 bytes (3149 bytes) in 3ms", False),
+    (3149, "INF scanned ~3149 bytes (3148 bytes) in 3ms", False),
+    (3149, "INF scanned ~3149 bytes (3.15 KB)\nINF scanned ~1 bytes (1 bytes)", False),
+    (3149, "INF scanned ~3.15 KB", False),
+])
+def test_gitleaks_rounded_human_size_never_replaces_exact_count(size, log, expected, tmp_path):
+    assert runner._covered(
+        Scanner.GITLEAKS, b"[]", log.encode(), SimpleNamespace(size=size), tmp_path
+    ) is expected

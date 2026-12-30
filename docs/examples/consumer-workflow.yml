@@ -41,7 +41,7 @@ jobs:
           [[rules]]
           id = 'opensecgate-synthetic-marker'
           description = 'Non-credential test marker'
-          regex = '''OPENSECGATE_SYNTHETIC_MARKER'''
+          regex = '''OPENSECGATE_SYNTHETIC_[M]ARKER'''
           RULES
       - name: Run reviewed gate
         id: gate

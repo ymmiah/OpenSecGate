@@ -16,9 +16,9 @@ import time
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote
-from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 _API = "https://api.github.com"
 _MARKER = "<!-- opensecgate:publication-v1 -->"
@@ -278,7 +278,7 @@ class GitHubAPI:
         require(isinstance(token, str) and 0 < len(token) <= 4096
                 and all(32 < ord(c) < 127 for c in token))
         self.token = token
-        self.opener = build_opener(ProxyHandler({}), NoRedirect())
+        self.opener = build_opener(NoRedirect())
 
     def call(self, method, path, data=None):
         # Every path is constructed by the caller from validated repo/IDs.
@@ -288,25 +288,32 @@ class GitHubAPI:
                       headers={"Authorization": "Bearer " + self.token,
                                "Accept": "application/vnd.github+json",
                                "Content-Type": "application/json",
-                               "X-GitHub-Api-Version": "2026-03-10",
+                               "X-GitHub-Api-Version": "2022-11-28",
                                "User-Agent": "OpenSecGate"})
         try:
             with self.opener.open(req, timeout=20) as response:
                 raw = response.read(2 * 1024 * 1024 + 1)
                 require(len(raw) <= 2 * 1024 * 1024)
                 return json.loads(raw)
+        except HTTPError as exc:
+            print(f"GitHub publication: API {method} returned HTTP {exc.code}; no retry.")
+            raise PublicationError("GitHub API request failed; not retried.") from None
         except (URLError, OSError, ValueError):
+            print(f"GitHub publication: API {method} transport or response failed; no retry.")
             raise PublicationError("GitHub API request failed; not retried.") from None
 
 
 def current_pr(api, dest):
     row = api.call("GET", f"/repos/{dest.repository}/pulls/{dest.pr}")
-    require(row.get("state") == "open"
+    valid = (row.get("state") == "open"
             and row.get("number") == dest.pr
             and row["head"]["repo"]["full_name"] == dest.repository
             and row["base"]["repo"]["full_name"] == dest.repository
             and row["head"]["sha"] == dest.head_sha
             and row.get("merge_commit_sha") == dest.sha)
+    if not valid:
+        print("GitHub publication: current PR identity or merge revision differs from scan.")
+    require(valid)
 
 
 def upsert_comment(api, dest, body):
