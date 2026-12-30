@@ -195,7 +195,9 @@ fixed status/count language in GitHub's live job summary, rather than copying
 arbitrary scanner text. Raw credential contents, scanner stdout/stderr and
 source snippets are not included. Normalised file names, package IDs and
 advisory references may still be private; review before sharing. The Action
-does not upload SARIF, artifacts or PR comments by default.
+does not upload SARIF, artifacts or PR comments by default. The new opt-in
+publication mechanism keeps non-secret SARIF and the redacted PR comment
+separate from the local evidence: see [GitHub publication](GITHUB_PUBLICATION.md).
 
 ## GitHub Action
 

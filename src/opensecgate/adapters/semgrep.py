@@ -1,7 +1,8 @@
-"""Read Semgrep CE SARIF 2.1.0 into the version-1 evidence model."""
+"""Read native Semgrep JSON and legacy SARIF into the version-1 evidence model."""
 
 import json
 import re
+from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -196,3 +197,136 @@ def read_semgrep_sarif(report_path: str | Path, *, exit_code: int) -> ScanOutcom
     if incomplete:
         return _outcome(findings, Diagnostic.INCOMPLETE_REPORT)
     return _outcome(findings)
+
+
+_JSON_LEVELS = {"ERROR": Severity.HIGH, "WARNING": Severity.MEDIUM, "INFO": Severity.LOW}
+_JSON_VERSION = re.compile(r"[0-9]{1,8}\.[0-9]{1,8}\.[0-9]{1,8}")
+
+
+def _json_path(value):
+    # Native JSON paths are literal, not URI encoded. Never decode or resolve them.
+    if (type(value) is not str or not value
+            or any(character in value for character in "\\:%?#")
+            or any(ord(character) < 32 for character in value)):
+        raise ValueError("Invalid JSON path")
+    path = value.removeprefix("./")
+    if any(part in {"", ".", ".."} for part in path.split("/")):
+        raise ValueError("Invalid JSON path")
+    return path
+
+
+def _json_position(value):
+    position = _object(value)
+    line, column, offset = position["line"], position["col"], position["offset"]
+    if (type(line) is not int or type(column) is not int or type(offset) is not int
+            or line < 1 or column < 1 or offset < 0):
+        raise ValueError("Invalid JSON position")
+    return line, column, offset
+
+
+def _json_finding(result, scanned):
+    row = _object(result)
+    rule_id = row["check_id"]
+    if not isinstance(rule_id, str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,512}", rule_id):
+        raise ValueError("Invalid rule identifier")
+    path = _json_path(row["path"])
+    if path not in scanned:
+        raise ValueError("Finding outside reported scanned paths")
+    line, column, offset = _json_position(row["start"])
+    end_line, end_column, end_offset = _json_position(row["end"])
+    if (end_line, end_column) < (line, column) or end_offset < offset:
+        raise ValueError("Reversed JSON finding position")
+    extra = _object(row["extra"])
+    if not isinstance(extra.get("message"), str) or not extra["message"].strip():
+        raise ValueError("Invalid result message")
+    severity = _JSON_LEVELS[extra["severity"]]
+    return Finding(
+        scanner=Scanner.SEMGREP, rule_id=rule_id, category=Category.CODE,
+        severity=severity, message=_MESSAGE, file_path=path, line_number=line,
+        column_number=column, metadata={"end_line": end_line, "end_column": end_column},
+    )
+
+
+def _read_json_document(path):
+    raw = read_bounded_bytes(path, MAX_REPORT_BYTES)
+    if len(raw) > MAX_REPORT_BYTES:
+        raise ValueError("Report too large")
+    return _object(json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object,
+                              parse_constant=_reject_constant))
+
+
+def read_semgrep_json(report_path: str | Path, *, exit_code: int,
+                      expected_version: str | None = None) -> ScanOutcome:
+    """Pinned native JSON shape observed from Semgrep CE 1.190.0.
+
+    Success requires actual exit zero, nonempty unique scanned paths, an explicit
+    empty error/skipped-rules list and valid result rows. Replay does not prove
+    project coverage; the native runner separately checks the source snapshot.
+    """
+    if type(exit_code) is not int:
+        return _outcome([], Diagnostic.EXECUTION_FAILED)
+    try:
+        report = _read_json_document(report_path)
+    except OSError:
+        return _outcome([], Diagnostic.REPORT_UNREADABLE)
+    except (ValueError, KeyError, TypeError, RecursionError):
+        return _outcome([], Diagnostic.REPORT_INVALID)
+    try:
+        version = report["version"]
+        if (not isinstance(version, str) or not _JSON_VERSION.fullmatch(version)
+                or (expected_version is not None and version != expected_version)):
+            return _outcome([], Diagnostic.UNSUPPORTED_FORMAT)
+        paths = _object(report["paths"])
+        scanned_list = [_json_path(item) for item in _array(paths["scanned"])]
+        scanned = set(scanned_list)
+        results = _array(report["results"])
+        incomplete = (
+            not scanned or len(scanned_list) != len(scanned)
+            or _array(report["errors"]) != []
+            or _array(report["skipped_rules"]) != []
+            or _array(paths.get("skipped", [])) != []
+        )
+    except (ValueError, KeyError, TypeError, RecursionError):
+        return _outcome([], Diagnostic.REPORT_INVALID)
+    findings = []
+    for result in results:
+        try:
+            findings.append(_json_finding(result, scanned))
+        except (ValueError, KeyError, TypeError, RecursionError):
+            incomplete = True
+    if exit_code != 0:
+        return _outcome(findings, Diagnostic.EXECUTION_FAILED)
+    if incomplete:
+        return _outcome(findings, Diagnostic.INCOMPLETE_REPORT)
+    return _outcome(findings)
+
+
+def _parity_key(finding):
+    return (finding.rule_id, finding.file_path, finding.line_number,
+            finding.column_number, finding.metadata.get("end_line"),
+            finding.metadata.get("end_column"), finding.severity)
+
+
+def semgrep_reports_match(json_path, sarif_path, *, exit_code):
+    """Native JSON is authoritative; required ephemeral SARIF corroborates
+    the multiset of normalized finding identity, severity and full positions.
+    Missing/malformed/partial/conflicting SARIF must never attest coverage.
+    """
+    if Path(json_path).is_symlink() or Path(sarif_path).is_symlink():
+        return False
+    native = read_semgrep_json(json_path, exit_code=exit_code)
+    legacy = read_semgrep_sarif(sarif_path, exit_code=exit_code)
+    if native.status != ScanStatus.SUCCESS or legacy.status != ScanStatus.SUCCESS:
+        return False
+    try:
+        version = _read_json_document(json_path)["version"]
+        sarif = _read_json_document(sarif_path)
+        for run in sarif["runs"]:
+            driver = run["tool"]["driver"]
+            if driver.get("semanticVersion") != version:
+                return False
+            if any(len(result["locations"]) != 1 for result in run["results"]):
+                return False
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
+        return False
+    return Counter(map(_parity_key, native.findings)) == Counter(map(_parity_key, legacy.findings))

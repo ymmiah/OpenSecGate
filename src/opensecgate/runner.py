@@ -31,6 +31,7 @@ from packaging.requirements import InvalidRequirement, Requirement
 from packaging.version import InvalidVersion, Version
 
 from ._bounded_io import read_bounded_bytes
+from .adapters.semgrep import semgrep_reports_match
 from .advisory_evidence import read_advisory
 from .dependency_path import observe_dependency_path
 from .enrichment import ContextInputs, EnrichedReport, enrich_report
@@ -917,7 +918,10 @@ def _covered(scanner, output, stderr, snapshot, root):
             paths = report["paths"]
             return (
                 report["errors"] == []
+                and report["skipped_rules"] == []
+                and paths.get("skipped", []) == []
                 and type(paths["scanned"]) is list
+                and len(paths["scanned"]) == len(set(snapshot.code))
                 and {_rel(path, root) for path in paths["scanned"]} == set(snapshot.code)
             )
         if scanner == Scanner.GITLEAKS:
@@ -954,7 +958,8 @@ def _covered(scanner, output, stderr, snapshot, root):
 
 
 def _scan(scanner, executable, *, root, work, env, snapshot, timeout, allow_network, rules, config):
-    report = work / "report"
+    report = work / "report.json"
+    sarif = work / "corroboration.sarif"
     if scanner == Scanner.SEMGREP:
         command = [
             executable,
@@ -971,7 +976,7 @@ def _scan(scanner, executable, *, root, work, env, snapshot, timeout, allow_netw
             str(MAX_FILE_BYTES),
             "--json",
             "--sarif-output",
-            report,
+            sarif,
             *(f"./{path}" for path in snapshot.code),
         ]
     elif scanner == Scanner.OSV:
@@ -1026,8 +1031,7 @@ def _scan(scanner, executable, *, root, work, env, snapshot, timeout, allow_netw
             *snapshot.workflows,
         ]
     code, output, stderr = _execute(command, cwd=root, env=env, timeout=timeout, work=work)
-    if scanner != Scanner.SEMGREP:
-        report.write_bytes(output)
+    report.write_bytes(output)
     try:
         if report.is_symlink() or not stat.S_ISREG(report.stat().st_mode):
             raise _ExecutionError("REPORT_UNREADABLE")
@@ -1037,14 +1041,7 @@ def _scan(scanner, executable, *, root, work, env, snapshot, timeout, allow_netw
         raise _ExecutionError("REPORT_UNREADABLE") from None
     covered = _covered(scanner, output, stderr, snapshot, root)
     if scanner == Scanner.SEMGREP and covered:
-        try:
-            json_records = _json(output)["results"]
-            sarif_records = [
-                row for run in _json(report.read_bytes())["runs"] for row in run["results"]
-            ]
-            covered = type(json_records) is list and len(json_records) == len(sarif_records)
-        except (ValueError, KeyError, TypeError, OSError, RecursionError):
-            covered = False
+        covered = semgrep_reports_match(report, sarif, exit_code=code)
     return code, report, covered
 
 
@@ -1186,6 +1183,7 @@ def _snapshot_context(inputs, root, snapshot):
                 native_groups += 1
     return replace(inputs, workflow_files=workflows, npm_lockfiles=npm,
                    source_groups=groups, native_workflow_scoping=True, native_import_locations=True,
+                   native_package_inventory=getattr(snapshot, "packages", {}),
                    python_runtime_declarations=getattr(snapshot, "python_runtime", {})), (
                        len(workflows), len(npm), native_groups
                    )
@@ -1316,7 +1314,8 @@ def run_scanners(
                 )
                 inputs.append(
                     ReportInput(
-                        scanner=scanner, path=report, version=pin["version"], exit_code=code
+                        scanner=scanner, path=report, version=pin["version"], exit_code=code,
+                        report_format="json"
                     )
                 )
                 if not covered or (scanner == Scanner.OSV and db_stale):

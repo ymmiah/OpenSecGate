@@ -1,0 +1,30 @@
+{
+  "version": "1.190.0",
+  "results": [
+    {
+      "check_id": "opensecgate-synthetic-print",
+      "path": "example.py",
+      "start": {
+        "line": 1,
+        "col": 1,
+        "offset": 0
+      },
+      "end": {
+        "line": 1,
+        "col": 26,
+        "offset": 25
+      },
+      "extra": {
+        "severity": "WARNING",
+        "message": "Synthetic finding only"
+      }
+    }
+  ],
+  "errors": [],
+  "paths": {
+    "scanned": [
+      "example.py"
+    ]
+  },
+  "skipped_rules": []
+}

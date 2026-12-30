@@ -204,7 +204,7 @@ def test_nontext_unsupported_and_oversized_source_rejected(controlled, kind):
 
 def _fake_scans(monkeypatch, *, uncovered=None, missing=None, out_of_scope=False):
     fixtures = {
-        Scanner.SEMGREP: FIXTURES / "semgrep/clean.sarif",
+        Scanner.SEMGREP: FIXTURES / "semgrep/native-clean.json",
         Scanner.OSV: FIXTURES / "osv/clean.json",
         Scanner.GITLEAKS: FIXTURES / "gitleaks/clean.json",
         Scanner.ZIZMOR: FIXTURES / "zizmor/clean.json",
@@ -218,7 +218,7 @@ def _fake_scans(monkeypatch, *, uncovered=None, missing=None, out_of_scope=False
     def scan(scanner, executable, **kwargs):
         if out_of_scope and scanner == Scanner.SEMGREP:
             # The saved positive fixture points at a file absent from this target.
-            return 0, FIXTURES / "semgrep/positive.sarif", True
+            return 0, FIXTURES / "semgrep/native-positive.json", True
         return 0, fixtures[scanner], scanner != uncovered
 
     monkeypatch.setattr(runner, "_verify", verify)
@@ -289,7 +289,7 @@ def test_coverage_parses_all_native_scanner_evidence(controlled, tmp_path):
     target, _ = controlled
     snapshot = runner._snapshot(target, tmp_path / "snapshot")
     root = tmp_path / "snapshot"
-    semgrep = json.dumps({"errors": [], "paths": {"scanned": ["app.py"]}}).encode()
+    semgrep = json.dumps({"errors": [], "paths": {"scanned": ["app.py"]}, "skipped_rules": []}).encode()
     assert runner._covered(Scanner.SEMGREP, semgrep, b"", snapshot, root)
     assert not runner._covered(Scanner.SEMGREP, semgrep, b"Warning: skipped", snapshot, root)
     assert not runner._covered(
@@ -620,11 +620,12 @@ def test_native_report_line_outside_snapshot_blocks(controlled, monkeypatch, tmp
     target, options = controlled
     _fake_scans(monkeypatch)
     fake_scan = runner._scan
-    fixture = json.loads((FIXTURES / "semgrep/positive.sarif").read_text(encoding="utf-8"))
-    location = fixture["runs"][0]["results"][0]["locations"][0]["physicalLocation"]
-    location["artifactLocation"]["uri"] = "app.py"
-    location["region"] = {"startLine": 99, "endLine": 99}
-    bad_report = tmp_path / "bad-location.sarif"
+    fixture = json.loads((FIXTURES / "semgrep/native-positive.json").read_text(encoding="utf-8"))
+    fixture["paths"]["scanned"] = ["app.py"]
+    fixture["results"][0]["path"] = "app.py"
+    fixture["results"][0]["start"]["line"] = 99
+    fixture["results"][0]["end"]["line"] = 99
+    bad_report = tmp_path / "bad-location.json"
     bad_report.write_text(json.dumps(fixture), encoding="utf-8")
 
     def scan(scanner, executable, **kwargs):

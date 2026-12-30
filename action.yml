@@ -34,7 +34,22 @@ inputs:
   timeout:
     description: Per-scanner process timeout in seconds
     default: '120'
+  publication-approved:
+    description: Explicit approval to publish from a trusted same-repository native scan
+    default: 'false'
+  publish-sarif:
+    description: Upload only non-secret verified results to GitHub code scanning
+    default: 'false'
+  publish-pr-comment:
+    description: Publish or update a redacted same-repository PR comment
+    default: 'false'
+  publication-token:
+    description: Explicitly supplied GitHub token with only required publication permissions
+    default: ''
 outputs:
+  publication-status:
+    description: Publication outcome only; separate from the gate decision
+    value: ${{ steps.publish.outputs.publication-status || 'not-requested' }}
   decision:
     description: PASS, WARN or BLOCK
     value: ${{ steps.evaluate.outputs.decision }}
@@ -90,7 +105,26 @@ runs:
       run: |
         set -euo pipefail
         python -I "$ACTION_PATH/scripts/action_entry.py"
+    - name: Publish explicitly approved GitHub evidence
+      id: publish
+      if: always() && (inputs.publish-sarif == 'true' || inputs.publish-pr-comment == 'true')
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        OSG_PUBLICATION_APPROVED: ${{ inputs.publication-approved }}
+        OSG_PUBLISH_SARIF: ${{ inputs.publish-sarif }}
+        OSG_PUBLISH_COMMENT: ${{ inputs.publish-pr-comment }}
+        OSG_PUBLICATION_TOKEN: ${{ inputs.publication-token }}
+        OSG_MODE: ${{ inputs.mode }}
+        OSG_PROJECT: ${{ inputs.project }}
+        OSG_AUTHORISED: ${{ inputs.authorised }}
+        OSG_GATE_EXIT: ${{ steps.evaluate.outputs.exit_code }}
+        OSG_REPORTS: ${{ steps.evaluate.outputs.reports }}
+      run: |
+        set -euo pipefail
+        python -I "$ACTION_PATH/scripts/github_publication.py"
     - name: Enforce decision
+      if: always()
       shell: bash
       env:
         OSG_EXIT: ${{ steps.evaluate.outputs.exit_code }}

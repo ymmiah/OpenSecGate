@@ -68,6 +68,7 @@ class FindingContext:
     secret_location: Evidence
     workflow_privilege: WorkflowEvidence
     source_import_files: tuple[str, ...] = ()
+    source_import_sites: tuple[tuple[str, int], ...] = ()
 
     def to_dict(self) -> dict:
         data = asdict(self)
@@ -75,6 +76,8 @@ class FindingContext:
             del data['workflow_privilege']['job_start_line']
         if not data['source_import_files']:
             del data['source_import_files']
+        if not data['source_import_sites']:
+            del data['source_import_sites']
         return data
 
 
@@ -192,6 +195,9 @@ def build_finding_context(
         if finding.category == Category.WORKFLOW
         else WorkflowEvidence(_NA, _NA, _NA),
         source_import_files=source_import.matched_files
+        if include_import_locations and dependency and source_import is not None
+        and source_import.status == ImportStatus.IMPORTED else (),
+        source_import_sites=source_import.matched_sites
         if include_import_locations and dependency and source_import is not None
         and source_import.status == ImportStatus.IMPORTED else (),
     )

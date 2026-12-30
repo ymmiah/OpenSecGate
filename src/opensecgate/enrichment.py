@@ -43,6 +43,7 @@ class ContextInputs:
     workflow_files: Mapping[str, str | Path] = field(default_factory=dict)
     native_workflow_scoping: bool = False
     native_import_locations: bool = False
+    native_package_inventory: Mapping[str, set[tuple[str, str, str]]] | None = None
     python_runtime_declarations: Mapping[str, frozenset[tuple[str, str]]] = field(
         default_factory=dict
     )
@@ -94,6 +95,7 @@ def enrich_report(report: CombinedReport, *, inputs: ContextInputs) -> EnrichedR
             source_groups=inputs.source_groups,
             pypi_modules=inputs.pypi_modules,
             node_executable=inputs.node_executable,
+            native_package_inventory=inputs.native_package_inventory,
         )
         threat = enrich_exploitation(
             items, as_of=inputs.as_of, kev_json=inputs.kev_json, epss_csv=inputs.epss_csv,

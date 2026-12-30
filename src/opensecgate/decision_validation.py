@@ -114,7 +114,8 @@ def validate_report_context(report: EnrichedReport) -> None:
                     "RESOLVER_EVIDENCE_CONFLICT",
                 )
             if imported is not None:
-                observation = (context.source_import, context.source_import_files)
+                observation = (context.source_import, context.source_import_files,
+                               context.source_import_sites)
                 _require(
                     import_evidence.setdefault(imported, observation) == observation,
                     "IMPORT_EVIDENCE_CONFLICT",
@@ -340,6 +341,12 @@ def _context(finding, context, kev, epss):
             "NO_SOURCE_SCOPE",
             "NO_IMPORT_MAPPING",
             "UNSUPPORTED_PACKAGE",
+            "IMPORT_IDENTITY_UNVERIFIED",
+            "IMPORT_VERSION_AMBIGUOUS",
+            "IMPORT_MODULE_AMBIGUOUS",
+            "IMPORT_LOCAL_SHADOW_POSSIBLE",
+            "IMPORT_ATTRIBUTE_UNRESOLVED",
+            "IMPORT_DYNAMIC_UNRESOLVED",
         },
     )
     _require(type(context.source_import_files) is tuple, "IMPORT_LOCATIONS_TYPE")
@@ -350,6 +357,17 @@ def _context(finding, context, kev, epss):
     )
     if context.source_import_files:
         _require(dependency and context.source_import.value is True, "IMPORT_LOCATIONS_MISMATCH")
+    sites = context.source_import_sites
+    _require(type(sites) is tuple, "IMPORT_SITES_TYPE")
+    _require(all(type(site) is tuple and len(site) == 2
+                 and type(site[0]) is str and site[0] in context.source_import_files
+                 and type(site[1]) is int and 1 <= site[1] <= 1024 * 1024
+                 for site in sites), "IMPORT_SITES_INVALID")
+    _require(tuple(sorted(set(sites))) == sites
+             and len({site[0] for site in sites}) == len(sites), "IMPORT_SITES_ORDER")
+    if sites:
+        _require(dependency and finding.package_ecosystem == "PyPI"
+                 and context.source_import.value is True, "IMPORT_SITES_MISMATCH")
     _exploitation(finding, context.exploitation, kev, epss)
     _evidence(
         context.secret_location,

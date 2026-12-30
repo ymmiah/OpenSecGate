@@ -30,7 +30,7 @@ The four scanner versions were rechecked and installed in the PR #3 readiness wo
 | Semgrep | v1.190.0 | [GitHub](https://github.com/semgrep/semgrep/releases/tag/v1.190.0) |
 | OSV-Scanner | v2.8.1 | [GitHub](https://github.com/google/osv-scanner/releases/tag/v2.8.1) |
 | Gitleaks | v8.30.1 | [GitHub](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) |
-| zizmor | v1.33.1 | [GitHub](https://github.com/zizmorcore/zizmor/releases/tag/v1.33.1) |
+| zizmor | v1.34.0 | [GitHub](https://github.com/zizmorcore/zizmor/releases/tag/v1.34.0) |
 | pytest-cov | 7.1.0 | [PyPI](https://pypi.org/project/pytest-cov/7.1.0/) |
 | build | 1.6.1 | [PyPI](https://pypi.org/project/build/1.6.1/) |
 | Jenkins | 2.580.3 LTS | [Jenkins](https://www.jenkins.io/download/) |

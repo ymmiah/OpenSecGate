@@ -117,7 +117,7 @@ This is a proposed development checkpoint, not a percentage of an academic mark.
 
 - [x] 5.01 — Implement and test the CLI and documented exit-code behaviour.
 - [x] 5.02 — Package the OpenSecGate GitHub Action and define inputs and outputs; hosted acceptance tracked below.
-- [x] 5.03 — Generate written reasons, job summary, HTML report and SARIF output; no automatic comment or upload.
+- [x] 5.03 — Generate written reasons, job summary, HTML report and SARIF output; opt-in public publication now locally tested (hosted consumer confirmation outstanding).
 - [x] 5.04 — Read-only workflow permissions and deliberate synthetic-only artifact upload verified in [hosted Action acceptance](https://github.com/ymmiah/OpenSecGate/actions/runs/52448581376); no automatic upload of caller data.
 - [x] 5.05 — Hosted Action saved PASS/WARN/BLOCK and incomplete offline BLOCK verified. Actual four-scanner local CLI PASS and policy BLOCK verified with explicitly approved synthetic OSV query; Action wire verifier accepted both. [Live evidence](evidence/stage-5-live-advisory/verification.json). No recurring online hosted scan claimed.
 - [ ] 5.06 — Separate local synthetic consumer verified; independent hosted repository using a reviewed ref and release traceability remain outstanding.

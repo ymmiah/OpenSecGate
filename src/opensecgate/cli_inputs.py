@@ -148,11 +148,13 @@ def load_bundle(path, staging):
     source_ids = set()
     inputs, records = [], []
     for entry in doc["reports"]:
-        _object(entry, required=("scanner", "version", "exit_code", "path", "sha256"))
+        _object(entry, required=("scanner", "version", "exit_code", "path", "sha256"),
+                optional=("format",))
         try:
             scanner = Scanner(entry["scanner"])
             _require(scanner not in seen)
             seen.add(scanner)
+            _require("format" not in entry or type(entry["format"]) is str)
             source = _relative(path.parent, entry["path"])
             info = source.stat()
             identity = (info.st_dev, info.st_ino)
@@ -171,6 +173,7 @@ def load_bundle(path, staging):
                     path=target,
                     version=entry["version"],
                     exit_code=entry["exit_code"],
+                    report_format=entry.get("format"),
                 )
             )
             records.append(
@@ -179,6 +182,7 @@ def load_bundle(path, staging):
                     "version": entry["version"],
                     "exit_code": entry["exit_code"],
                     "sha256": expected,
+                    **({"format": entry["format"]} if "format" in entry else {}),
                 }
             )
         except (OSError, ValueError, TypeError):

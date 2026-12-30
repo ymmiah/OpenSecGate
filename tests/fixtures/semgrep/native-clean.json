@@ -1,0 +1,11 @@
+{
+  "version": "1.190.0",
+  "results": [],
+  "errors": [],
+  "paths": {
+    "scanned": [
+      "app.py"
+    ]
+  },
+  "skipped_rules": []
+}
