@@ -10,7 +10,7 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 29 December 2026.** The four scanners and six context signals are merged. Stage 4 decision engine merged in [PR #18](https://github.com/ymmiah/OpenSecGate/pull/18), with [1,000 tests per Python version](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712695) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712631) passing on main. Required merge checks verified through [negative control PR #19](https://github.com/ymmiah/OpenSecGate/pull/19). Stage 5 adds the CLI, report formats and composite Action; [integration documentation](docs/STAGE_5_INTEGRATION.md) distinguishes stored replay and live scan limitations. Formal Stage 6 scoring has not started; controlled research pilots are separate.
+> **Project status — 29 December 2026.** The four scanners and six context signals are merged. Stage 4 decision engine merged in [PR #18](https://github.com/ymmiah/OpenSecGate/pull/18), with [1,000 tests per Python version](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712695) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712631) passing on main. Required merge checks verified through [negative control PR #19](https://github.com/ymmiah/OpenSecGate/pull/19). Stage 5 adds the CLI, report formats and composite Action; [integration documentation](docs/STAGE_5_INTEGRATION.md) distinguishes stored replay and live scan limitations. Formal Stage 6 scoring has not started; controlled research pilots are separate. For the v1.0 deployment evidence and scope, see [v1.0 release](docs/V1_RELEASE.md).
 
 **[New user guide](docs/USER_GUIDE.md)** — installation, first demonstration, reports and CI/CD usage.
 
@@ -58,7 +58,7 @@ The design has two main layers:
 
 [Edit diagram in FigJam](https://www.figma.com/board/cJywXBnZ9DgaljKaTJTHI3)
 
-The Stage 4 library returns a written reason and structured decision record for each finding. Stage 5 exposes the engine through a CLI and generates JSON, HTML, SARIF, plain text and a safe GitHub job summary. See [usage and limits](docs/STAGE_5_INTEGRATION.md). Explicitly approved GitHub Security-tab publication and redacted PR comment support are documented in [GitHub publication](docs/GITHUB_PUBLICATION.md). The latest implementation requires genuine hosted consumer acceptance before release.
+The Stage 4 library returns a written reason and structured decision record for each finding. Stage 5 exposes the engine through a CLI and generates JSON, HTML, SARIF, plain text and a safe GitHub job summary. See [usage and limits](docs/STAGE_5_INTEGRATION.md). Explicitly approved GitHub Security-tab publication and redacted PR comment support are documented in [GitHub publication](docs/GITHUB_PUBLICATION.md). A separate public, synthetic-only consumer verified Security-tab alert publication, a single updated PR comment, and fix-and-retest closure; see [v1.0 release](docs/V1_RELEASE.md).
 
 ## Six context signals
 

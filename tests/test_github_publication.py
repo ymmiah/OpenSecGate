@@ -191,6 +191,7 @@ def test_upsert_only_own_bot_marker():
     api = API([user, bot])
     body = P["comment_body"](report(row(), row("secret")), 2, dest, "published")
     assert "DO_NOT_PUBLISH" not in body and "BLOCK 2" in body
+    assert "**BLOCK**; commit" in body
     P["upsert_comment"](api, dest, body)
     assert api.calls[-1] == ("PATCH", f"/repos/{REPO}/issues/comments/6", {"body": body})
     api = API([user])

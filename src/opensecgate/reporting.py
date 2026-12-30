@@ -1106,7 +1106,11 @@ def render_html(report: DecisionReport, scan: CombinedReport | None = None,
                 "UNKNOWN_SEVERITY", "UNKNOWN_CONTEXT",
             }
         ]
-        if not reasons:
+        fixed = any(item["code"] in {"KEV_BLOCK", "LIVE_SECRET_BLOCK"}
+                    for item in row["reasons"])
+        if row["decision"] == "BLOCK" and not fixed:
+            reasons.insert(0, "The configured weighted-score policy selected BLOCK.")
+        elif not reasons:
             reasons = ["The configured score thresholds determined this finding's decision."]
         return arithmetic + ". " + " ".join(reasons)
 

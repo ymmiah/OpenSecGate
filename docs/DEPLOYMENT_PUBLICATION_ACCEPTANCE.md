@@ -22,3 +22,14 @@ These are controlled engineering tests, not formal RQ1/RQ2/RQ3 results.
 Actual GitHub permissions, Security-tab ingestion/visibility and a real
 PR comment require the approved synthetic consumer acceptance workflow.
 No public release/merge or evidence publication is implied by this document.
+
+## Subsequent actual hosted acceptance
+
+The corrected candidate bfbcce8e9509c86322dc462ffe831ea68a778820 passed three
+workflows; 1,402 tests passed on both Python versions. The synthetic consumer
+published six non-secret alerts and one redacted PR comment. The same PR
+was corrected and returned PASS/zero findings; the comment updated in place.
+The merged synthetic consumer default branch also returned PASS and GitHub
+showed zero open and six closed alerts. See docs/V1_RELEASE.md for evidence links.
+The licence/version and final presentation changes are separately verified
+on the release-candidate revision.

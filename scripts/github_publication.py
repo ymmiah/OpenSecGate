@@ -262,7 +262,7 @@ def comment_body(report, code, dest, sarif_state):
         require(set(counts) <= _DECISIONS)
         details = (f"Evaluated findings: {len(report['findings'])} "
                    f"(BLOCK {counts['BLOCK']}, WARN {counts['WARN']}, PASS {counts['PASS']}).")
-    return (f"{_MARKER}\n## OpenSecGate\n\n**{outcome}** ? commit '{dest.sha}'.\n\n"
+    return (f"{_MARKER}\n## OpenSecGate\n\n**{outcome}**; commit '{dest.sha}'.\n\n"
             f"{details}\n\nSecurity-tab publication: {sarif_state}. "
             "Only non-secret findings are eligible; credential findings remain local. "
             "Review the verified local report and CI job summary for details.\n")
