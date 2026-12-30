@@ -28,21 +28,24 @@ from .dependency_context import (
 from .dependency_context import _VERSION as _PACKAGE_VERSION
 from .enrichment import EnrichedReport
 from .exploitation_context import Snapshot
+from .import_context import _safe_label
 from .models import Category
 
 _SNAPSHOT_VERSION = re.compile(r"[a-zA-Z0-9_.-]{1,64}")
 _CVE = re.compile(r"CVE-[0-9]{4}-[0-9]{4,19}", re.ASCII)
 _RISKY_EVENTS = frozenset({"pull_request_target", "workflow_run", "issue_comment"})
-_SNAPSHOT_STATES = frozenset({"AVAILABLE", "MISSING", "UNREADABLE", "INVALID", "FUTURE"})
+_SNAPSHOT_STATES = frozenset({"AVAILABLE", "MISSING", "UNREADABLE", "INVALID", "FUTURE", "STALE"})
 
 # Evidence reasons are limited to the documented vocabulary of the context
 # providers. Never copy a caller's arbitrary reason into an error or report.
 _ROLE_KNOWN = {
-    "DIRECT": frozenset({RoleReason.NPM_ROOT_DECLARATION, RoleReason.PIP_REQUESTED}),
+    "DIRECT": frozenset({RoleReason.NPM_ROOT_DECLARATION, RoleReason.PIP_REQUESTED,
+                         RoleReason.PIP_PROJECT_DECLARATION}),
     "TRANSITIVE": frozenset({RoleReason.NPM_INDIRECT_ENTRY, RoleReason.PIP_RESOLVED}),
 }
 _SCOPE_KNOWN = {
-    "PRODUCTION": frozenset({ScopeReason.NPM_PRODUCTION_ENTRY, ScopeReason.PIP_PRODUCTION_REPORT}),
+    "PRODUCTION": frozenset({ScopeReason.NPM_PRODUCTION_ENTRY, ScopeReason.PIP_PRODUCTION_REPORT,
+                             ScopeReason.PIP_PROJECT_RUNTIME_DECLARATION}),
     "DEVELOPMENT": frozenset({ScopeReason.NPM_DEVELOPMENT_ONLY, ScopeReason.PIP_DEVELOPMENT_ONLY}),
 }
 _RESOLVER_UNKNOWN = frozenset(RoleReason) - frozenset().union(*_ROLE_KNOWN.values())
@@ -67,7 +70,7 @@ def _snapshot(snapshot, as_of):
     _require(
         type(snapshot.status) is str and snapshot.status in _SNAPSHOT_STATES, "SNAPSHOT_STATUS"
     )
-    if snapshot.status in ("AVAILABLE", "FUTURE"):
+    if snapshot.status in ("AVAILABLE", "FUTURE", "STALE"):
         _require(type(snapshot.date) is str and len(snapshot.date) == 10, "SNAPSHOT_DATE")
         try:
             day = date.fromisoformat(snapshot.date)
@@ -111,7 +114,8 @@ def validate_report_context(report: EnrichedReport) -> None:
                     "RESOLVER_EVIDENCE_CONFLICT",
                 )
             if imported is not None:
-                observation = context.source_import
+                observation = (context.source_import, context.source_import_files,
+                               context.source_import_sites)
                 _require(
                     import_evidence.setdefault(imported, observation) == observation,
                     "IMPORT_EVIDENCE_CONFLICT",
@@ -126,7 +130,8 @@ def validate_report_context(report: EnrichedReport) -> None:
             elif finding.category == Category.WORKFLOW:
                 observation = context.workflow_privilege
                 _require(
-                    workflow_evidence.setdefault(finding.file_path, observation) == observation,
+                    workflow_evidence.setdefault((finding.file_path, observation.job_start_line),
+                                                 observation) == observation,
                     "WORKFLOW_EVIDENCE_CONFLICT",
                 )
         # KEV and EPSS each refer to one report-wide snapshot. The same CVE
@@ -207,7 +212,12 @@ def _exploitation(finding, evidence, kev, epss):
         _evidence(row.epss_probability, True, _probability, {"EPSS_PROBABILITY"}, {"NO_EPSS_SCORE"})
         _evidence(row.epss_percentile, True, _probability, {"EPSS_PERCENTILE"}, {"NO_EPSS_SCORE"})
         if row.kev_listed.state == EvidenceState.KNOWN:
-            _require(_available(kev), "KEV_SNAPSHOT_EVIDENCE_MISMATCH")
+            _require(
+                _available(kev) or (
+                    kev is not None and kev.status == "STALE" and row.kev_listed.value is True
+                ),
+                "KEV_SNAPSHOT_EVIDENCE_MISMATCH",
+            )
         _require(row.epss_probability.state == row.epss_percentile.state, "EPSS_PAIR_STATE")
         if row.epss_probability.state == EvidenceState.KNOWN:
             _require(_available(epss), "EPSS_SNAPSHOT_EVIDENCE_MISMATCH")
@@ -217,6 +227,7 @@ def _exploitation(finding, evidence, kev, epss):
         not rows
         and evidence.kev_listed.reason == "MISSING_CONTEXT"
         and not _available(kev)
+        and not (kev is not None and kev.status == "STALE")
         and not _available(epss)
     )
     _require(missing or rows == wanted, "CVE_ROWS_MISMATCH")
@@ -330,8 +341,33 @@ def _context(finding, context, kev, epss):
             "NO_SOURCE_SCOPE",
             "NO_IMPORT_MAPPING",
             "UNSUPPORTED_PACKAGE",
+            "IMPORT_IDENTITY_UNVERIFIED",
+            "IMPORT_VERSION_AMBIGUOUS",
+            "IMPORT_MODULE_AMBIGUOUS",
+            "IMPORT_LOCAL_SHADOW_POSSIBLE",
+            "IMPORT_ATTRIBUTE_UNRESOLVED",
+            "IMPORT_DYNAMIC_UNRESOLVED",
         },
     )
+    _require(type(context.source_import_files) is tuple, "IMPORT_LOCATIONS_TYPE")
+    _require(
+        all(_safe_label(label) and len(label) <= 512 for label in context.source_import_files)
+        and tuple(sorted(set(context.source_import_files))) == context.source_import_files,
+        "IMPORT_LOCATIONS_INVALID",
+    )
+    if context.source_import_files:
+        _require(dependency and context.source_import.value is True, "IMPORT_LOCATIONS_MISMATCH")
+    sites = context.source_import_sites
+    _require(type(sites) is tuple, "IMPORT_SITES_TYPE")
+    _require(all(type(site) is tuple and len(site) == 2
+                 and type(site[0]) is str and site[0] in context.source_import_files
+                 and type(site[1]) is int and 1 <= site[1] <= 1024 * 1024
+                 for site in sites), "IMPORT_SITES_INVALID")
+    _require(tuple(sorted(set(sites))) == sites
+             and len({site[0] for site in sites}) == len(sites), "IMPORT_SITES_ORDER")
+    if sites:
+        _require(dependency and finding.package_ecosystem == "PyPI"
+                 and context.source_import.value is True, "IMPORT_SITES_MISMATCH")
     _exploitation(finding, context.exploitation, kev, epss)
     _evidence(
         context.secret_location,
@@ -343,6 +379,11 @@ def _context(finding, context, kev, epss):
     workflow = context.workflow_privilege
     _require(type(workflow) is WorkflowEvidence, "WORKFLOW_EVIDENCE_TYPE")
     applicable = finding.category == Category.WORKFLOW
+    if workflow.job_start_line is not None:
+        _require(applicable and _direct_workflow_path(finding.file_path)
+                 and type(workflow.job_start_line) is int
+                 and finding.line_number is not None
+                 and 1 <= workflow.job_start_line <= finding.line_number, "WORKFLOW_JOB_SCOPE")
     _evidence(
         workflow.write_permissions,
         applicable,

@@ -1,0 +1,138 @@
+name: OpenSecGate
+description: Context-aware static security gate with explainable, fail-closed decisions
+inputs:
+  mode:
+    description: scan for authorised local execution; evaluate for explicitly labelled replay
+    default: scan
+  project:
+    description: Authorised project directory inside the caller workspace
+    default: .
+  authorised:
+    description: Explicit local static-scan authorisation (true required for scan)
+    default: 'false'
+  bundle:
+    description: Hash-checked saved report manifest (evaluate mode)
+    default: ''
+  context:
+    description: Trusted, explicitly paired context-evidence JSON (optional)
+    default: ''
+  context-cache:
+    description: Trusted offline KEV/EPSS cache outside target (optional)
+    default: ''
+  semgrep-rules:
+    description: Trusted local Semgrep rule file (scan mode)
+    default: ''
+  gitleaks-config:
+    description: Trusted local Gitleaks rules file (scan mode)
+    default: ''
+  allow-osv-network:
+    description: Explicit permission to query public OSV advisory services
+    default: 'false'
+  as-of:
+    description: Optional UTC context date for scan mode
+    default: ''
+  timeout:
+    description: Per-scanner process timeout in seconds
+    default: '120'
+  publication-approved:
+    description: Explicit approval to publish from a trusted same-repository native scan
+    default: 'false'
+  publish-sarif:
+    description: Upload only non-secret verified results to GitHub code scanning
+    default: 'false'
+  publish-pr-comment:
+    description: Publish or update a redacted same-repository PR comment
+    default: 'false'
+  publication-token:
+    description: Explicitly supplied GitHub token with only required publication permissions
+    default: ''
+outputs:
+  publication-status:
+    description: Publication outcome only; separate from the gate decision
+    value: ${{ steps.publish.outputs.publication-status || 'not-requested' }}
+  decision:
+    description: PASS, WARN or BLOCK
+    value: ${{ steps.evaluate.outputs.decision }}
+  exit-code:
+    description: 0 PASS, 1 WARN, 2 policy BLOCK, 3 operational failure
+    value: ${{ steps.evaluate.outputs.exit_code }}
+  reports:
+    description: Private runner-local directory of normalised reports
+    value: ${{ steps.evaluate.outputs.reports }}
+  mode:
+    description: scan or evaluate; replay does not prove scanner execution
+    value: ${{ steps.evaluate.outputs.mode }}
+runs:
+  using: composite
+  steps:
+    - name: Set up pinned Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.11.18'
+    - name: Install OpenSecGate
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        python -I -m pip install pip==26.3.1
+        python -I -m pip install "$ACTION_PATH"
+        python -I -m pip check
+    - name: Install verified scanner releases
+      if: inputs.mode == 'scan' && inputs.authorised == 'true'
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        bash "$ACTION_PATH/scripts/install-scanners.sh"
+    - name: Evaluate authorised evidence
+      id: evaluate
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        OSG_MODE: ${{ inputs.mode }}
+        OSG_PROJECT: ${{ inputs.project }}
+        OSG_AUTHORISED: ${{ inputs.authorised }}
+        OSG_BUNDLE: ${{ inputs.bundle }}
+        OSG_CONTEXT: ${{ inputs.context }}
+        OSG_CONTEXT_CACHE: ${{ inputs.context-cache }}
+        OSG_SEMGREP_RULES: ${{ inputs.semgrep-rules }}
+        OSG_GITLEAKS_CONFIG: ${{ inputs.gitleaks-config }}
+        OSG_ALLOW_OSV_NETWORK: ${{ inputs.allow-osv-network }}
+        OSG_AS_OF: ${{ inputs.as-of }}
+        OSG_TIMEOUT: ${{ inputs.timeout }}
+      run: |
+        set -euo pipefail
+        python -I "$ACTION_PATH/scripts/action_entry.py"
+    - name: Publish explicitly approved GitHub evidence
+      id: publish
+      if: always() && (inputs.publish-sarif == 'true' || inputs.publish-pr-comment == 'true')
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        OSG_PUBLICATION_APPROVED: ${{ inputs.publication-approved }}
+        OSG_PUBLISH_SARIF: ${{ inputs.publish-sarif }}
+        OSG_PUBLISH_COMMENT: ${{ inputs.publish-pr-comment }}
+        OSG_PUBLICATION_TOKEN: ${{ inputs.publication-token }}
+        OSG_MODE: ${{ inputs.mode }}
+        OSG_PROJECT: ${{ inputs.project }}
+        OSG_AUTHORISED: ${{ inputs.authorised }}
+        OSG_GATE_EXIT: ${{ steps.evaluate.outputs.exit_code }}
+        OSG_REPORTS: ${{ steps.evaluate.outputs.reports }}
+      run: |
+        set -euo pipefail
+        python -I "$ACTION_PATH/scripts/github_publication.py"
+    - name: Enforce decision
+      if: always()
+      shell: bash
+      env:
+        OSG_EXIT: ${{ steps.evaluate.outputs.exit_code }}
+      run: |
+        set -euo pipefail
+        case "$OSG_EXIT" in
+          0) exit 0 ;;
+          1) echo "::warning::OpenSecGate requires review (WARN)."; exit 0 ;;
+          2) echo "::error::OpenSecGate policy blocked this build."; exit 2 ;;
+          *) echo "::error::OpenSecGate could not establish valid execution evidence."; exit 3 ;;
+        esac

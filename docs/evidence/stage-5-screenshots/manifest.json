@@ -1,0 +1,102 @@
+{
+  "browser": "Microsoft Edge 159.0.4402.78",
+  "capture_date_utc": "2026-12-29",
+  "candidate_head": "3213b8684f3c52c7f5bd723fe0d4164adf522014",
+  "candidate_tree": "781213a6f28d8aa3b7a247eaf23ee9ca98f4cf21",
+  "files": [
+    {
+      "file": "01-saved-replay-PASS.png",
+      "label": "01 — PASS (saved-report replay)",
+      "description": "All four stored scanner sources report success; zero findings, exit 0. This is not proof of a new live scan.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "a5f768a9e11f4dec18af54bd7b91f9d836754f4cb1a7c2a4c0033bf597db25a3",
+      "bytes": 60281
+    },
+    {
+      "file": "02-saved-replay-WARN.png",
+      "label": "02 — WARN (saved-report replay)",
+      "description": "One normalised code finding requires review; exit 1.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "0bb4bf52258da980d3f6fa46cb5a172ce723d7261c6660a9ef6a09a008c09020",
+      "bytes": 76949
+    },
+    {
+      "file": "03-saved-replay-BLOCK.png",
+      "label": "03 — BLOCK (saved-report replay)",
+      "description": "Thirteen evaluated findings from four stored reports; policy BLOCK, exit 2. Initial report viewport.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "124534110e5be8a4cbc59ee6a30475341beff324e49e94e648c49dc545e41693",
+      "bytes": 83380
+    },
+    {
+      "file": "04-saved-replay-invalid-evidence.png",
+      "label": "04 — Invalid evidence (saved-report replay)",
+      "description": "The deliberately invalid report hash fails closed; operational BLOCK, exit 3.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "4af61d234bfbe9d522da3ad736f4ba6d69a5caf30e74c0a7ed9c1a7273e326a1",
+      "bytes": 48550
+    },
+    {
+      "file": "05-actual-offline-incomplete-BLOCK.png",
+      "label": "05 — Actual offline static scan: incomplete evidence",
+      "description": "Semgrep, Gitleaks and zizmor succeeded; OSV failed because no reviewed local database was available. Five findings preserved, PARTIAL/BLOCK, exit 3. Initial report viewport.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "527266eba58d0a564840f3644938c2ba93a03c4376d9813f2261796c04bc120e",
+      "bytes": 83939
+    },
+    {
+      "file": "06-executed-CLI-transcript-render.png",
+      "label": "06 — Executed CLI output transcript",
+      "description": "Actual console results from the installed wheel, rendered as an HTML transcript. Local private path arguments omitted. This is not a native terminal screenshot.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "286eafbbe4a6a98f9725cc4ae2a41354ad82d022a0787202ad277da29cf85a57",
+      "bytes": 71609
+    },
+    {
+      "file": "07-actual-live-clean-PASS.png",
+      "label": "07 — Actual live clean static scan: PASS",
+      "description": "All four scanners succeeded, zero findings; exit 0, packaging==26.4 synthetic manifest.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "d9e22151769250f8ecdc3f70fcb2e1dbf5a79b3e9f652ce26590f868ad716c71",
+      "bytes": 60303,
+      "runner_sha256": "0fd3bde100217c78669474f3574371b01e426c5d027f6f9a1241560fdbdd4f26"
+    },
+    {
+      "file": "08-actual-live-positive-BLOCK.png",
+      "label": "08 — Actual live positive static scan: BLOCK",
+      "description": "All four scanners succeeded; 10 findings, with 2 BLOCK and 8 WARN; exit 2, requests==2.19.0 synthetic manifest.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "b03ddc1e0e9957455b90818c3ef571ac59da1d8c6ed192544310142b31eb0bb4",
+      "bytes": 83796,
+      "runner_sha256": "0fd3bde100217c78669474f3574371b01e426c5d027f6f9a1241560fdbdd4f26"
+    },
+    {
+      "file": "09-actual-github-jenkins-comparison.png",
+      "label": "09 — Actual GitHub Actions and Jenkins outcome comparison",
+      "description": "Rendered evidence summary based on actual hosted artifact and Jenkins controller API/logs: five scenarios, 30/30 identical report hashes, 5/5 markers. Not a native provider UI screenshot.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "99082c0c129e8d66f4967fcadc951523e758d21a33d38a8ab38803b5ecce6439",
+      "bytes": 101518,
+      "comparison_evidence_sha256": "5c73510b0525ea0ebd4f4d8bb65b0a30b0f086d396c57b51c0875850236eb405"
+    },
+    {
+      "file": "10-executed-Jenkins-console-transcript.png",
+      "label": "10 — Actual executed Jenkins console results",
+      "description": "Rendered sanitised Jenkins console lines for the five final controller builds, including real offline PARTIAL/BLOCK. Not a native Jenkins UI screenshot.",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "e51b269a77ee2a33af480b10bbb5f3e5cf1dd633af4ebdcce54b2aaf3597a837",
+      "bytes": 80556,
+      "comparison_evidence_sha256": "5c73510b0525ea0ebd4f4d8bb65b0a30b0f086d396c57b51c0875850236eb405"
+    }
+  ]
+}

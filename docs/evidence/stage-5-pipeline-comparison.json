@@ -1,0 +1,270 @@
+{
+  "compared_report_file_count": 30,
+  "github_archive_sha256": "66f64571650a624d48b7eabb733c6213078ce732bd91e280494cf7cb392cdb60",
+  "identical_completion_markers": 5,
+  "identical_report_file_count": 30,
+  "jenkins_archive_sha256": "a59fccfb115bc646b765c4007b9819a12b921b8234ca403d833e995ed933028a",
+  "jenkins_controller_version": "2.580.3",
+  "jenkins_disposable_commit": "f5837a9d320edd7efa949680cf4449f5d3ed2f4b",
+  "jenkins_disposable_tree": "3001b6b201e5352a1b758e465c91ca23c15506a4",
+  "scenarios": [
+    {
+      "decision": "PASS",
+      "differing_output_files": [],
+      "exit_code_contract": 0,
+      "github_report": {
+        "as_of": "2026-12-23",
+        "complete_sha256": "55b717c180486a7f241f377f51f4cb984c5a26f2bdfeb9c93a02c87b0dfda984",
+        "decision": "PASS",
+        "exit_code_contract": 0,
+        "findings": 0,
+        "hashes": {
+          "decision.json": "0c6e58b748cd1502574be3b075fab5bc9ed9b19763b36880210271ac2d738d91",
+          "provenance.json": "3233c2896d70c37f83da7ee46d45edb1cb90f060782c02e6edc1656ad7b3efd3",
+          "report.html": "8e44d2c3fb48a9ad579aa68a915232db19447eded18cece82a4f0e4c50c9ce45",
+          "report.sarif": "bd3c1cd2f4452d0b97bd461493c8f89e5ba33a35dca5a55d46c3540e17e114e6",
+          "report.txt": "8750fdc7f0a7cfdf83482c32c7e8398c93509b86cbabf9618ce9ccc022d0457b",
+          "summary.md": "20de0314bf00b936c77fcb3e59b3ce5085e0d63815c748ee7cc2f5b37bfb1d8b"
+        },
+        "provenance_mode": "saved_report_replay",
+        "scan_status": "SUCCESS"
+      },
+      "identical_completion_marker": true,
+      "identical_output_files": [
+        "decision.json",
+        "provenance.json",
+        "report.html",
+        "report.sarif",
+        "report.txt",
+        "summary.md"
+      ],
+      "jenkins_actual_result": "SUCCESS",
+      "jenkins_build": 1,
+      "jenkins_report": {
+        "as_of": "2026-12-23",
+        "complete_sha256": "55b717c180486a7f241f377f51f4cb984c5a26f2bdfeb9c93a02c87b0dfda984",
+        "decision": "PASS",
+        "exit_code_contract": 0,
+        "findings": 0,
+        "hashes": {
+          "decision.json": "0c6e58b748cd1502574be3b075fab5bc9ed9b19763b36880210271ac2d738d91",
+          "provenance.json": "3233c2896d70c37f83da7ee46d45edb1cb90f060782c02e6edc1656ad7b3efd3",
+          "report.html": "8e44d2c3fb48a9ad579aa68a915232db19447eded18cece82a4f0e4c50c9ce45",
+          "report.sarif": "bd3c1cd2f4452d0b97bd461493c8f89e5ba33a35dca5a55d46c3540e17e114e6",
+          "report.txt": "8750fdc7f0a7cfdf83482c32c7e8398c93509b86cbabf9618ce9ccc022d0457b",
+          "summary.md": "20de0314bf00b936c77fcb3e59b3ce5085e0d63815c748ee7cc2f5b37bfb1d8b"
+        },
+        "provenance_mode": "saved_report_replay",
+        "scan_status": "SUCCESS"
+      },
+      "scenario": "clean"
+    },
+    {
+      "decision": "WARN",
+      "differing_output_files": [],
+      "exit_code_contract": 1,
+      "github_report": {
+        "as_of": "2026-12-23",
+        "complete_sha256": "780e774c6d8868d26e35bcb9d586ba438ade26f77b346aeef1181c618ca216e7",
+        "decision": "WARN",
+        "exit_code_contract": 1,
+        "findings": 1,
+        "hashes": {
+          "decision.json": "5b2f06157df434d06b0ebbb71fa8bae8dcf0d6d9269e646878e8e653896487fc",
+          "provenance.json": "d02dfc162f463c4d948fbe030736d0868e184912d07f5a7c1db7df327ab4cbf8",
+          "report.html": "c249c8cb5a7ced7409da5f3cfa62fb95cfc600fdfb03cf8c0b067c852894f8c4",
+          "report.sarif": "5b4cc0c00ec4ab9adbb7325f43d730cb94800d8722b4ed1e7af71aa482604402",
+          "report.txt": "2dfa3df153e9bf242f7f9f8fca8bd6e6785e0fde115c923063732ec34755a56b",
+          "summary.md": "e0339cb1aaba60814f6dc7c4e498816e3d5da1566a3637411e026d7a9ee99f94"
+        },
+        "provenance_mode": "saved_report_replay",
+        "scan_status": "SUCCESS"
+      },
+      "identical_completion_marker": true,
+      "identical_output_files": [
+        "decision.json",
+        "provenance.json",
+        "report.html",
+        "report.sarif",
+        "report.txt",
+        "summary.md"
+      ],
+      "jenkins_actual_result": "UNSTABLE",
+      "jenkins_build": 2,
+      "jenkins_report": {
+        "as_of": "2026-12-23",
+        "complete_sha256": "780e774c6d8868d26e35bcb9d586ba438ade26f77b346aeef1181c618ca216e7",
+        "decision": "WARN",
+        "exit_code_contract": 1,
+        "findings": 1,
+        "hashes": {
+          "decision.json": "5b2f06157df434d06b0ebbb71fa8bae8dcf0d6d9269e646878e8e653896487fc",
+          "provenance.json": "d02dfc162f463c4d948fbe030736d0868e184912d07f5a7c1db7df327ab4cbf8",
+          "report.html": "c249c8cb5a7ced7409da5f3cfa62fb95cfc600fdfb03cf8c0b067c852894f8c4",
+          "report.sarif": "5b4cc0c00ec4ab9adbb7325f43d730cb94800d8722b4ed1e7af71aa482604402",
+          "report.txt": "2dfa3df153e9bf242f7f9f8fca8bd6e6785e0fde115c923063732ec34755a56b",
+          "summary.md": "e0339cb1aaba60814f6dc7c4e498816e3d5da1566a3637411e026d7a9ee99f94"
+        },
+        "provenance_mode": "saved_report_replay",
+        "scan_status": "SUCCESS"
+      },
+      "scenario": "warn"
+    },
+    {
+      "decision": "BLOCK",
+      "differing_output_files": [],
+      "exit_code_contract": 2,
+      "github_report": {
+        "as_of": "2026-12-23",
+        "complete_sha256": "ad47db017cd7eaf583f4acb537dbee044a1aafa75ccd999280db13c7c1e2b521",
+        "decision": "BLOCK",
+        "exit_code_contract": 2,
+        "findings": 13,
+        "hashes": {
+          "decision.json": "ab9ebbefc2e428680d6c0fe7ed7ca2159ddd82cc94674b573d8eac0b562bea1a",
+          "provenance.json": "f0ca6a23b1f5170fd8dc5837ce6af575413ca4c8037f1d8e254d0f0a61d2bba7",
+          "report.html": "75da038fe4176ac254d4d53808ac7136f3c2e7bc4fde55405abaf71ac809931b",
+          "report.sarif": "6615d353ed0deddf724685b462eb9a755a8a73591a51e2e913fe18b7ca16f941",
+          "report.txt": "4970d42ba2003b7aa71ee7cf078d30235c109259e9df96b87c8c97b5707d22a8",
+          "summary.md": "5f5aa451f0b10aa43befbbcbfd3ddfd2f635ebb124abe511c3a349cbe61eb3ee"
+        },
+        "provenance_mode": "saved_report_replay",
+        "scan_status": "SUCCESS"
+      },
+      "identical_completion_marker": true,
+      "identical_output_files": [
+        "decision.json",
+        "provenance.json",
+        "report.html",
+        "report.sarif",
+        "report.txt",
+        "summary.md"
+      ],
+      "jenkins_actual_result": "FAILURE",
+      "jenkins_build": 3,
+      "jenkins_report": {
+        "as_of": "2026-12-23",
+        "complete_sha256": "ad47db017cd7eaf583f4acb537dbee044a1aafa75ccd999280db13c7c1e2b521",
+        "decision": "BLOCK",
+        "exit_code_contract": 2,
+        "findings": 13,
+        "hashes": {
+          "decision.json": "ab9ebbefc2e428680d6c0fe7ed7ca2159ddd82cc94674b573d8eac0b562bea1a",
+          "provenance.json": "f0ca6a23b1f5170fd8dc5837ce6af575413ca4c8037f1d8e254d0f0a61d2bba7",
+          "report.html": "75da038fe4176ac254d4d53808ac7136f3c2e7bc4fde55405abaf71ac809931b",
+          "report.sarif": "6615d353ed0deddf724685b462eb9a755a8a73591a51e2e913fe18b7ca16f941",
+          "report.txt": "4970d42ba2003b7aa71ee7cf078d30235c109259e9df96b87c8c97b5707d22a8",
+          "summary.md": "5f5aa451f0b10aa43befbbcbfd3ddfd2f635ebb124abe511c3a349cbe61eb3ee"
+        },
+        "provenance_mode": "saved_report_replay",
+        "scan_status": "SUCCESS"
+      },
+      "scenario": "block"
+    },
+    {
+      "decision": "BLOCK",
+      "differing_output_files": [],
+      "exit_code_contract": 3,
+      "github_report": {
+        "as_of": null,
+        "complete_sha256": "411abc6824bfbf50eedccffd12a2fc1a916d9f53c863054a949f944a15415a99",
+        "decision": "BLOCK",
+        "exit_code_contract": 3,
+        "findings": 0,
+        "hashes": {
+          "decision.json": "e0ef8881c4d335e0f07ad60c8f2941e2766f690b53f385062fd8b16263dac030",
+          "provenance.json": "93ef554dbd379bc5c9ace747a3de70fed78ee44c13eeeb04259378bbaa558ce4",
+          "report.html": "a8d87927eb6e6b60c52076941d911b4c72cf593d24a012d42255d8f47983e65a",
+          "report.sarif": "b4ce6f121d2a3cd86ee652981f58d994d1d0023d82d22ee093cbef4187f95602",
+          "report.txt": "a9f9612b9a2945e1aa5763930e0c7e55f296f357d24cbab63de1851823a365ec",
+          "summary.md": "52112206b3d10adc26b94eb6609395327544c64721deb4d4cb78bbad8b7fd7bb"
+        },
+        "provenance_mode": "invalid_input",
+        "scan_status": null
+      },
+      "identical_completion_marker": true,
+      "identical_output_files": [
+        "decision.json",
+        "provenance.json",
+        "report.html",
+        "report.sarif",
+        "report.txt",
+        "summary.md"
+      ],
+      "jenkins_actual_result": "FAILURE",
+      "jenkins_build": 4,
+      "jenkins_report": {
+        "as_of": null,
+        "complete_sha256": "411abc6824bfbf50eedccffd12a2fc1a916d9f53c863054a949f944a15415a99",
+        "decision": "BLOCK",
+        "exit_code_contract": 3,
+        "findings": 0,
+        "hashes": {
+          "decision.json": "e0ef8881c4d335e0f07ad60c8f2941e2766f690b53f385062fd8b16263dac030",
+          "provenance.json": "93ef554dbd379bc5c9ace747a3de70fed78ee44c13eeeb04259378bbaa558ce4",
+          "report.html": "a8d87927eb6e6b60c52076941d911b4c72cf593d24a012d42255d8f47983e65a",
+          "report.sarif": "b4ce6f121d2a3cd86ee652981f58d994d1d0023d82d22ee093cbef4187f95602",
+          "report.txt": "a9f9612b9a2945e1aa5763930e0c7e55f296f357d24cbab63de1851823a365ec",
+          "summary.md": "52112206b3d10adc26b94eb6609395327544c64721deb4d4cb78bbad8b7fd7bb"
+        },
+        "provenance_mode": "invalid_input",
+        "scan_status": null
+      },
+      "scenario": "invalid"
+    },
+    {
+      "decision": "BLOCK",
+      "differing_output_files": [],
+      "exit_code_contract": 3,
+      "github_report": {
+        "as_of": "2026-12-23",
+        "complete_sha256": "1a3b2c00619b420732f7e676b9dfb1ec63d2a1ad3661220066b8d9834454f816",
+        "decision": "BLOCK",
+        "exit_code_contract": 3,
+        "findings": 5,
+        "hashes": {
+          "decision.json": "594dfce8b8d456b479a616240359b615410d2ca53f0f8cb1fea3071bdaca7269",
+          "provenance.json": "785255a5f40f109f5f1f453c97cf15b299051f14d2a72712f769f5392c076a28",
+          "report.html": "03f747690f40fa84cf8bce417311feef0369068c99ec7af3fb2049699bd9c8fc",
+          "report.sarif": "6533328e0e39d70774621407c707d6664d8bceb66d508c92451a61fff4b37fc0",
+          "report.txt": "27d5229fbeb82eaf45d3b87fb34193721688d2d4af743e69757b3006db82ebf8",
+          "summary.md": "249fe94ee91fd8f3d413dbca457ba07ca612336f13771f6a9a9ae82680ff0ac6"
+        },
+        "provenance_mode": "local_static_scan",
+        "scan_status": "PARTIAL"
+      },
+      "identical_completion_marker": true,
+      "identical_output_files": [
+        "decision.json",
+        "provenance.json",
+        "report.html",
+        "report.sarif",
+        "report.txt",
+        "summary.md"
+      ],
+      "jenkins_actual_result": "FAILURE",
+      "jenkins_build": 5,
+      "jenkins_report": {
+        "as_of": "2026-12-23",
+        "complete_sha256": "1a3b2c00619b420732f7e676b9dfb1ec63d2a1ad3661220066b8d9834454f816",
+        "decision": "BLOCK",
+        "exit_code_contract": 3,
+        "findings": 5,
+        "hashes": {
+          "decision.json": "594dfce8b8d456b479a616240359b615410d2ca53f0f8cb1fea3071bdaca7269",
+          "provenance.json": "785255a5f40f109f5f1f453c97cf15b299051f14d2a72712f769f5392c076a28",
+          "report.html": "03f747690f40fa84cf8bce417311feef0369068c99ec7af3fb2049699bd9c8fc",
+          "report.sarif": "6533328e0e39d70774621407c707d6664d8bceb66d508c92451a61fff4b37fc0",
+          "report.txt": "27d5229fbeb82eaf45d3b87fb34193721688d2d4af743e69757b3006db82ebf8",
+          "summary.md": "249fe94ee91fd8f3d413dbca457ba07ca612336f13771f6a9a9ae82680ff0ac6"
+        },
+        "provenance_mode": "local_static_scan",
+        "scan_status": "PARTIAL"
+      },
+      "scenario": "offline"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Controlled synthetic evidence; archive integrity, not origin authentication",
+  "verified_scenarios": 5
+}

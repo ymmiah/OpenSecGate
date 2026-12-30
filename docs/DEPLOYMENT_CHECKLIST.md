@@ -4,9 +4,9 @@
 
 This checklist is the quick reference for the current development sequence. The six-stage roadmap follows the interim report; development CI was introduced early to verify changes as they are made.
 
-> **Current stage** — Stage 4.01–4.05: policy and decision engine verified; [second acceptance review](STAGE_4_ACCEPTANCE.md) records remaining enforcement and merge requirements.
+> **Current stage** — Stage 5 CLI, reporting and GitHub Action integration; [Stage 5 integration](STAGE_5_INTEGRATION.md). Stage 4 is merged; main branch enforcement verified.
 >
-> **Next task** — Close 1.1.12 repository enforcement and Stage 4.06 author review/merge; verify the final PR head, then begin Stage 5.
+> **Next task** — Review Stage 5 integration and verify its hosted acceptance; complete independent external consumer and release checks before code freeze; actual online OSV synthetic runner verified.
 >
 > **Next milestone:** Stage 5 CLI and GitHub Action integration after Stage 4 review.
 >
@@ -18,13 +18,13 @@ This checklist is the quick reference for the current development sequence. The 
 
 | Stage | Work | Status |
 | --- | --- | --- |
-| 1 | Setup and common finding format | Schema merged; weekly Dependabot verified; required merge checks outstanding |
+| 1 | Setup and common finding format | Schema merged; recurring Dependabot and required merge checks verified |
 | 2 | Scanner installation and integration | Four adapters and combined reporting merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9) |
 | 3 | Context enrichment | Six signals and combined context replay merged in [PR #16](https://github.com/ymmiah/OpenSecGate/pull/16). |
-| 4 | Decision engine | Implemented and verified locally; see [policy and decision contract](DECISION_ENGINE.md). Review and merge outstanding. |
-| 5 | CLI, GitHub Action and deployment | Not started |
+| 4 | Decision engine | Merged in [PR #18](https://github.com/ymmiah/OpenSecGate/pull/18); all three post-merge checks passed. |
+| 5 | CLI, GitHub Action and deployment | Implementation and controlled acceptance in progress; see [Stage 5 integration](STAGE_5_INTEGRATION.md) |
 | 6 | Research evaluation | Not started |
-| Extension | Jenkins compatibility | Planned outside the original assessed platform scope |
+| Extension | Jenkins compatibility | Optional implementation and real controller comparison verified; provider switching remains separate |
 
 ## 2. Development sequence
 
@@ -43,7 +43,7 @@ This checklist is the quick reference for the current development sequence. The 
 - [x] 1.1.09 — Merge dependency configuration PR and verify all four initial Dependabot jobs.
 - [x] 1.1.10 — Update README, development logbook and seven Figma diagrams.
 - [x] 1.1.11 — Verify the first weekly Dependabot execution on or after 14 December 2026. [Pip](https://github.com/ymmiah/OpenSecGate/actions/runs/49255608648) and [Actions](https://github.com/ymmiah/OpenSecGate/actions/runs/49255608596) succeeded; recurring runs confirmed in the acceptance review.
-- [ ] 1.1.12 — Configure and verify required CI merge checks, including a controlled negative test. Local failure propagation verified; main remains unprotected. [Enforcement steps and evidence](STAGE_4_ACCEPTANCE.md).
+- [x] 1.1.12 — Main protection requires both Python checks with no administrator bypass. [PR #19](https://github.com/ymmiah/OpenSecGate/pull/19) failed both required checks, merge disabled, then closed unmerged. [Negative CI](https://github.com/ymmiah/OpenSecGate/actions/runs/52447847086).
 
 **Stage 1.2 — Common finding schema and validation (MERGED)**
 
@@ -98,7 +98,7 @@ All four tools passed installation, version checks and positive/negative synthet
 
 ### Halfway development milestone
 
-- [ ] H.01 — Complete the first three development stages.
+- [x] H.01 — Complete the first three development stages; 1.1.12 now verified.
 - [x] H.02 — Stored demonstration of four scanner outputs, common findings and six context signals, [combined context replay](COMBINED_ENRICHMENT.md).
 - [x] H.03 — Automated integration tests and the [saved demonstration evidence](evidence/stage-3-08-enrichment.json) verified.
 
@@ -111,17 +111,17 @@ This is a proposed development checkpoint, not a percentage of an academic mark.
 - [x] 4.03 — Enforce the fixed safety rule: KEV-listed vulnerabilities and live secrets must BLOCK.
 - [x] 4.04 — Ensure a scanner, input or policy failure cannot produce a clean PASS.
 - [x] 4.05 — Test decision boundaries, safety overrides and invalid policy.
-- [ ] 4.06 — Review and merge verified decision-engine changes; update documentation. Local results: [998 tests per Python version and six development replay scenarios](evidence/stage-4-verification.json). [Hosted CI](https://github.com/ymmiah/OpenSecGate/actions/runs/52414574984) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/52414574998) passed on the initial PR #18 head; final-head CI, owner review and merge remain pending.
+- [x] 4.06 — [PR #18](https://github.com/ymmiah/OpenSecGate/pull/18) merged; [post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712695) passed 1,000 tests per Python version and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712631) passed.
 
 ### Stage 5 — CLI, GitHub Action and deployment
 
-- [ ] 5.01 — Implement and test the CLI and documented exit-code behaviour.
-- [ ] 5.02 — Package the OpenSecGate GitHub Action and define inputs and outputs.
-- [ ] 5.03 — Generate written reasons, PR summary, HTML report and SARIF output.
-- [ ] 5.04 — Verify minimum permissions and authorised report upload.
-- [ ] 5.05 — Demonstrate an end-to-end successful pipeline and a blocked unsafe pipeline.
-- [ ] 5.06 — Verify installation in a separate test repository; record release and commit traceability.
-- [ ] 5.07 — Complete regression tests and release documentation.
+- [x] 5.01 — Implement and test the CLI and documented exit-code behaviour.
+- [x] 5.02 — Package the OpenSecGate GitHub Action and define inputs and outputs; hosted acceptance tracked below.
+- [x] 5.03 — Generate written reasons, job summary, HTML report and SARIF output; opt-in public publication now locally tested (hosted consumer confirmation outstanding).
+- [x] 5.04 — Read-only workflow permissions and deliberate synthetic-only artifact upload verified in [hosted Action acceptance](https://github.com/ymmiah/OpenSecGate/actions/runs/52448581376); no automatic upload of caller data.
+- [x] 5.05 — Hosted Action saved PASS/WARN/BLOCK and incomplete offline BLOCK verified. Actual four-scanner local CLI PASS and policy BLOCK verified with explicitly approved synthetic OSV query; Action wire verifier accepted both. [Live evidence](evidence/stage-5-live-advisory/verification.json). No recurring online hosted scan claimed.
+- [ ] 5.06 — Separate local synthetic consumer verified; independent hosted repository using a reviewed ref and release traceability remain outstanding.
+- [ ] 5.07 — Regression tests and usage documentation added; hosted final review and release decisions pending.
 - [ ] 5.08 — Freeze and tag the evaluated version by the planned 12 February 2027 date.
 
 ### Stage 6 — Research evaluation
@@ -135,15 +135,15 @@ This is a proposed development checkpoint, not a percentage of an academic mark.
 - [ ] 6.07 — Preserve results, versions, fixtures and evaluation limitations.
 - [ ] 6.08 — Complete evaluation documentation and final demonstration.
 
-### Future extension — Jenkins
+### Optional extension — Jenkins
 
 This is not a prerequisite for the assessed GitHub Actions evaluation.
 
-- [ ] J.01 — Configure a compatible Jenkins agent and shared test environment.
-- [ ] J.02 — Add a Jenkinsfile that reuses shared CI commands.
-- [ ] J.03 — Compare both providers against the same commit and test inputs.
-- [ ] J.04 — Verify trusted GitHub status reporting, failure blocking and controlled provider handover.
-- [ ] J.05 — Document switching, rollback and evidence; keep the research baseline unchanged.
+- [x] J.01 — Verified a disposable Jenkins LTS 2.580.3 controller and dedicated trusted Linux environment, Python 3.11.18.
+- [x] J.02 — Added Jenkinsfile and wrapper for the installed CLI and shared report verifier; tested actual first-build parameter handling.
+- [x] J.03 — Real GitHub artifact versus actual Jenkins controller comparison verified identical core source hashes, fixture bundles, 30/30 output hashes and 5/5 completion markers. [Comparison](PIPELINE_COMPARISON.md).
+- [ ] J.04 — Jenkins actual FAIL/UNSTABLE/SUCCESS behaviours verified; trusted GitHub commit-status publication and controlled provider handover remain unconfigured.
+- [ ] J.05 — Jenkins operator guide and actual comparison evidence recorded; no provider switch or rollback performed. Research baseline unchanged.
 
 ## 3. Verification evidence
 

@@ -1,0 +1,68 @@
+# TEMPLATE: synthetic acceptance only. Replace the reviewed Action SHA before use.
+# Never run this privileged publication job against external or untrusted forks.
+name: OpenSecGate synthetic consumer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  reviewed-synthetic-consumer:
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.head.repo.fork)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      security-events: write
+      pull-requests: write
+    steps:
+      - name: Checkout exact consumer revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare trusted synthetic-only rules outside target
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/opensecgate-test-semgrep.yml" <<'RULES'
+          rules:
+            - id: opensecgate-synthetic-print
+              languages: [python]
+              message: Inert synthetic acceptance marker, not a confirmed vulnerability.
+              severity: WARNING
+              pattern: print(...)
+          RULES
+          cat > "$RUNNER_TEMP/opensecgate-test-gitleaks.toml" <<'RULES'
+          title = 'Inert synthetic marker only'
+          [[rules]]
+          id = 'opensecgate-synthetic-marker'
+          description = 'Non-credential test marker'
+          regex = '''OPENSECGATE_SYNTHETIC_[M]ARKER'''
+          RULES
+      - name: Run reviewed gate
+        id: gate
+        uses: ymmiah/OpenSecGate@REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT
+        with:
+          mode: scan
+          project: .
+          authorised: 'true'
+          semgrep-rules: ${{ runner.temp }}/opensecgate-test-semgrep.yml
+          gitleaks-config: ${{ runner.temp }}/opensecgate-test-gitleaks.toml
+          allow-osv-network: 'true'
+          publication-approved: 'true'
+          publish-sarif: 'true'
+          publish-pr-comment: 'true'
+          publication-token: ${{ github.token }}
+      - name: Retain synthetic-only verification reports
+        if: always() && steps.gate.outputs.reports != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: synthetic-consumer-report
+          path: ${{ steps.gate.outputs.reports }}/
+          if-no-files-found: error
+          retention-days: 7
+

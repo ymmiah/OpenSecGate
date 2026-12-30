@@ -541,3 +541,23 @@ def test_invalid_policy_file_fails_closed_even_with_clean_scans(payload, tmp_pat
     _assert_fail_closed(result, input_valid=False)
     assert result.policy_digest is None
     assert str(tmp_path) not in json.dumps(result.to_dict(), allow_nan=False)
+
+
+def test_html_main_explains_context_and_safety_rules(positive, policy):
+    from opensecgate.reporting import render_html, render_json
+
+    result = evaluate_report(positive, policy)
+    report = positive.scan_report
+    before = render_json(result, report)
+    main = render_html(result, report).split('<details class="audit">', 1)[0]
+    for finding in result.findings:
+        assert f"Why {finding.decision.value}?" in main
+        assert f"Score {finding.score}/100" in main
+    for finding in result.findings:
+        codes = {reason.code for reason in finding.reasons}
+        if "KEV_BLOCK" in codes:
+            assert "Known exploitation in the KEV catalogue requires BLOCK." in main
+        if "LIVE_SECRET_BLOCK" in codes:
+            assert "A secret reported in an application path requires BLOCK." in main
+    assert before == render_json(result, report)
+

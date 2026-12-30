@@ -101,3 +101,7 @@ Stage 5 CLI, GitHub Action, report formats and deployment validation, and
 Stage 6 empirical evaluation, remain outside this acceptance review. The
 review does not assert universal security, physical Windows scanner support,
 or a proven research result.
+
+## Subsequent verified closure
+
+PR #18 merged to main at 333d355 and all three post-merge jobs passed. On 29 December the repository owner confirmed main-branch protection, and disposable [PR #19](https://github.com/ymmiah/OpenSecGate/pull/19) demonstrated both required checks failing and the merge button disabled; it was closed unmerged. [Stage 5 recorded evidence](evidence/stage-5-verification.json). The earlier observations above retain their historical scope.

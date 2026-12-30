@@ -1,0 +1,61 @@
+{
+  "as_of": "2026-12-29",
+  "conflicting_ids": [],
+  "decision": "PASS",
+  "findings": [],
+  "input_valid": true,
+  "is_clean": true,
+  "policy_digest": "42818877d45e92152c04814438a69b4468f11d7366147e3ece83cd133b2ea338",
+  "reasons": [
+    {
+      "code": "SCAN_CLEAN",
+      "message": "All four scanner sources reported successful runs with no findings."
+    }
+  ],
+  "scan_is_clean": true,
+  "scan_status": "SUCCESS",
+  "scans": [
+    {
+      "diagnostic": null,
+      "exit_code": 0,
+      "finding_count": 0,
+      "finding_indexes": [],
+      "scanner": "semgrep",
+      "status": "SUCCESS",
+      "version": "1.190.0"
+    },
+    {
+      "diagnostic": null,
+      "exit_code": 0,
+      "finding_count": 0,
+      "finding_indexes": [],
+      "scanner": "osv-scanner",
+      "status": "SUCCESS",
+      "version": "2.8.1"
+    },
+    {
+      "diagnostic": null,
+      "exit_code": 0,
+      "finding_count": 0,
+      "finding_indexes": [],
+      "scanner": "gitleaks",
+      "status": "SUCCESS",
+      "version": "8.30.1"
+    },
+    {
+      "diagnostic": null,
+      "exit_code": 0,
+      "finding_count": 0,
+      "finding_indexes": [],
+      "scanner": "zizmor",
+      "status": "SUCCESS",
+      "version": "1.33.1"
+    }
+  ],
+  "schema_version": 1,
+  "snapshots": {
+    "epss": null,
+    "kev": null
+  },
+  "source_details_included": true
+}

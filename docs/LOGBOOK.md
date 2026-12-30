@@ -436,3 +436,18 @@ New dated entries should record the **stage**, **work completed**, **decisions a
 ## 29 December 2026 — Stage 1–4 acceptance follow-up
 
 The initial PR #18 hosted checks passed. A second acceptance pass verified the recurring Dependabot and scanner-monitor runs, repeated the 998-test baseline on Python 3.12.16, and confirmed a controlled single-test failure stops shared CI with exit 1. Four hash seeds reproduced both complete replays. Two new acceptance tests pin reviewed development replay output. Main is still unprotected; repository owner configuration and a hosted negative merge test remain open. No merge or Stage 5 work performed.
+
+
+## 29 December 2026 — Stage 5 integration and branch enforcement
+
+PR #18 merged; main 333d355 passed 1,000 tests on each Python version and scanner readiness. Required main checks were enabled with no administrator bypass; disposable PR #19 verified both required checks failed exactly one intentional test and the merge button was disabled. It was closed unmerged. Stage 5 adds hash-checked stored replay, bounded authorised static scanner recovery/failure handling, explicitly paired context snapshots, safe reporting, CLI exit codes and a composite Action. Local offline OSV database absence produced PARTIAL/BLOCK, not a false clean result. See [Stage 5 integration](STAGE_5_INTEGRATION.md) and the acceptance evidence. Stage 6 benchmark remains untouched.
+
+
+## 29 December 2026 — approved synthetic online advisory acceptance and user guide
+
+Explicit permission was given for the public synthetic dependency lookup only. Initial actual online OSV processes exited 127; both scans correctly blocked, even the zero-finding clean fixture. Review found standard proxy/TLS transport had been stripped from the isolated environment. The narrow correction passes validated non-credential operator transport settings only to OSV when online access is explicitly enabled. Eight additional regressions verify the online-only isolation and rejected malformed/credential-bearing proxies. The same fixtures then returned successful four-scanner PASS (zero findings) and BLOCK (ten findings, five from OSV). The original policy and research benchmark were unchanged. Actual normalised outputs, provenance, digests and two additional genuine screenshots are preserved; the beginner [user guide](USER_GUIDE.md) separates reproduction from developer evidence. [Live record](evidence/stage-5-live-advisory/verification.json). No private project data, dependency installation or external hosted consumer was involved.
+
+
+## 29 December 2026 — actual GitHub Actions and Jenkins comparison
+
+The optional extension uses a reviewed Jenkinsfile and independent installed CLI with the same verifier. A disposable Jenkins LTS 2.580.3 controller running Python 3.11.18 executed 18 real builds across four controller attempts. Reproduced the first-build parameter mapping defect and corrected explicit environment mapping; later found date-bearing report differences from unmatched evidence dates. The final matched-date controller produced five genuine job results: PASS/SUCCESS; WARN/UNSTABLE; policy BLOCK/FAILURE; invalid BLOCK/FAILURE; actual incomplete offline static scan BLOCK/FAILURE. Compared the downloaded hosted GitHub Actions artifact and actual Jenkins verified report archive: 30/30 output hashes and 5/5 completion markers matched. Both original provider archives, controller API statuses, sanitised console lines, fixture hashes and screenshots preserved. No new online query, live target, provider switching or research benchmark change. See [pipeline comparison](PIPELINE_COMPARISON.md) and [Jenkins user guide](JENKINS_GUIDE.md).

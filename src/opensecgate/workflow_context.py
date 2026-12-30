@@ -56,6 +56,7 @@ class WorkflowPrivilege:
     write_permissions: bool | None = None
     risky_triggers: tuple[str, ...] | None = None
     unpinned_actions: bool | None = None
+    job_start_line: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,6 +66,8 @@ class WorkflowContext:
 
     def to_dict(self) -> dict:
         data = asdict(self.privilege)
+        if data["job_start_line"] is None:
+            del data["job_start_line"]
         if data["risky_triggers"] is not None:
             data["risky_triggers"] = list(data["risky_triggers"])
         return {"finding_id": self.finding_id, **data}
@@ -194,10 +197,51 @@ def inspect_workflow(path: str | Path) -> WorkflowPrivilege:
     return WorkflowPrivilege(status, writes, triggers, pins)
 
 
+def _job_scopes(path):
+    """Map actual YAML job regions to effective declared permissions and action refs."""
+    try:
+        data = read_bounded_bytes(path, _MAX_BYTES)
+        if len(data) > _MAX_BYTES:
+            return ()
+        document = yaml.load(data, Loader=_WorkflowLoader)
+        syntax = yaml.compose(data, Loader=_WorkflowLoader)
+        if not isinstance(document, dict) or not isinstance(syntax, yaml.MappingNode):
+            return ()
+        jobs = document.get("jobs")
+        if not isinstance(jobs, dict):
+            return ()
+        triggers, events_complete = _events(document.get("on"))
+        root_permissions = document.get("permissions")
+        rows = []
+        for key, value in syntax.value:
+            if key.value != "jobs" or not isinstance(value, yaml.MappingNode):
+                continue
+            for position, (name, node) in enumerate(value.value):
+                job = jobs.get(name.value)
+                if not isinstance(job, dict):
+                    continue
+                start = name.start_mark.line + 1
+                end = node.end_mark.line + (node.end_mark.column > 0)
+                if position + 1 < len(value.value):
+                    end = min(end, value.value[position + 1][0].start_mark.line)
+                writes = _writes(job.get("permissions", root_permissions))
+                pins = _observed(_job_uses(job))
+                status = ("AVAILABLE" if events_complete and None not in (writes, triggers, pins)
+                          else "PARTIAL")
+                if start <= end:
+                    rows.append((start, end, WorkflowPrivilege(
+                        status, writes, triggers, pins, start
+                    )))
+        return tuple(rows)
+    except (OSError, ValueError, TypeError, OverflowError, yaml.YAMLError, RecursionError):
+        return ()
+
+
 def classify_workflow_privilege(
-    findings: Iterable[Finding], *, workflow_files: Mapping[str, str | Path]
+    findings: Iterable[Finding], *, workflow_files: Mapping[str, str | Path],
+    scoped: bool = False,
 ) -> tuple[WorkflowContext, ...]:
-    """Pair normalised zizmor workflow findings with same-revision sources."""
+    """Pair findings with same-revision YAML; native scans can isolate exact job context."""
     cache = {}
     result = []
     for finding in findings:
@@ -212,8 +256,60 @@ def classify_workflow_privilege(
                 and label.endswith((".yaml", ".yml"))
             )
             if direct_workflow and label in workflow_files:
-                cache[label] = inspect_workflow(workflow_files[label])
+                path = workflow_files[label]
+                cache[label] = (inspect_workflow(path), _job_scopes(path) if scoped else ())
             else:
-                cache[label] = WorkflowPrivilege("MISSING_SOURCE")
-        result.append(WorkflowContext(finding.finding_id, cache[label]))
+                cache[label] = (WorkflowPrivilege("MISSING_SOURCE"), ())
+        privilege, scopes = cache[label]
+        if finding.line_number is not None:
+            end = finding.metadata.get("end_line", finding.line_number)
+            if end > finding.line_number and finding.metadata.get("end_column") == 1:
+                end -= 1  # exclusive boundary at the start of the next physical line
+            matches = [p for first, last, p in scopes
+                       if first <= finding.line_number <= end <= last]
+            if len(matches) == 1:
+                privilege = matches[0]
+        result.append(WorkflowContext(finding.finding_id, privilege))
     return tuple(result)
+
+
+def mutable_action_lines(path: str | Path) -> frozenset[int]:
+    """Confirm a repository uses scalar at a real workflow job or step location.
+
+    A matching string in a comment, script, arbitrary YAML field or unsupported
+    YAML cannot establish this source observation. No action is executed.
+    """
+    try:
+        data = read_bounded_bytes(path, _MAX_BYTES)
+        if len(data) > _MAX_BYTES:
+            return frozenset()
+        # First perform the existing strict construction (duplicate keys rejected).
+        if not isinstance(yaml.load(data, Loader=_WorkflowLoader), dict):
+            return frozenset()
+        node = yaml.compose(data, Loader=_WorkflowLoader)
+
+        def mapping(value):
+            return ({key.value: child for key, child in value.value}
+                    if isinstance(value, yaml.MappingNode) else {})
+
+        jobs = mapping(mapping(node).get("jobs"))
+        observed = set()
+        for job_node in jobs.values():
+            job = mapping(job_node)
+            steps = job.get("steps")
+            candidates = [job.get("uses")]
+            if isinstance(steps, yaml.SequenceNode):
+                candidates.extend(mapping(step).get("uses") for step in steps.value)
+            for candidate in candidates:
+                if (isinstance(candidate, yaml.ScalarNode)
+                        and _GITHUB_USE.fullmatch(candidate.value)
+                        and _is_unpinned(candidate.value) is True):
+                    observed.add(candidate.start_mark.line + 1)
+        return frozenset(observed)
+    except (OSError, ValueError, TypeError, OverflowError, yaml.YAMLError, RecursionError):
+        return frozenset()
+
+
+def mutable_action_at_line(path: str | Path, line: int) -> bool:
+    """Check a line against the strictly parsed job/step uses locations."""
+    return type(line) is int and line in mutable_action_lines(path)

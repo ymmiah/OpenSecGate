@@ -9,7 +9,7 @@ The supported scanner host is Ubuntu 24.04 / Linux x86-64 with Python 3.11.18. T
 | Semgrep CE | 1.190.0 | [PyPI](https://pypi.org/project/semgrep/1.190.0/) |
 | OSV-Scanner | 2.8.1 | [Release](https://github.com/google/osv-scanner/releases/tag/v2.8.1) |
 | Gitleaks | 8.30.1 | [Release](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) |
-| zizmor | 1.33.1 | [Release](https://github.com/zizmorcore/zizmor/releases/tag/v1.33.1) |
+| zizmor | 1.34.0 | [Release](https://github.com/zizmorcore/zizmor/releases/tag/v1.34.0) |
 
 The latest GitHub release tags were checked on 23 December 2026. The JSON manifest in `config/scanner-versions.json` contains the native release asset names and SHA-256 digests returned by the official GitHub release API. Native downloads must match the pinned digests before executable files are copied out of archives. On 29 December 2026 the verified Linux x86-64 Semgrep wheel digest and the extracted Gitleaks/zizmor binary digests were added to the committed pin manifest. The installer now checks the Semgrep wheel against both the project pin and version-specific official PyPI metadata. The native binary digests are checked again before execution. These checks are not independent signature/attestation verification or a complete transitive hash lock. Its dependency environment is recorded for each run.
 

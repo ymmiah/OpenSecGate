@@ -10,7 +10,9 @@ The aim is **not to create another vulnerability scanner**. OpenSecGate will use
 
 [![OpenSecGate CI](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymmiah/OpenSecGate/actions/workflows/ci.yml)
 
-> **Project status — 29 December 2026.** The four-scanner integration merged in [PR #9](https://github.com/ymmiah/OpenSecGate/pull/9). All six context signals and the combined replay merged in [PR #16](https://github.com/ymmiah/OpenSecGate/pull/16); [post-merge CI](https://github.com/ymmiah/OpenSecGate/actions/runs/51337979162) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/51337979158) passed. Stage 4.01–4.05 adds the [deterministic decision engine](docs/DECISION_ENGINE.md) and a [full Stage 1–4 core audit](docs/CORE_AUDIT.md), verified locally and in hosted CI on both Python versions on the initial PR #18 head. The [second acceptance review](docs/STAGE_4_ACCEPTANCE.md) records the remaining repository enforcement and final-head review. Stage 4 review/merge, CLI deployment and final research evaluation remain outstanding.
+> **Project status — 29 December 2026.** The four scanners and six context signals are merged. Stage 4 decision engine merged in [PR #18](https://github.com/ymmiah/OpenSecGate/pull/18), with [1,000 tests per Python version](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712695) and [scanner readiness](https://github.com/ymmiah/OpenSecGate/actions/runs/52421712631) passing on main. Required merge checks verified through [negative control PR #19](https://github.com/ymmiah/OpenSecGate/pull/19). Stage 5 adds the CLI, report formats and composite Action; [integration documentation](docs/STAGE_5_INTEGRATION.md) distinguishes stored replay and live scan limitations. Formal Stage 6 scoring has not started; controlled research pilots are separate. For the v1.0 deployment evidence and scope, see [v1.0 release](docs/V1_RELEASE.md).
+
+**[New user guide](docs/USER_GUIDE.md)** — installation, first demonstration, reports and CI/CD usage.
 
 **[Development and deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)** — completed tasks, current work and the remaining sequence.
 
@@ -31,7 +33,7 @@ Green indicates verified work; amber indicates outstanding work; grey-blue indic
 | Python 3.15.3 | Passed — current compatibility environment |
 | Python 3.11.18 | Passed — original research baseline |
 | Package installation, Ruff and dependency consistency | Passed on both Python versions |
-| Tests | 544 passed on the prior Stage 3 baseline. Stage 4: 998 passed locally on each Python 3.11.18 and 3.15.3, with no failures or skips. [Verification record](docs/evidence/stage-4-verification.json) |
+| Tests | 544 passed on the prior Stage 3 baseline. Stage 4 merged: 1,000 passed per Python version. Stage 5 initial candidate: 1,123 passed each. Following authorised synthetic live OSV validation and transport correction: 1,131 passed locally on each Python 3.11.18 and 3.15.3. With optional Jenkins and the provider artifact comparison: 1,155 passed each. [Live verification](docs/evidence/stage-5-live-advisory/verification.json). [Stage 5 verification record](docs/evidence/stage-5-verification.json) · [Labelled screenshot evidence](docs/evidence/stage-5-screenshots/README.md) |
 | Development CI | [Initial PR #18 hosted run](https://github.com/ymmiah/OpenSecGate/actions/runs/52414574984): both Python jobs passed; see the acceptance review for final-head status |
 | Initial Dependabot jobs | Four successful jobs; no eligible version updates found |
 | Dependency update schedule | Every Monday at 09:00 Europe/London; weekly runs verified from 14–28 December 2026 |
@@ -43,7 +45,7 @@ The [post-merge CI run](https://github.com/ymmiah/OpenSecGate/actions/runs/51240
 
 Development progress, decisions, testing evidence and next steps are recorded in the [OpenSecGate Development Logbook](docs/LOGBOOK.md). Each entry is dated and distinguishes completed work from planned work. The [implementation and troubleshooting record](docs/IMPLEMENTATION_RECORD.md) links code, methods, real errors, fixes and saved evidence.
 
-The [project diagrams](docs/DIAGRAMS.md) explain the working CI pipeline, Dependabot, planned security-gate architecture, six-stage roadmap, future Jenkins compatibility and PRISMA-inspired literature-selection process. The [dependency register](docs/DEPENDENCIES.md) records the versions and upstream sources.
+The [project diagrams](docs/DIAGRAMS.md) explain the working CI pipeline, Dependabot, planned security-gate architecture, six-stage roadmap, optional Jenkins compatibility and PRISMA-inspired literature-selection process. The [dependency register](docs/DEPENDENCIES.md) records the versions and upstream sources.
 
 ## How OpenSecGate will work
 
@@ -56,7 +58,7 @@ The design has two main layers:
 
 [Edit diagram in FigJam](https://www.figma.com/board/cJywXBnZ9DgaljKaTJTHI3)
 
-The Stage 4 library now returns a written reason and structured decision record for each finding. A pull-request summary, HTML report, SARIF and the final command-line interface remain Stage 5 development targets.
+The Stage 4 library returns a written reason and structured decision record for each finding. Stage 5 exposes the engine through a CLI and generates JSON, HTML, SARIF, plain text and a safe GitHub job summary. See [usage and limits](docs/STAGE_5_INTEGRATION.md). Explicitly approved GitHub Security-tab publication and redacted PR comment support are documented in [GitHub publication](docs/GITHUB_PUBLICATION.md). A separate public, synthetic-only consumer verified Security-tab alert publication, a single updated PR comment, and fix-and-retest closure; see [v1.0 release](docs/V1_RELEASE.md).
 
 ## Six context signals
 
@@ -88,7 +90,7 @@ The initial version will support:
 - Findings from Semgrep, OSV-Scanner, Gitleaks and zizmor.
 - Rule-based decisions using a configuration file.
 
-The project will not develop new vulnerability detection methods, provide a web interface, use machine learning or large language models, perform full reachability analysis, support other CI platforms or automatically fix vulnerabilities.
+The assessed project will not develop new vulnerability detection methods, provide a web interface, use machine learning or large language models, perform full reachability analysis, or automatically fix vulnerabilities. GitHub Actions remains the assessed CI/CD platform; optional Jenkins compatibility is a separate development extension and is excluded from the research benchmark.
 
 ## Development requirements
 
@@ -188,13 +190,13 @@ The CI workflow runs on pushes to `main`, pull requests targeting `main` and man
 
 Dependabot is configured in `.github/dependabot.yml` and groups eligible Python package and GitHub Actions version updates into a weekly pull request. The initial jobs completed successfully after PR #1 was merged. Weekly execution has been verified from 14 December onwards; see [acceptance evidence](docs/STAGE_4_ACCEPTANCE.md). Updates must be reviewed and tested before merging; automatic merging is not configured. Python interpreter versions and external scanner binaries require separate review.
 
-### Future Jenkins compatibility
+### Optional Jenkins compatibility
 
 ![Future Jenkins handover using the same commit and shared testing script](docs/diagrams/05-jenkins-handover.png)
 
 [Edit diagram in FigJam](https://www.figma.com/board/Y81Zs08XMbOVNYKtuwxnQ4)
 
-Jenkins is a future compatibility extension. The current shared CI script can be reused on a suitable Jenkins agent, but the Jenkins pipeline, switching procedure and required merge checks have not yet been implemented.
+Jenkins is an optional integration outside the original assessed scope. The [Jenkins guide](docs/JENKINS_GUIDE.md) documents the trusted agent, pipeline setup and outcome mapping. The [actual provider comparison](docs/PIPELINE_COMPARISON.md) tested both providers and verified 30/30 identical normalised report hashes. GitHub branch protection remains the required merge gate; provider switching and Jenkins commit-status publication have not been approved or verified.
 
 ## Common finding schema v1
 

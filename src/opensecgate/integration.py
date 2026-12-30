@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .adapters.gitleaks import read_gitleaks_json
 from .adapters.osv import read_osv_json
-from .adapters.semgrep import read_semgrep_sarif
+from .adapters.semgrep import read_semgrep_json, read_semgrep_sarif
 from .adapters.zizmor import read_zizmor_json
 from .models import Diagnostic, Finding, Scanner, ScanOutcome, ScanStatus, Severity
 
@@ -32,6 +32,7 @@ class ReportInput:
     path: str | Path = field(repr=False)
     version: str
     exit_code: int
+    report_format: str | None = None
 
     def __post_init__(self):
         if not isinstance(self.scanner, Scanner):
@@ -42,6 +43,9 @@ class ReportInput:
             raise ValueError("Expected a three-part numeric scanner version")
         if type(self.exit_code) is not int:
             raise TypeError("Expected an integer process exit code")
+        valid = (None, "json", "sarif") if self.scanner == Scanner.SEMGREP else (None, "json")
+        if self.report_format not in valid:
+            raise ValueError("Unsupported scanner report format")
 
 
 @dataclass(frozen=True, slots=True)
@@ -286,7 +290,12 @@ def combine_reports(
                 scanner, ScanStatus.FAILED, diagnostic=Diagnostic.UNSUPPORTED_FORMAT
             )
         elif scanner == Scanner.SEMGREP:
-            outcome = reader(report.path, exit_code=report.exit_code)
+            if report.report_format == "json":
+                outcome = read_semgrep_json(
+                    report.path, exit_code=report.exit_code, expected_version=report.version
+                )
+            else:
+                outcome = reader(report.path, exit_code=report.exit_code)
         else:
             outcome = reader(
                 report.path, exit_code=report.exit_code, repository_root=repository_root

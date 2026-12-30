@@ -1,0 +1,12 @@
+{
+  "decision": "BLOCK",
+  "files": {
+    "decision.json": "e9391dde01444f0df6d15bbee20f744f264d664284addc734056ed1ed5043ed3",
+    "provenance.json": "d3deb47ea1ca356f6ef07dc2357e58c20158d4cce48bb6dafe0b5a99cbaafd65",
+    "report.html": "306accf70e78be80e52b4633b710269e9f626aa0f7636b47309ce00e3e156297",
+    "report.sarif": "2a0d060ffb9747ea0a4fa68137a84d9b1568125cffb29c340a224c0ad9060408",
+    "report.txt": "f587a4e494a960f5766656ecfba9da652cd929430c135077da735642081b55cd",
+    "summary.md": "25e23c70e4d075d68e2981a9d9b283a4dd2b9c479188f4aefb788d5fe8bea071"
+  },
+  "schema_version": 1
+}
